@@ -334,4 +334,36 @@ function ligarTempoReal() {
       }
     )
     .subscribe();
+}// Configurações: Discord
+async function enviarDiscord(texto) {
+  const url = localStorage.getItem("discordWebhook");
+  if (!url) return false;
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content: texto }),
+  });
+  return resp.ok;
 }
+
+function ligarConfig() {
+  const campo = document.getElementById("discord-webhook");
+  const status = document.getElementById("config-status");
+  if (!campo) return;
+  campo.value = localStorage.getItem("discordWebhook") || "";
+
+  document.getElementById("form-config").addEventListener("submit", (e) => {
+    e.preventDefault();
+    localStorage.setItem("discordWebhook", campo.value.trim());
+    status.textContent = "Webhook salvo ✅";
+  });
+
+  document.getElementById("testar-discord").addEventListener("click", async () => {
+    localStorage.setItem("discordWebhook", campo.value.trim());
+    status.textContent = "Enviando teste...";
+    const ok = await enviarDiscord("🚛 Teste do Onix KM: webhook funcionando!");
+    status.textContent = ok ? "Mensagem enviada, confere o Discord ✅" : "Falhou, confere a URL do webhook ❌";
+  });
+}
+
+ligarConfig();
