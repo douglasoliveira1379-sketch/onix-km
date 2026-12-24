@@ -149,11 +149,11 @@ function atualizarExtras() {
     if (c) contagem[c] = (contagem[c] || 0) + 1;
   });
   const comum = Object.entries(contagem).sort((a, b) => b[1] - a[1])[0];
-  document.getElementById("kpi-carga").textContent = comum ? comum[0] : "—";
+  document.getElementById("kpi-carga")?.textContent = comum ? comum[0] : "—";
 
   const km = v.reduce((s, t) => s + Number(t.km_rodado || 0), 0);
   const divisao = km >= 50000 ? "Diamante" : km >= 20000 ? "Ouro" : km >= 8000 ? "Prata" : "Bronze";
-  document.getElementById("perfil-divisao").textContent = estado.perfil?.divisao || divisao;
+  document.getElementById("perfil-divisao")?.textContent = estado.perfil?.divisao || divisao;
 }
 
 function desenharViagens() {
