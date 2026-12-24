@@ -245,7 +245,7 @@ async function registrarViagem(e) {
   document.getElementById("form-viagem").reset();
   document.getElementById("data-entrega").value = hojeISO();
   aviso("Viagem registrada.", "ok");
-
+  enviarEmbedViagem(registro);
   await atualizarRanking(estado.sessao.user.id);
 }
 
@@ -367,3 +367,32 @@ function ligarConfig() {
 }
 
 ligarConfig();
+async function enviarEmbedViagem(r) {
+  const url = localStorage.getItem("discordWebhook");
+  if (!url) return;
+  const motorista = estado.perfil?.nome_exibicao || estado.perfil?.nome || "Motorista";
+  const simbolo = r.moeda === "USD" ? "$" : "€";
+  const porKm = r.km_rodado > 0 ? (r.pagamento / r.km_rodado).toFixed(2) : "0.00";
+  await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      embeds: [{
+        title: "✅ Entrega concluída",
+        color: 3066993,
+        fields: [
+          { name: "👤 Motorista", value: motorista, inline: true },
+          { name: "🎮 Jogo", value: r.jogo || "-", inline: true },
+          { name: "📦 Carga", value: r.carga || "-", inline: true },
+          { name: "📍 Origem", value: r.origem || "-", inline: true },
+          { name: "🏁 Destino", value: r.destino || "-", inline: true },
+          { name: "🛣️ Distância", value: r.km_rodado + " km", inline: true },
+          { name: "💰 Pagamento", value: simbolo + " " + r.pagamento.toLocaleString("pt-BR"), inline: true },
+          { name: "📊 Por km", value: simbolo + " " + porKm + "/km", inline: true },
+        ],
+        footer: { text: "Ônix KM" },
+        timestamp: new Date().toISOString(),
+      }],
+    }),
+  });
+}
