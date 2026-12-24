@@ -51,6 +51,7 @@ Depois abra `http://localhost:5500/login.html`. Para o teste local funcionar, in
 
 ## Segurança
 
+
 - A chave usada no site é a **publicável**, feita para o navegador.
 - Nunca coloque a chave `service_role` no site nem no repositório.
 - As tabelas têm RLS ativado: cada motorista acessa apenas os próprios dados.
