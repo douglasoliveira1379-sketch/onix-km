@@ -29,7 +29,7 @@
   <button class="aba" data-aba="frota" type="button">Frota</button>
   <button class="aba" data-aba="ranking" type="button">Ranking</button>
   <button class="aba" data-aba="telemetria" type="button">Telemetria</button>
-  <button class="aba" data-aba="perfil" type="button">Perfil</button>
+  <button class="aba" data-aba="perfil" type="button">Perfil</button><button data-aba="config">⚙️ Configurações</button>
 </nav>
 
 <main class="conteudo">
@@ -279,7 +279,22 @@
     </article>
   </section>
 
-</main>
+<section data-painel="config" hidden>
+  <div class="cabecalho"><h1>Configurações</h1></div>
+  <article class="cartao">
+    <form id="form-config" class="grade-form">
+      <div>
+        <label for="discord-webhook">Webhook do Discord</label>
+        <input id="discord-webhook" type="url" placeholder="https://discord.com/api/webhooks/...">
+      </div>
+      <div class="acoes-form">
+        <button class="principal" type="submit">Salvar</button>
+        <button id="testar-discord" type="button">Testar</button>
+      </div>
+    </form>
+    <p class="dica" id="config-status"></p>
+  </article>
+</section></main>
 
 <footer class="rodape">ROADLOG · Ônix KM · seus dados ficam protegidos no Supabase</footer>
 
