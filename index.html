@@ -29,7 +29,8 @@
   <button class="aba" data-aba="frota" type="button">Frota</button>
   <button class="aba" data-aba="ranking" type="button">Ranking</button>
   <button class="aba" data-aba="telemetria" type="button">Telemetria</button>
-  <button class="aba" data-aba="perfil" type="button">Perfil</button><button class="aba" data-aba="config" type="button">⚙️ Configurações</button>
+  <button class="aba" data-aba="download" type="button">Download</button>
+<button class="aba" data-aba="perfil" type="button">Perfil</button><button class="aba" data-aba="config" type="button">⚙️ Configurações</button>
 </nav>
 
 <main class="conteudo">
@@ -259,7 +260,20 @@
   </section>
 
   <!-- ================= PERFIL ================= -->
-  <section data-painel="perfil" hidden>
+  <section data-painel="download" hidden>
+  <div class="cartao">
+    <h2>Baixar o OnixKM</h2>
+    <p>Programa de telemetria para ETS2 e ATS. Baixe, extraia o ZIP e siga os passos.</p>
+    <p><a class="botao" href="downloads/OnixKM.zip" download style="display:inline-block;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:18px">Baixar OnixKM.zip (11 MB)</a></p>
+    <ol>
+      <li>Extraia o ZIP.</li>
+      <li>Copie <b>scs-telemetry.dll</b> para a pasta <b>bin\win_x64\plugins</b> do jogo (crie a pasta plugins se nao existir).</li>
+      <li>Abra o jogo.</li>
+      <li>Abra o <b>OnixTelemetria.exe</b>, digite seu codigo da aba Perfil e clique em Conectar.</li>
+    </ol>
+  </div>
+</section>
+<section data-painel="perfil" hidden>
     <div class="cabecalho"><h1>Perfil do motorista</h1></div>
     <article class="cartao">
       <form id="form-perfil" class="grade-form">
