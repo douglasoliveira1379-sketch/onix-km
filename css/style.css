@@ -1,0 +1,196 @@
+/* ============================================================
+   ÔNIX KM - folha de estilo
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #10151d;
+  --painel: #171e28;
+  --painel2: #1d2632;
+  --linha: #2b3542;
+  --texto: #f0f3f5;
+  --suave: #8e9aa8;
+  --laranja: #f1a34a;
+  --verde: #70c8a0;
+  --azul: #7bb9ea;
+  --vermelho: #ee8585;
+  --raio: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #252c37 0, transparent 36%), var(--bg);
+  color: var(--texto);
+  font: 14px/1.5 'Manrope', system-ui, sans-serif;
+}
+
+h1, h2, .marca strong { font-family: 'Space Grotesk', 'Manrope', sans-serif; }
+
+a { color: var(--azul); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------------- Marca ---------------- */
+.marca { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 42px; height: 42px; flex: 0 0 42px;
+  display: grid; place-items: center;
+  background: var(--laranja); color: #15191f;
+  border-radius: 12px; font-weight: 800; font-size: 17px;
+}
+.marca strong { font-size: 22px; letter-spacing: .4px; display: block; }
+.marca small { display: block; color: var(--suave); font-size: 11px; }
+
+/* ---------------- Topo ---------------- */
+.topo {
+  max-width: 1180px; margin: 0 auto; padding: 22px 24px 6px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+}
+.topo-direita { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pilula {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--linha); background: #151b24;
+  padding: 7px 12px; border-radius: 99px; font-size: 12px; color: var(--suave);
+}
+.ponto {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--verde); display: inline-block;
+}
+
+/* ---------------- Abas ---------------- */
+.abas {
+  max-width: 1180px; margin: 14px auto 22px; padding: 5px;
+  display: flex; gap: 6px; width: max-content; max-width: calc(100% - 48px);
+  background: #151b24; border: 1px solid var(--linha); border-radius: 10px;
+  overflow-x: auto;
+}
+.aba {
+  background: transparent; border: 0; color: var(--suave);
+  padding: 9px 15px; border-radius: 7px; font-weight: 600;
+  font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.aba:hover { color: var(--texto); }
+.aba.ativa { background: var(--painel2); color: var(--laranja); }
+
+/* ---------------- Conteúdo ---------------- */
+.conteudo { max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; }
+.cabecalho { margin-bottom: 18px; }
+.cabecalho h1 { margin: 0 0 4px; font-size: 26px; }
+.sub { color: var(--suave); margin: 0; }
+
+.cartao {
+  background: var(--painel); border: 1px solid var(--linha);
+  border-radius: var(--raio); padding: 18px; margin-bottom: 16px;
+}
+.cartao h2 { margin: 0 0 14px; font-size: 17px; }
+.barra-titulo {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.barra-titulo h2 { margin: 0; }
+
+.cartoes {
+  display: grid; gap: 12px; margin-bottom: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.kpi { display: flex; flex-direction: column; gap: 3px; margin-bottom: 0; }
+.kpi .rotulo { color: var(--suave); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+.kpi b { font-size: 23px; font-family: 'Space Grotesk', sans-serif; }
+.nota { color: var(--suave); font-size: 11px; }
+.dica { color: var(--suave); font-size: 12px; margin: 12px 0 0; }
+.vazio { color: var(--suave); text-align: center; padding: 22px 0 6px; margin: 0; }
+
+/* ---------------- Formulários ---------------- */
+label { display: block; font-size: 12px; color: var(--suave); margin-bottom: 5px; }
+
+input, select {
+  width: 100%; padding: 10px 12px;
+  background: #121821; color: var(--texto);
+  border: 1px solid var(--linha); border-radius: 9px; font: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--laranja); outline-offset: 1px; }
+
+.grade-form {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.acoes-form { display: flex; align-items: flex-end; }
+
+button.principal {
+  background: var(--laranja); color: #15191f; border: 0;
+  padding: 11px 20px; border-radius: 9px; font: inherit; font-weight: 700;
+  cursor: pointer; width: 100%;
+}
+button.principal:hover { filter: brightness(1.06); }
+button.principal:disabled { opacity: .6; cursor: progress; }
+
+button.discreto {
+  background: transparent; color: var(--texto); border: 1px solid var(--linha);
+  padding: 9px 16px; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer;
+}
+button.discreto:hover { border-color: var(--laranja); color: var(--laranja); }
+
+.campo-curto { width: auto; min-width: 160px; }
+.centro { text-align: center; margin: 14px 0 0; font-size: 13px; }
+
+/* ---------------- Tabelas ---------------- */
+.tabela-rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+th { color: var(--suave); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+tbody tr:hover { background: var(--painel2); }
+
+.link-perigo {
+  background: transparent; border: 0; color: var(--vermelho);
+  font: inherit; cursor: pointer; padding: 2px 0;
+}
+.link-perigo:hover { text-decoration: underline; }
+
+/* ---------------- Viagem ativa ---------------- */
+.ativo-texto { margin-bottom: 10px; line-height: 1.7; }
+.ativo-texto small { color: var(--suave); }
+.progresso { height: 8px; background: #232d3a; border-radius: 4px; overflow: hidden; }
+.progresso-barra { height: 100%; width: 0; background: var(--verde); transition: width .4s; }
+
+/* ---------------- Página de login ---------------- */
+.pagina-auth {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px 20px; gap: 18px;
+}
+.auth-caixa {
+  width: 100%; max-width: 400px;
+  background: var(--painel); border: 1px solid var(--linha);
+  border-radius: var(--raio); padding: 26px;
+}
+.auth-caixa .marca { margin-bottom: 20px; }
+.auth-caixa .abas { margin: 0 0 18px; max-width: 100%; width: 100%; }
+.auth-caixa .abas .aba { flex: 1; text-align: center; }
+.painel { display: block; }
+
+/* ---------------- Rodapé e aviso ---------------- */
+.rodape { text-align: center; color: var(--suave); font-size: 12px; padding: 18px 20px 34px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+  background: var(--painel2); border: 1px solid var(--linha); color: var(--texto);
+  padding: 12px 18px; border-radius: 10px; font-size: 13px;
+  max-width: min(90vw, 460px); opacity: 0; pointer-events: none; transition: all .25s;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .45); z-index: 9999;
+}
+.toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+.toast[data-tipo="ok"] { border-color: var(--verde); }
+.toast[data-tipo="erro"] { border-color: var(--vermelho); }
+
+/* ---------------- Celular ---------------- */
+@media (max-width: 640px) {
+  .topo { padding: 16px 16px 4px; }
+  .conteudo { padding: 0 16px 30px; }
+  .abas { max-width: calc(100% - 32px); margin-bottom: 16px; }
+  .cabecalho h1 { font-size: 21px; }
+  .kpi b { font-size: 20px; }
+  button.principal { width: 100%; }
+}

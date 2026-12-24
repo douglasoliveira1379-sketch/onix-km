@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<title>Ônix KM — Painel do motorista</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">
+    <span class="logo">ÔK</span>
+    <div>
+      <strong>Ônix KM</strong>
+      <small>Diário de bordo ETS2 &amp; ATS</small>
+    </div>
+  </div>
+  <div class="topo-direita">
+    <span class="pilula"><span class="ponto"></span><span id="email-motorista">—</span></span>
+    <button id="btn-sair" class="discreto" type="button">Sair</button>
+  </div>
+</header>
+
+<nav class="abas" role="tablist">
+  <button class="aba ativa" data-aba="painel" type="button">Painel</button>
+  <button class="aba" data-aba="viagens" type="button">Viagens</button>
+  <button class="aba" data-aba="frota" type="button">Frota</button>
+  <button class="aba" data-aba="ranking" type="button">Ranking</button>
+  <button class="aba" data-aba="telemetria" type="button">Telemetria</button>
+  <button class="aba" data-aba="perfil" type="button">Perfil</button>
+</nav>
+
+<main class="conteudo">
+
+  <!-- ================= PAINEL ================= -->
+  <section data-painel="painel">
+    <div class="cabecalho">
+      <h1 id="saudacao">Olá, motorista!</h1>
+      <p class="sub">Acompanhe suas entregas no Euro Truck Simulator 2 e no American Truck Simulator.</p>
+    </div>
+
+    <div class="cartoes">
+      <article class="cartao kpi"><span class="rotulo">Entregas</span><b id="kpi-entregas">0</b><span class="nota">viagens registradas</span></article>
+      <article class="cartao kpi"><span class="rotulo">Distância</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
+      <article class="cartao kpi"><span class="rotulo">Ganhos ETS2</span><b id="kpi-euro">€ 0,00</b><span class="nota">entregas em euros</span></article>
+      <article class="cartao kpi"><span class="rotulo">Ganhos ATS</span><b id="kpi-dolar">$ 0,00</b><span class="nota">entregas em dólares</span></article>
+      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veículos em operação</span></article>
+      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na última entrega</span></article>
+    </div>
+
+    <article class="cartao" id="viagem-ativa" hidden>
+      <div class="barra-titulo"><h2>Viagem ativa</h2><span class="pilula"><span class="ponto"></span>ao vivo</span></div>
+      <div id="viagem-ativa-texto" class="ativo-texto"></div>
+      <div class="progresso"><div id="viagem-ativa-barra" class="progresso-barra"></div></div>
+    </article>
+
+    <article class="cartao">
+      <div class="barra-titulo">
+        <h2>Distância por mês</h2>
+        <span class="pilula">últimos 6 meses</span>
+      </div>
+      <div id="grafico-meses" class="grafico"></div>
+      <div class="mini-kpis">
+        <span>Distância: <b id="gr-km">0 km</b></span>
+        <span>Entregas: <b id="gr-entregas">0</b></span>
+        <span>Ganhos: <b id="gr-ganhos">0,00</b></span>
+      </div>
+    </article>
+
+    <article class="cartao">
+      <h2>Registrar entrega</h2>
+      <form id="form-viagem" class="grade-form">
+        <div>
+          <label for="jogo">Jogo</label>
+          <select id="jogo">
+            <option value="ETS2">Euro Truck Simulator 2</option>
+            <option value="ATS">American Truck Simulator</option>
+          </select>
+        </div>
+        <div>
+          <label for="data-entrega">Data da entrega</label>
+          <input id="data-entrega" type="date">
+        </div>
+        <div>
+          <label for="origem">Origem</label>
+          <input id="origem" type="text" required placeholder="Ex.: Lisboa">
+        </div>
+        <div>
+          <label for="destino">Destino</label>
+          <input id="destino" type="text" placeholder="Ex.: Madrid">
+        </div>
+        <div>
+          <label for="carga">Carga</label>
+          <input id="carga" type="text" placeholder="Ex.: Peças de máquinas">
+        </div>
+        <div>
+          <label for="km">Distância (km)</label>
+          <input id="km" type="number" min="0" step="0.1" placeholder="0">
+        </div>
+        <div>
+          <label for="pagamento">Pagamento</label>
+          <input id="pagamento" type="number" min="0" step="0.01" placeholder="0,00">
+        </div>
+        <div class="acoes-form">
+          <button class="principal" type="submit">Salvar viagem</button>
+        </div>
+      </form>
+      <p class="dica">O valor é salvo em euros no ETS2 e em dólares no ATS.</p>
+    </article>
+  </section>
+
+  <!-- ================= VIAGENS ================= -->
+  <section data-painel="viagens" hidden>
+    <div class="cabecalho"><h1>Histórico de viagens</h1></div>
+    <article class="cartao">
+      <div class="barra-titulo">
+        <h2>Entregas registradas</h2>
+        <select id="filtro-jogo" class="campo-curto">
+          <option value="todos">Todos os jogos</option>
+          <option value="ETS2">ETS2</option>
+          <option value="ATS">ATS</option>
+        </select>
+      </div>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>Distância</th><th>Pagamento</th><th>Data</th><th></th></tr>
+          </thead>
+          <tbody id="tabela-viagens"></tbody>
+        </table>
+      </div>
+      <p id="viagens-vazio" class="vazio">Nenhuma viagem registrada ainda.</p>
+    </article>
+  </section>
+
+  <!-- ================= FROTA ================= -->
+  <section data-painel="frota" hidden>
+    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">—</p></div>
+
+    <article class="cartao">
+      <div class="barra-titulo">
+        <h2>Veículos cadastrados</h2>
+        <button id="btn-add-veiculo" class="discreto" type="button">＋ Adicionar veículo</button>
+      </div>
+
+      <form id="form-add-veiculo" class="grade-form" hidden>
+        <div>
+          <label for="veiculo-jogo">Jogo</label>
+          <select id="veiculo-jogo">
+            <option value="ETS2">ETS2</option>
+            <option value="ATS">ATS</option>
+          </select>
+        </div>
+        <div>
+          <label for="veiculo-marca">Marca e modelo</label>
+          <input id="veiculo-marca" type="text" required placeholder="Ex.: Scania R 2016">
+        </div>
+        <div>
+          <label for="veiculo-identificacao">Identificação / placa</label>
+          <input id="veiculo-identificacao" type="text" placeholder="Ex.: PR-001">
+        </div>
+        <div>
+          <label for="veiculo-odometro">Odômetro (km)</label>
+          <input id="veiculo-odometro" type="number" min="0" step="1" placeholder="0">
+        </div>
+        <div>
+          <label for="veiculo-status">Situação</label>
+          <select id="veiculo-status">
+            <option value="Em operação">Em operação</option>
+            <option value="Na garagem">Na garagem</option>
+            <option value="Manutenção">Manutenção</option>
+          </select>
+        </div>
+        <div class="acoes-form">
+          <button class="principal" type="submit">Salvar veículo</button>
+        </div>
+        <div class="acoes-form">
+          <button id="btn-cancelar-veiculo" class="discreto" type="button">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th>Jogo</th><th>Veículo</th><th>Identificação</th><th>Odômetro</th><th>Situação</th><th></th></tr>
+          </thead>
+          <tbody id="tabela-frota"></tbody>
+        </table>
+      </div>
+      <p id="frota-vazio" class="vazio">Sua frota ainda está vazia.</p>
+    </article>
+  </section>
+
+  <!-- ================= RANKING ================= -->
+  <section data-painel="ranking" hidden>
+    <div class="cabecalho">
+      <h1>Ranking</h1>
+      <p class="sub">Distância total de cada motorista do Ônix KM.</p>
+    </div>
+
+    <div class="cartoes">
+      <article class="cartao kpi"><span class="rotulo">Sua posição</span><b id="rk-posicao">—</b><span class="nota">no ranking geral</span></article>
+      <article class="cartao kpi"><span class="rotulo">Divisão</span><b id="rk-divisao">Bronze</b><span class="nota">pela distância</span></article>
+      <article class="cartao kpi"><span class="rotulo">Distância</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
+      <article class="cartao kpi"><span class="rotulo">Motoristas</span><b id="rk-total">0</b><span class="nota">no ranking</span></article>
+    </div>
+
+    <article class="cartao">
+      <div class="barra-titulo">
+        <h2>Classificação</h2>
+        <select id="filtro-divisao" class="campo-curto">
+          <option value="todas">Todas as divisões</option>
+          <option value="Diamante">Diamante</option>
+          <option value="Ouro">Ouro</option>
+          <option value="Prata">Prata</option>
+          <option value="Bronze">Bronze</option>
+        </select>
+      </div>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>Divisão</th><th>Entregas</th><th>Distância</th><th>Ganhos</th></tr>
+          </thead>
+          <tbody id="tabela-ranking"></tbody>
+        </table>
+      </div>
+      <p id="ranking-vazio" class="vazio">Nenhum motorista no ranking ainda.</p>
+    </article>
+  </section>
+
+  <!-- ================= TELEMETRIA ================= -->
+  <section data-painel="telemetria" hidden>
+    <div class="cabecalho">
+      <h1>Telemetria ao vivo</h1>
+      <p class="sub">Dados enviados pelo aplicativo local que lê o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
+    </div>
+
+    <div class="cartoes">
+      <article class="cartao kpi"><span class="rotulo">Velocidade</span><b id="tel-velocidade">0 km/h</b><span class="nota">do jogo</span></article>
+      <article class="cartao kpi"><span class="rotulo">RPM</span><b id="tel-rpm">0 rpm</b><span class="nota">motor</span></article>
+      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">—</b><span class="nota">câmbio atual</span></article>
+      <article class="cartao kpi"><span class="rotulo">Combustível</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
+      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhão</span></article>
+      <article class="cartao kpi"><span class="rotulo">Posição</span><b id="tel-posicao">sem posição</b><span class="nota">coordenadas</span></article>
+    </div>
+
+    <article class="cartao">
+      <div class="barra-titulo"><h2>Amostras recentes</h2><span id="tel-hora" class="nota">aguardando</span></div>
+      <div class="tabela-rolagem">
+        <table>
+          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>Combustível</th><th>Dano</th></tr></thead>
+          <tbody id="tabela-telemetria"></tbody>
+        </table>
+      </div>
+      <p id="telemetria-vazio" class="vazio">Nenhuma leitura recebida ainda.</p>
+    </article>
+  </section>
+
+  <!-- ================= PERFIL ================= -->
+  <section data-painel="perfil" hidden>
+    <div class="cabecalho"><h1>Perfil do motorista</h1></div>
+    <article class="cartao">
+      <form id="form-perfil" class="grade-form">
+        <div>
+          <label for="perfil-nome">Nome exibido</label>
+          <input id="perfil-nome" type="text" required>
+        </div>
+        <div>
+          <label for="perfil-empresa">Empresa</label>
+          <input id="perfil-empresa" type="text">
+        </div>
+        <div class="acoes-form">
+          <button class="principal" type="submit">Salvar perfil</button>
+        </div>
+      </form>
+      <p class="dica">Divisão atual: <b id="perfil-divisao">Bronze</b></p>
+    </article>
+  </section>
+
+</main>
+
+<footer class="rodape">ROADLOG · Ônix KM · seus dados ficam protegidos no Supabase</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+  import "./js/dashboard.js";
+</script>
+</body>
+</html>

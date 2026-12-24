@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<title>Ônix KM — Entrar</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-auth">
+
+<main class="auth-caixa">
+  <div class="marca">
+    <span class="logo">ÔK</span>
+    <div>
+      <strong>Ônix KM</strong>
+      <small>Diário de bordo ETS2 &amp; ATS</small>
+    </div>
+  </div>
+
+  <div class="abas" role="tablist">
+    <button class="aba ativa" data-aba="entrar" type="button">Entrar</button>
+    <button class="aba" data-aba="criar" type="button">Criar conta</button>
+  </div>
+
+  <!-- ENTRAR -->
+  <section id="painel-entrar" class="painel">
+    <div id="bloco-entrar">
+      <form id="form-login" autocomplete="on">
+        <label for="entrar-email">E-mail</label>
+        <input id="entrar-email" type="email" required autocomplete="email" placeholder="seu@email.com">
+
+        <label for="entrar-senha">Senha</label>
+        <input id="entrar-senha" type="password" required autocomplete="current-password" placeholder="sua senha">
+
+        <button class="principal" type="submit">Entrar</button>
+        <p class="centro"><a href="#" id="link-esqueci">Esqueci minha senha</a></p>
+      </form>
+    </div>
+
+    <form id="form-nova-senha" hidden>
+      <label for="nova-senha">Nova senha</label>
+      <input id="nova-senha" type="password" required minlength="8" placeholder="mínimo de 8 caracteres">
+      <button class="principal" type="submit">Salvar nova senha</button>
+    </form>
+  </section>
+
+  <!-- CRIAR CONTA -->
+  <section id="painel-criar" class="painel" hidden>
+    <form id="form-cadastro">
+      <label for="cadastro-nome">Nome do motorista</label>
+      <input id="cadastro-nome" type="text" required placeholder="Como você aparece no ranking">
+
+      <label for="cadastro-empresa">Empresa (opcional)</label>
+      <input id="cadastro-empresa" type="text" placeholder="Ex.: Grupo Prime">
+
+      <label for="cadastro-email">E-mail</label>
+      <input id="cadastro-email" type="email" required autocomplete="email" placeholder="seu@email.com">
+
+      <label for="cadastro-senha">Senha</label>
+      <input id="cadastro-senha" type="password" required minlength="8" placeholder="mínimo de 8 caracteres">
+
+      <button class="principal" type="submit">Criar conta</button>
+      <p class="dica">Qualquer motorista pode se cadastrar. Você receberá um e-mail para confirmar a conta.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="rodape">Ônix KM · projeto independente para ETS2 e ATS</footer>
+
+<!-- Biblioteca do Supabase (carrega uma única vez) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+  import { ligarTelaLogin } from "./js/auth.js";
+  ligarTelaLogin();
+</script>
+</body>
+</html>
