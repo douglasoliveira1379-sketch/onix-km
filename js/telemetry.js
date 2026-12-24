@@ -1,5 +1,5 @@
 // ============================================================
-// ÔNIX KM - telemetria ao vivo (ponte entre o jogo e o Supabase)
+// OnixKM - telemetria ao vivo (ponte entre o jogo e o Supabase)
 // ============================================================
 import { sb, numero, escapar } from "./supabase.js";
 

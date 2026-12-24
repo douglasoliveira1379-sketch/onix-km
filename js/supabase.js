@@ -1,5 +1,5 @@
 // ============================================================
-// ÔNIX KM - conexão única com o Supabase
+// OnixKM - conexão única com o Supabase
 // A chave abaixo é a chave publicável (pode ficar no navegador).
 // NUNCA coloque a chave service_role neste arquivo.
 // ============================================================

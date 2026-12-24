@@ -1,5 +1,5 @@
 // ============================================================
-// ÔNIX KM - autenticação (cadastro público para qualquer motorista)
+// OnixKM - autenticação (cadastro público para qualquer motorista)
 // ============================================================
 import { sb, aviso } from "./supabase.js";
 

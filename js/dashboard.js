@@ -1,5 +1,5 @@
 // ============================================================
-// ÔNIX KM - painel do motorista
+// OnixKM - painel do motorista
 // ============================================================
 import {
   sb,
@@ -361,7 +361,7 @@ function ligarConfig() {
   document.getElementById("testar-discord").addEventListener("click", async () => {
     localStorage.setItem("discordWebhook", campo.value.trim());
     status.textContent = "Enviando teste...";
-    const ok = await enviarDiscord("🚛 Teste do Onix KM: webhook funcionando!");
+    const ok = await enviarDiscord("🚛 Teste do OnixKM: webhook funcionando!");
     status.textContent = ok ? "Mensagem enviada, confere o Discord ✅" : "Falhou, confere a URL do webhook ❌";
   });
 }
@@ -390,7 +390,7 @@ async function enviarEmbedViagem(r) {
           { name: "💰 Pagamento", value: simbolo + " " + r.pagamento.toLocaleString("pt-BR"), inline: true },
           { name: "📊 Por km", value: simbolo + " " + porKm + "/km", inline: true },
         ],
-        footer: { text: "Ônix KM" },
+        footer: { text: "OnixKM" },
         timestamp: new Date().toISOString(),
       }],
     }),

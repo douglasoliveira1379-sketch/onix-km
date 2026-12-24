@@ -1,5 +1,5 @@
 // ============================================================
-// ÔNIX KM - ranking público entre os motoristas
+// OnixKM - ranking público entre os motoristas
 // ============================================================
 import { sb, escapar, numero, dinheiro, aviso } from "./supabase.js";
 

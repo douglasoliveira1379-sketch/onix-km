@@ -1,5 +1,5 @@
 // ============================================================
-// ÔNIX KM - estatísticas e gráficos do painel
+// OnixKM - estatísticas e gráficos do painel
 // ============================================================
 import { numero } from "./supabase.js";
 

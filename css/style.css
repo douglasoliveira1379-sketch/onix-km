@@ -4,17 +4,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-  --bg: #10151d;
-  --painel: #171e28;
-  --painel2: #1d2632;
-  --linha: #2b3542;
-  --texto: #f0f3f5;
-  --suave: #8e9aa8;
-  --laranja: #f1a34a;
-  --verde: #70c8a0;
-  --azul: #7bb9ea;
-  --vermelho: #ee8585;
-  --raio: 12px;
+  --bg: #0b0906;
+  --painel: #1a140d;
+  --painel2: #261b0f;
+  --linha: #5a3d16;
+  --texto: #fff7ea;
+  --suave: #d8bc8a;
+  --laranja: #ff7a1a;
+  --verde: #2ee66b;
+  --azul: #29b6ff;
+  --vermelho: #ff4d6d;
+  --dourado: #ffc21a;
+  --roxo: #9b5cff;
+  --raio: 16px;
 }
 
 * { box-sizing: border-box; }
@@ -194,3 +196,28 @@ tbody tr:hover { background: var(--painel2); }
   .kpi b { font-size: 20px; }
   button.principal { width: 100%; }
 }
+
+/* OnixKM vivo */
+body { background: radial-gradient(900px 500px at 85% -10%, rgba(255,122,26,.28), transparent 60%), radial-gradient(800px 500px at -10% 110%, rgba(155,92,255,.22), transparent 60%), var(--bg); }
+.marca, .logo { background: linear-gradient(90deg, var(--dourado), var(--laranja)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+.aba { border: 1px solid var(--linha); border-radius: 999px; }
+.aba.ativa, .aba.active { background: linear-gradient(90deg, var(--laranja), var(--dourado)); color: #1a1005; font-weight: 800; border-color: transparent; }
+input, select, textarea { background: #120d08 !important; color: var(--texto) !important; border: 1px solid var(--linha) !important; }
+button, .botao, .btn { background: linear-gradient(90deg, var(--laranja), var(--dourado)); color: #1a1005; font-weight: 800; border: none; }
+.card, .cartao, .stat, .kpi { border-radius: var(--raio); border: 1px solid var(--linha); }
+.card:nth-child(4n+1), .cartao:nth-child(4n+1) { background: linear-gradient(135deg, #ff7a1a, #ffc21a); color: #1a1005; }
+.card:nth-child(4n+2), .cartao:nth-child(4n+2) { background: linear-gradient(135deg, #9b5cff, #ff4d9d); color: #fff; }
+.card:nth-child(4n+3), .cartao:nth-child(4n+3) { background: linear-gradient(135deg, #29b6ff, #2ee6c8); color: #04222e; }
+.card:nth-child(4n+4), .cartao:nth-child(4n+4) { background: linear-gradient(135deg, #2ee66b, #b6f09c); color: #0a2e14; }
+
+/* OnixKM vivo v2 */
+.cartao:not(.kpi) { background: linear-gradient(180deg, var(--painel2), var(--painel)) !important; color: var(--texto) !important; }
+.cartao.kpi { color: #1a1005 !important; }
+.cartao.kpi .rotulo, .cartao.kpi .sub { color: inherit !important; opacity: .85; }
+.cartao.kpi:nth-of-type(4n+1) { background: linear-gradient(135deg, #ff7a1a, #ffc21a) !important; }
+.cartao.kpi:nth-of-type(4n+2) { background: linear-gradient(135deg, #9b5cff, #ff4d9d) !important; color: #fff !important; }
+.cartao.kpi:nth-of-type(4n+3) { background: linear-gradient(135deg, #29b6ff, #2ee6c8) !important; color: #04222e !important; }
+.cartao.kpi:nth-of-type(4n+4) { background: linear-gradient(135deg, #2ee66b, #b6f09c) !important; color: #0a2e14 !important; }
+
+/* OnixKM vivo v3 */
+.aba:not(.ativa):not(.active) { background: transparent !important; color: var(--suave) !important; }
