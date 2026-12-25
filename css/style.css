@@ -260,3 +260,19 @@ body:has(.auth-caixa) {
   z-index: 3;
   text-shadow: 0 1px 4px #000;
 }
+/* Ajeitar Entrar / Criar conta */
+.escondido, .oculto {
+  display: none !important;
+}
+.auth-caixa {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px !important;
+}
+.auth-abas {
+  display: flex;
+  gap: 8px;
+}
+.auth-abas button {
+  flex: 1;
+}
