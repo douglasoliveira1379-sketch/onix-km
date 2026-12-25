@@ -4,21 +4,27 @@ const MESES=["Janeiro","Fevereiro","Marco","Abril","Maio","Junho","Julho","Agost
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>Math.round(n).toLocaleString("pt-BR");
 function css(){ if(document.getElementById("rk-css"))return; const st=document.createElement("style"); st.id="rk-css";
-st.textContent=`.rk-filtros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
-.rk-btn{padding:8px 16px;border-radius:999px;border:1px solid #2b3a55;background:#101a2e;color:#cfe0ff;cursor:pointer;font-weight:600}
-.rk-btn.on{background:#f5b301;color:#111;border-color:#f5b301}
-.rk-mes{display:flex;align-items:center;gap:14px;justify-content:center;font-size:20px;font-weight:800;margin:6px 0}
-.rk-podio{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin:26px 0;flex-wrap:wrap}
-.rk-card{text-align:center;width:190px}
+st.textContent=`#rk-raiz{max-width:980px;margin:0 auto;padding:8px 18px 30px}
+.rk-filtros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.rk-btn{padding:9px 18px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff14;color:#e8eeff;cursor:pointer;font-weight:700;transition:.15s}
+.rk-btn:hover{background:#ffffff2b}
+.rk-btn.on{background:linear-gradient(135deg,#ffd34d,#f5a301);color:#1a1200;border-color:transparent;box-shadow:0 4px 14px #f5a30155}
+.rk-mes{display:flex;align-items:center;gap:16px;justify-content:center;font-size:22px;font-weight:800;margin:18px 0 4px}
+.rk-podio{display:flex;align-items:flex-end;justify-content:center;gap:22px;margin:30px 0 34px;flex-wrap:wrap}
+.rk-card{text-align:center;width:210px;background:#ffffff10;border:1px solid #ffffff22;border-radius:20px;padding:22px 14px 0;backdrop-filter:blur(6px)}
 .rk-logo{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto;background:#1b2a47;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#f5b301;border:3px solid #8a93a6}
-.rk-p1 .rk-logo{width:132px;height:132px;border-color:#f5b301;box-shadow:0 0 26px #f5b30166}
+.rk-p1{transform:translateY(-14px);border-color:#f5b30166;box-shadow:0 12px 34px #00000055}
+.rk-p1 .rk-logo{width:128px;height:128px;border-color:#f5b301;box-shadow:0 0 30px #f5b30177}
 .rk-p2 .rk-logo{border-color:#c0c8d8}.rk-p3 .rk-logo{border-color:#cd7f32}
-.rk-pos{font-size:26px}.rk-nome{font-weight:800;font-size:18px;margin-top:8px}
-.rk-sub{opacity:.75;font-size:13px}.rk-km{color:#2ee6a8;font-weight:800;margin-top:4px}
-.rk-base{margin-top:10px;border-radius:10px 10px 0 0;background:linear-gradient(#22355a,#141f38);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#f5b301}
-.rk-p1 .rk-base{height:110px}.rk-p2 .rk-base{height:76px}.rk-p3 .rk-base{height:56px}
-.rk-tab{width:100%;border-collapse:collapse}.rk-tab td,.rk-tab th{padding:10px;border-bottom:1px solid #22304d;text-align:left}
-.rk-mini{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#1b2a47}`;
+.rk-pos{font-size:28px;margin-bottom:8px}.rk-nome{font-weight:800;font-size:19px;margin-top:12px;letter-spacing:.4px}
+.rk-sub{opacity:.75;font-size:13px;margin-top:2px}.rk-km{color:#2ee6a8;font-weight:800;font-size:20px;margin-top:8px}
+.rk-base{margin:16px -14px 0;border-radius:0 0 20px 20px;background:linear-gradient(#ffffff26,#ffffff0d);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#ffd34d}
+.rk-p1 .rk-base{height:74px}.rk-p2 .rk-base{height:54px}.rk-p3 .rk-base{height:42px}
+.rk-tab{width:100%;border-collapse:separate;border-spacing:0;background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;overflow:hidden}
+.rk-tab td,.rk-tab th{padding:13px 16px;border-bottom:1px solid #ffffff1a;text-align:left}
+.rk-tab th{font-size:12px;letter-spacing:1.2px;opacity:.75}
+.rk-tab tr:last-child td{border-bottom:none}
+.rk-mini{width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;background:#1b2a47}`;
 document.head.appendChild(st); }
 function logoDe(x,cls){ const u=x.logo_url||x.logo||x.brasao_url||x.avatar_url||x.foto_url;
  return u?`<img class="${cls}" src="${esc(u)}">`:`<div class="${cls}">${esc((x.nome||"?")[0].toUpperCase())}</div>`; }
