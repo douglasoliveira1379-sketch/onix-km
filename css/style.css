@@ -221,3 +221,14 @@ button, .botao, .btn { background: linear-gradient(90deg, var(--laranja), var(--
 
 /* OnixKM vivo v3 */
 .aba:not(.ativa):not(.active) { background: transparent !important; color: var(--suave) !important; }
+/* TEMA ONIX OURO V2 */
+body:not(.pagina-auth){background:linear-gradient(rgba(0,0,0,.92),rgba(5,5,5,.96)),url(../img/fundo-login.jpg) center/cover no-repeat fixed!important;color:#f5ecd2!important}
+body:not(.pagina-auth) .cartao{background:rgba(12,12,12,.88)!important;border:1px solid rgba(212,175,55,.35)!important;box-shadow:inset 0 3px 0 #d4af37,0 12px 30px rgba(0,0,0,.6)!important}
+body:not(.pagina-auth) .aba.ativa,body:not(.pagina-auth) button.principal{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a)!important;color:#000!important;font-weight:bold!important}
+body:not(.pagina-auth) th,body:not(.pagina-auth) .kpi strong{color:#d4af37!important}
+/* TEMA LOGIN OURO V2 */
+body.pagina-auth{background:radial-gradient(circle at top,#2a2410 0%,#050505 55%,#000 100%)!important;color:#f5ecd2!important}
+body.pagina-auth h1,body.pagina-auth h2{color:#d4af37!important}
+body.pagina-auth input{background:rgba(0,0,0,.75)!important;border:1px solid rgba(212,175,55,.45)!important;color:#fff!important;border-radius:12px!important}
+body.pagina-auth button{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a)!important;color:#000!important;border:none!important;border-radius:12px!important;font-weight:bold!important}
+body.pagina-auth a{color:#d4af37!important}
