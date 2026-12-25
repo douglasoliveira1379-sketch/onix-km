@@ -44,9 +44,7 @@ const estado = {
     "Olá, " + (estado.sessao.user.user_metadata?.nome || "motorista") + "!";
 
   document.getElementById("btn-sair").onclick = sair;
-  document.getElementById("form-viagem")?.onsubmit = registrarViagem;
   document.getElementById("form-perfil").onsubmit = atualizarPerfil;
-  document.getElementById("data-entrega").value = hojeISO();
 
   document.querySelectorAll("[data-aba]").forEach((b) => {
     b.onclick = () => trocarAba(b.dataset.aba);
@@ -217,7 +215,6 @@ async function registrarViagem(e) {
   const registro = {
     user_id: estado.sessao.user.id,
     jogo,
-    data_entrega: new Date(document.getElementById("data-entrega").value || hojeISO()).toISOString(),
     origem: document.getElementById("origem").value.trim(),
     destino: document.getElementById("destino").value.trim(),
     carga: document.getElementById("carga").value.trim(),
@@ -242,8 +239,6 @@ async function registrarViagem(e) {
   atualizarExtras();
   desenharViagens();
   desenharGrafico(estado.viagens);
-  document.getElementById("form-viagem")?.reset();
-  document.getElementById("data-entrega").value = hojeISO();
   aviso("Viagem registrada.", "ok");
   enviarEmbedViagem(registro);
   await atualizarRanking(estado.sessao.user.id);
