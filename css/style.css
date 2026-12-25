@@ -474,3 +474,4 @@ body .abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!import
 body{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}
 
 html body nav.abas,html body:not(.pagina-auth) nav.abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}html body nav.abas .aba{background:rgba(255,255,255,.03)!important}html body nav.abas .aba.ativa{background:linear-gradient(90deg,#7c3aed,#06b6d4)!important}
+body:not(.pagina-auth){background:#0b1029 !important;background-image:none !important}
