@@ -189,7 +189,7 @@ function desenharViagens() {
 function desenharViagemAtiva(ativa) {
   const bloco = document.getElementById("viagem-ativa");
   const texto = document.getElementById("viagem-ativa-texto");
-  const barra = document.getElementById("viagem-ativa-barra");
+  const barra = document.getElementById("viagem-ativa-barra"); if (!bloco) return;
   if (!ativa) {
     bloco.hidden = true;
     return;
