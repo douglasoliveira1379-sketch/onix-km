@@ -276,3 +276,13 @@ body:has(.auth-caixa) {
 .auth-abas button {
   flex: 1;
 }
+.painel[hidden] {
+  display: none !important;
+}
+.abas {
+  display: flex;
+  gap: 8px;
+}
+.abas .aba {
+  flex: 1;
+}
