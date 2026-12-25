@@ -15,20 +15,20 @@ st.textContent=`#rk-raiz{max-width:1220px;margin:0 auto;padding:8px 16px 34px;fo
 .rk2-cat{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:10px;border:none;background:transparent;color:#dbe3ef;font-weight:600;font-size:15.5px;cursor:pointer;text-align:left;white-space:nowrap;width:100%}
 .rk2-cat span{font-size:18px;width:22px;text-align:center}
 .rk2-cat:hover{background:#ffffff0f}
-.rk2-cat.on{background:linear-gradient(90deg,#ff7a1a,#ff5e00);color:#fff;box-shadow:0 4px 20px #ff6a004d}
+.rk2-cat.on{background:linear-gradient(90deg,#ffa00a,#ff8000);color:#fff;box-shadow:0 4px 20px #ff8c004d}
 .rk2-main{padding:20px 22px;min-width:0;background:#0b0f16}
 .rk2-barra-topo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .rk2-grupo{display:flex;gap:2px;background:#111826;border:1px solid #232f42;border-radius:12px;padding:4px;flex-wrap:wrap}
 .rk2-btn{padding:8px 16px;border-radius:9px;border:none;background:transparent;color:#c7d2e2;cursor:pointer;font-weight:600;font-size:14px}
 .rk2-btn:hover{color:#fff}
-.rk2-btn.on{background:linear-gradient(90deg,#ff7a1a,#ff5e00);color:#fff}
+.rk2-btn.on{background:linear-gradient(90deg,#ffa00a,#ff8000);color:#fff}
 .rk2-mes{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#c7d2e2;margin:0 0 16px}
-.rk2-campeao{display:flex;align-items:center;gap:26px;background:radial-gradient(600px 200px at 20% 50%,#ff6a0026,transparent),linear-gradient(120deg,#1a1206,#10151f 55%);border:1px solid #6b4510;border-radius:16px;padding:26px 28px;margin-bottom:14px;flex-wrap:wrap}
+.rk2-campeao{display:flex;align-items:center;gap:26px;background:radial-gradient(600px 200px at 20% 50%,#ff8c0026,transparent),linear-gradient(120deg,#1a1206,#10151f 55%);border:1px solid #6b4510;border-radius:16px;padding:26px 28px;margin-bottom:14px;flex-wrap:wrap}
 .rk2-um{text-align:center;line-height:1}
 .rk2-um b{font-size:64px;font-weight:900;background:linear-gradient(180deg,#ffe9a8,#e8a51c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rk2-um small{display:block;color:#ff8a2a;font-weight:800;letter-spacing:2px;font-size:12px;margin-top:4px}
 .rk2-logo{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#16202f;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#ff8a2a;border:2px solid #2b3a50;flex:none}
-.rk2-campeao .rk2-logo{width:118px;height:118px;border:3px solid #ff7a1a;box-shadow:0 0 34px #ff6a0059;font-size:44px}
+.rk2-campeao .rk2-logo{width:118px;height:118px;border:3px solid #ffa00a;box-shadow:0 0 34px #ff8c0059;font-size:44px}
 .rk2-cnome{font-size:29px;font-weight:800;letter-spacing:-.3px}
 .rk2-rotulo{font-size:11px;letter-spacing:2px;color:#8b96a8;font-weight:700}
 .rk2-ckm{color:#22e07a;font-size:32px;font-weight:900;white-space:nowrap}
@@ -43,7 +43,7 @@ st.textContent=`#rk-raiz{max-width:1220px;margin:0 auto;padding:8px 16px 34px;fo
 @media(max-width:900px){.rk2-info{width:auto;flex:1}.rk2-prog{display:none}}
 .rk2-nome{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rk2-prog{flex:1;height:9px;background:#232f42;border-radius:99px;overflow:hidden}
-.rk2-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff5e00,#ff9a3d)}
+.rk2-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8000,#ff9a3d)}
 .rk2-km{font-weight:800;font-size:17px;white-space:nowrap}
 .rk2-km small{color:#93a2b8;font-weight:600}`;
 document.head.appendChild(st); }
@@ -119,3 +119,13 @@ export function calcularDivisao(km) {
   if (km >= 8000) return "Prata";
   return "Bronze";
 }
+
+;(function(){var st=document.createElement("style");st.id="rk2-fix";
+st.textContent=".rk2-cat.on{background:linear-gradient(90deg,#ffa00a,#ff8000)!important;box-shadow:0 4px 20px #ff8c004d!important}"
++".rk2-btn.on{background:linear-gradient(90deg,#ffa00a,#ff8000)!important;color:#fff!important}"
++".rk2-campeao{flex-wrap:nowrap!important;gap:18px!important;padding:22px!important}"
++".rk2-campeao .rk2-logo{width:96px!important;height:96px!important}"
++".rk2-cnome{font-size:24px!important}.rk2-ckm{font-size:26px!important}.rk2-cent{font-size:26px!important}"
++".rk2-um b{font-size:52px!important}"
++"@media(max-width:900px){.rk2-campeao{flex-wrap:wrap!important}}";
+document.head.appendChild(st);})();
