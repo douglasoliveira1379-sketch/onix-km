@@ -312,7 +312,7 @@ body:not(.pagina-auth) button.principal{background:linear-gradient(135deg,#ff7a1
 /* VIVA */
 body:not(.pagina-auth){background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 500px at 30% 110%,rgba(255,122,26,.22),transparent 60%),linear-gradient(160deg,#0a1230,#070b1e 60%,#0d0a24)!important}
 body:not(.pagina-auth)>header{background:linear-gradient(180deg,#141c44,#0d1330)!important}
-body:not(.pagina-auth) .abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}
+body:not(.pagina-auth) .abas{background:transparent!important}
 body:not(.pagina-auth) .aba{color:#c3cdf2!important}
 body:not(.pagina-auth) .aba::before{margin-right:10px}
 body:not(.pagina-auth) .aba:nth-child(1)::before{content:"📊"}
@@ -467,11 +467,11 @@ body:not(.pagina-auth){padding-left:300px!important}body:not(.pagina-auth)>heade
 
 body:not(.pagina-auth) .abas{left:0!important;margin:0!important;border-radius:0!important}body:not(.pagina-auth) .aba{background:rgba(255,255,255,.03)!important}body:not(.pagina-auth) .aba.ativa{background:linear-gradient(90deg,#6d28d9,#4f46e5)!important}
 
-body:not(.pagina-auth) .abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}
+body:not(.pagina-auth) .abas{background:transparent!important}
 
-body .abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}body .aba{background:rgba(255,255,255,.03)!important}body .aba.ativa{background:linear-gradient(90deg,#7c3aed,#06b6d4)!important}
+body .abas{background:transparent!important}body .aba{background:rgba(255,255,255,.03)!important}body .aba.ativa{background:linear-gradient(90deg,#7c3aed,#06b6d4)!important}
 
-body{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}
+body{background:transparent!important}
 
-html body nav.abas,html body:not(.pagina-auth) nav.abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}html body nav.abas .aba{background:rgba(255,255,255,.03)!important}html body nav.abas .aba.ativa{background:linear-gradient(90deg,#7c3aed,#06b6d4)!important}
+html body nav.abas,html body:not(.pagina-auth) nav.abas{background:transparent!important}html body nav.abas .aba{background:rgba(255,255,255,.03)!important}html body nav.abas .aba.ativa{background:linear-gradient(90deg,#7c3aed,#06b6d4)!important}
 body:not(.pagina-auth){background:#0b1029 !important;background-image:none !important}
