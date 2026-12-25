@@ -173,7 +173,7 @@ function desenharViagens() {
       "<td>" + escapar(t.carga || "—") + "</td>" +
       "<td>" + numero(t.km_rodado, 1) + " km</td>" +
       "<td>" + dinheiro(t.pagamento, t.moeda) + "</td>" +
-      "<td>" + dataHora(t.data_entrega) + "</td>" +
+      "<td>💰 " + Math.round(Number(t.km_rodado||0)*0.4+25+(Number(t.dano||0)===0?25:0)) + "</td>" + "<td>" + dataHora(t.data_entrega) + "</td>" +
       '<td><button class="link-perigo" data-apagar="' + t.id + '">Excluir</button></td>';
     corpo.appendChild(tr);
   });
