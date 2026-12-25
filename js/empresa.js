@@ -40,7 +40,7 @@ function desenharEmpresa(uid){
       h+='<h3>Configura\u00e7\u00f5es da empresa</h3>';
       h+='<label>Logo da empresa</label><br>'+empBrasao(minha)+'<br><input id="emp-logo" type="file" accept="image/*" onchange="empEnviarLogo(this)"><p id="emp-logo-msg" class="emp-desc"></p>';
       h+='<label>Nome da empresa</label><input id="emp-edit-nome" type="text" value="'+empEsc(minha.nome)+'">';
-      h+='<label>Descri\u00e7\u00e3o</label><input id="emp-edit-desc" type="text" value="'+empEsc(minha.descricao)+'">';
+      h+='<label>Descri\u00e7\u00e3o</label><input id="emp-edit-desc" type="text" value="'+empEsc(minha.descricao)+'"><label>Pa&iacute;s da empresa</label><select id="emp-edit-pais" class="campo"><option value="Brasil">Brasil</option><option value="Portugal">Portugal</option><option value="Espanha">Espanha</option><option value="Alemanha">Alemanha</option><option value="Fran&ccedil;a">Fran&ccedil;a</option><option value="It&aacute;lia">It&aacute;lia</option><option value="Jap&atilde;o">Jap&atilde;o</option><option value="Argentina">Argentina</option><option value="Chile">Chile</option><option value="M&eacute;xico">M&eacute;xico</option><option value="EUA">EUA</option><option value="Reino Unido">Reino Unido</option><option value="Holanda">Holanda</option><option value="Pol&ocirc;nia">Pol&ocirc;nia</option><option value="Turquia">Turquia</option></select>';
       h+='<label>Cor do bras\u00e3o</label><input id="emp-edit-cor" type="color" value="'+minha.cor+'">';
       h+='<label>Link de convite do Discord</label><input id="emp-edit-convite" type="text" placeholder="https://discord.gg/..." value="'+empEsc(minha.discord_convite)+'">';
       h+='<label>Webhook do Discord (recebe as viagens dos motoristas)</label><input id="emp-edit-webhook" type="text" placeholder="https://discord.com/api/webhooks/..." value="'+empEsc(minha.discord_webhook)+'">';
@@ -68,7 +68,7 @@ async function empCriar(){
   var nome=document.getElementById("emp-nome").value.trim();
   var msg=document.getElementById("emp-msg");
   if(!nome){msg.textContent="Digite o nome da empresa.";return;}
-  var r=await sb.from("empresas").insert({nome:nome,descricao:document.getElementById("emp-desc").value.trim(),cor:document.getElementById("emp-cor").value,dono_id:empUid}).select().single();
+  var r=await sb.from("empresas").insert({nome:nome,pais:(document.getElementById("emp-pais")||{}).value||"Brasil",descricao:document.getElementById("emp-desc").value.trim(),cor:document.getElementById("emp-cor").value,dono_id:empUid}).select().single();
   if(r.error){msg.textContent="Erro: "+r.error.message;return;}
   await sb.from("perfis").update({empresa_id:r.data.id,empresa:nome}).eq("id",empUid);
   carregarEmpresa();
@@ -78,7 +78,7 @@ async function empAprovar(pid,mid){await sb.from("empresa_pedidos").update({stat
 async function empRecusar(pid){await sb.from("empresa_pedidos").delete().eq("id",pid);carregarEmpresa();}
 async function empSalvar(){
   var nome=document.getElementById("emp-edit-nome").value.trim();
-  var r=await sb.from("empresas").update({nome:nome,descricao:document.getElementById("emp-edit-desc").value.trim(),cor:document.getElementById("emp-edit-cor").value,discord_convite:document.getElementById("emp-edit-convite").value.trim(),discord_webhook:document.getElementById("emp-edit-webhook").value.trim()}).eq("id",empDados.minha.id);
+  var r=await sb.from("empresas").update({nome:nome,pais:(document.getElementById("emp-edit-pais")||{}).value||"Brasil",descricao:document.getElementById("emp-edit-desc").value.trim(),cor:document.getElementById("emp-edit-cor").value,discord_convite:document.getElementById("emp-edit-convite").value.trim(),discord_webhook:document.getElementById("emp-edit-webhook").value.trim()}).eq("id",empDados.minha.id);
   if(r.error){document.getElementById("emp-salvar-msg").textContent="Erro: "+r.error.message;return;}
   await sb.from("perfis").update({empresa:nome}).eq("empresa_id",empDados.minha.id);
   carregarEmpresa();
@@ -130,3 +130,6 @@ window.empAvisarDiscord=async function(v){
     })});
   }catch(e){}
 };
+
+setInterval(function(){var x=document.getElementById("emp-edit-pais");if(x&&!x.dataset.ok&&typeof empDados!=="undefined"&&empDados.minha){x.value=empDados.minha.pais||"Brasil";x.dataset.ok=1;}},500);
+
