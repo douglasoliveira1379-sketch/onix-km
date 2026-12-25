@@ -125,7 +125,7 @@ function atualizarResumo() {
 
   document.getElementById("kpi-entregas").textContent = numero(v.length);
   document.getElementById("kpi-km").textContent = numero(km) + " km";
-  document.getElementById("kpi-euro").textContent = viagens.reduce((s, v) => s + (Number(v.pagamento) || 0), 0).toLocaleString("pt-BR");
+  document.getElementById("kpi-euro").textContent = numero(Math.round(km * 0.4 + v.length * 25 + v.filter((t) => Number(t.dano || 0) === 0).length * 25));
   document.getElementById("kpi-frota").textContent = numero(resumo.ativos) + " de " + numero(resumo.total);
   document.getElementById("kpi-dano").textContent =
     numero(Math.max(0, ...v.map((t) => Number(t.dano || 0))), 1) + " %";
