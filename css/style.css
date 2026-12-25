@@ -468,3 +468,5 @@ body:not(.pagina-auth){padding-left:300px!important}body:not(.pagina-auth)>heade
 body:not(.pagina-auth) .abas{left:0!important;margin:0!important;border-radius:0!important}body:not(.pagina-auth) .aba{background:rgba(255,255,255,.03)!important}body:not(.pagina-auth) .aba.ativa{background:linear-gradient(90deg,#6d28d9,#4f46e5)!important}
 
 body:not(.pagina-auth) .abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}
+
+body .abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}body .aba{background:rgba(255,255,255,.03)!important}body .aba.ativa{background:linear-gradient(90deg,#7c3aed,#06b6d4)!important}
