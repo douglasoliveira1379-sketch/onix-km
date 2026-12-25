@@ -232,3 +232,31 @@ body.pagina-auth h1,body.pagina-auth h2{color:#d4af37!important}
 body.pagina-auth input{background:rgba(0,0,0,.75)!important;border:1px solid rgba(212,175,55,.45)!important;color:#fff!important;border-radius:12px!important}
 body.pagina-auth button{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a)!important;color:#000!important;border:none!important;border-radius:12px!important;font-weight:bold!important}
 body.pagina-auth a{color:#d4af37!important}
+/* Fundo do login Ônix KM */
+body:has(.auth-caixa) {
+  background: url('../fundo-onix.jpg.jpg') center center / cover no-repeat fixed !important;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 90px 16px 50px;
+  box-sizing: border-box;
+}
+.auth-caixa {
+  background: rgba(0,0,0,0.82) !important;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+.credito-douglas {
+  position: fixed;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #d4af37;
+  font-size: 14px;
+  z-index: 3;
+  text-shadow: 0 1px 4px #000;
+}
