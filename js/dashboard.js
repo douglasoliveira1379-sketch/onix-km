@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // OnixKM - painel do motorista
 // ============================================================
 import {
@@ -125,8 +125,7 @@ function atualizarResumo() {
 
   document.getElementById("kpi-entregas").textContent = numero(v.length);
   document.getElementById("kpi-km").textContent = numero(km) + " km";
-  document.getElementById("kpi-euro").textContent = dinheiro(euro, "EUR");
-  document.getElementById("kpi-dolar").textContent = dinheiro(dolar, "USD");
+  document.getElementById("kpi-euro").textContent = entregas.reduce((s, v) => s + (Number(v.pagamento) || 0), 0).toLocaleString("pt-BR");
   document.getElementById("kpi-frota").textContent = numero(resumo.ativos) + " de " + numero(resumo.total);
   document.getElementById("kpi-dano").textContent =
     numero(Math.max(0, ...v.map((t) => Number(t.dano || 0))), 1) + " %";
