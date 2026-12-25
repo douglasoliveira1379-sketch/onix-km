@@ -1,7 +1,7 @@
 ﻿// ============================================================
 // OnixKM - estatÃ­sticas e grÃ¡ficos do painel
 // ============================================================
-import { numero } from "./supabase.js";
+import { numero } from "./supabase.js?v=2";
 
 /**
  * Agrupa as viagens por mÃªs e devolve os Ãºltimos N meses,

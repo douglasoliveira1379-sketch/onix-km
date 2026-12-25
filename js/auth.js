@@ -1,7 +1,7 @@
 // ============================================================
 // OnixKM - autenticação (cadastro público para qualquer motorista)
 // ============================================================
-import { sb, aviso } from "./supabase.js";
+import { sb, aviso } from "./supabase.js?v=2";
 
 const precisaSupabase = () => typeof window.supabase === "undefined";
 

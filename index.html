@@ -291,7 +291,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
   </article>
 </section><section class="painel" data-painel="missoes" hidden><h2>Missões</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="loja" hidden><h2>Loja Onix</h2><p>Em breve.</p></section>
-<section class="painel" data-painel="empresa" hidden><h2>Criar empresa</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>Descrição</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasão</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
 <section class="painel" data-painel="suporte" hidden><h2>Suporte</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="admin" hidden><h2>Admin</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="economia" hidden>
@@ -310,7 +310,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 <script type="module">
   import "./js/dashboard.js?v=8";
 </script>
-<script type="module" src="js/estatisticas.js"></script></body>
+<script type="module" src="js/estatisticas.js"></script><script src="js/empresa.js?v=4"></script></body>
 </html>
 
 

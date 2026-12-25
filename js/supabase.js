@@ -15,6 +15,7 @@ export const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   },
 });
 
+window.sb=sb;
 // ------------------------------------------------------------
 // Sessão
 // ------------------------------------------------------------

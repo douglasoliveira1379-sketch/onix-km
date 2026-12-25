@@ -1,7 +1,7 @@
 // ============================================================
 // OnixKM - formulário e listagem da frota
 // ============================================================
-import { sb, escapar, numero, aviso } from "./supabase.js";
+import { sb, escapar, numero, aviso } from "./supabase.js?v=2";
 
 export function abrirFormularioVeiculo() {
   const painel = document.getElementById("form-veiculo");

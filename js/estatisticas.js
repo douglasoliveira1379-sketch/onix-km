@@ -1,4 +1,4 @@
-﻿import { sb, numero } from "./supabase.js";
+﻿import { sb, numero } from "./supabase.js?v=2";
 
 async function atualizarEstatisticas() {
   const el = document.getElementById("estatisticas-rodape");

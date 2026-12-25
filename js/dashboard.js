@@ -12,7 +12,7 @@ import {
   aviso,
   dataHora,
   hojeISO,
-} from "./supabase.js";
+} from "./supabase.js?v=2";
 import { sair } from "./auth.js";
 import { atualizarRanking, desenharRanking } from "./ranking.js";
 import {
@@ -234,6 +234,7 @@ async function registrarViagem(e) {
   if (error) return aviso("Erro ao salvar: " + error.message, "erro");
 
   estado.viagens.unshift(data);
+  if(window.empAvisarDiscord)empAvisarDiscord(data);
   atualizarResumo();
   atualizarExtras();
   desenharViagens();
