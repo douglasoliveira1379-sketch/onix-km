@@ -44,7 +44,7 @@ const estado = {
     "Olá, " + (estado.sessao.user.user_metadata?.nome || "motorista") + "!";
 
   document.getElementById("btn-sair").onclick = sair;
-  document.getElementById("form-viagem").onsubmit = registrarViagem;
+  document.getElementById("form-viagem")?.onsubmit = registrarViagem;
   document.getElementById("form-perfil").onsubmit = atualizarPerfil;
   document.getElementById("data-entrega").value = hojeISO();
 
@@ -242,7 +242,7 @@ async function registrarViagem(e) {
   atualizarExtras();
   desenharViagens();
   desenharGrafico(estado.viagens);
-  document.getElementById("form-viagem").reset();
+  document.getElementById("form-viagem")?.reset();
   document.getElementById("data-entrega").value = hojeISO();
   aviso("Viagem registrada.", "ok");
   enviarEmbedViagem(registro);
