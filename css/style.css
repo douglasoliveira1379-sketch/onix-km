@@ -459,3 +459,6 @@ body.pagina-auth{background:linear-gradient(rgba(4,8,20,.30),rgba(4,8,20,.50)),u
 
 /* FUNDO LOGIN 2 */
 body.pagina-auth{background-position:center top!important}
+
+.topo{padding-top:10px!important;padding-bottom:6px!important}
+.abas{top:110px!important}
