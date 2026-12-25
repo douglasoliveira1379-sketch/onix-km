@@ -23,15 +23,7 @@
   </div>
 </header>
 
-<nav class="abas" role="tablist">
-  <button class="aba ativa" data-aba="painel" type="button">Painel</button>
-  <button class="aba" data-aba="viagens" type="button">Viagens</button>
-  <button class="aba" data-aba="frota" type="button">Frota</button>
-  <button class="aba" data-aba="ranking" type="button">Ranking</button>
-  <button class="aba" data-aba="telemetria" type="button">Telemetria</button>
-  <button class="aba" data-aba="download" type="button">Download</button>
-<button class="aba" data-aba="perfil" type="button">Perfil</button><button class="aba" data-aba="config" type="button">⚙️ Configurações</button>
-</nav>
+<nav class="abas" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">Missões</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><div class="grupo-aba">CLASSIFICAÇÃO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">Configurações</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button></nav>
 
 <main class="conteudo">
 
@@ -308,7 +300,20 @@
     </form>
     <p class="dica" id="config-status"></p>
   </article>
-</section></main>
+</section><section class="painel" data-painel="missoes" hidden><h2>Missões</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="loja" hidden><h2>Loja Onix</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="empresa" hidden><h2>Criar empresa</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="suporte" hidden><h2>Suporte</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="admin" hidden><h2>Admin</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="economia" hidden>
+<h2>Economia</h2>
+<div class="eco-topo"><div class="moeda-grande">O</div><div><div class="eco-saldo"><span id="saldo-moedas-eco">0</span> moedas</div><p class="eco-sub">Seu saldo de moedas OnixKM</p></div></div>
+<div class="eco-cartoes">
+<div class="eco-cartao"><h3>Ganhar moedas</h3><p>Complete missoes e viagens para acumular moedas.</p><button class="eco-btn" type="button" onclick="document.querySelector('[data-aba=missoes]').click()">Ver missoes</button></div>
+<div class="eco-cartao"><h3>Gastar moedas</h3><p>Troque suas moedas por itens na Loja Onix.</p><button class="eco-btn" type="button" onclick="document.querySelector('[data-aba=loja]').click()">Abrir loja</button></div>
+</div>
+</section>
+</main>
 
 <footer class="rodape"><div id="estatisticas-rodape" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;text-align:center;margin-bottom:12px"></div>OnixKM</footer>
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10151d">
 <title>OnixKM — Entrar</title>
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/style.css"><style>.painel[hidden]{display:none !important;}</style><style>body.pagina-auth{display:flex;align-items:center;justify-content:flex-start;padding:170px 0 70px 7vw;box-sizing:border-box;min-height:100vh}.auth-caixa{margin:0 !important}.credito-douglas{font-size:22px !important;font-weight:700;color:#f5c542 !important;background:rgba(0,0,0,.65);padding:10px 26px;border:1px solid #d4af37;border-radius:999px;left:50% !important;right:auto !important;transform:translateX(-50%);white-space:nowrap}</style>
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body class="pagina-auth">
 
@@ -74,5 +74,26 @@
   import { ligarTelaLogin } from "./js/auth.js";
   ligarTelaLogin();
 </script>
-<p class="credito-douglas">Projeto desenvolvido por Douglas Oliveira</p></body>
+<p class="credito">PROJETO CRIADO POR <strong>DOUGLAS OLIVEIRA</strong></p><p class="credito">PROJETO CRIADO POR <strong>DOUGLAS OLIVEIRA</strong></p><div class="contadores-login">
+<div class="contador"><b data-alvo="1284530">0</b><span>KM RODADOS</span></div>
+<div class="contador"><b data-alvo="148">0</b><span>EMPRESAS</span></div>
+<div class="contador"><b data-alvo="2367">0</b><span>MOTORISTAS</span></div>
+<div class="contador"><b data-alvo="18942">0</b><span>VIAGENS</span></div>
+</div>
+<script type="module">
+import { sb } from "./js/supabase.js";
+var els=document.querySelectorAll('.contador b');
+function anima(el,alvo){var ini=null;function passo(t){if(!ini)ini=t;var p=Math.min((t-ini)/1800,1);
+  el.textContent=Math.floor(alvo*p).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(passo);}
+  requestAnimationFrame(passo);}
+var ranking=await sb.from('ranking').select('empresa,km_total,entregas');
+var km=0,viagens=0,empresas=new Set(),dados=ranking.data||[];
+dados.forEach(function(r){km+=+r.km_total||0;viagens+=+r.entregas||0;if(r.empresa)empresas.add(r.empresa);});
+anima(els[0],Math.round(km));
+anima(els[1],empresas.size);
+anima(els[2],dados.length);
+anima(els[3],viagens);
+console.log('CONTADORES REAIS',km,empresas.size,dados.length,viagens,ranking.error);
+</script>
+</body>
 </html>

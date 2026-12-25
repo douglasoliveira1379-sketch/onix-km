@@ -221,68 +221,241 @@ button, .botao, .btn { background: linear-gradient(90deg, var(--laranja), var(--
 
 /* OnixKM vivo v3 */
 .aba:not(.ativa):not(.active) { background: transparent !important; color: var(--suave) !important; }
+
+[hidden] { display: none !important; }
+
+.credito { position: fixed; left: 0; right: 0; bottom: 18px; text-align: center; letter-spacing: 3px; font-size: 13px; color: #cfe0ff; text-shadow: 0 2px 10px #000; z-index: 5; }
+.credito strong { color: #fff; font-size: 16px; }
+
+.credito { position: fixed; left: 0; right: 0; bottom: 18px; text-align: center; letter-spacing: 3px; font-size: 13px; color: #cfe0ff; text-shadow: 0 2px 10px #000; z-index: 5; }
+.credito strong { color: #fff; font-size: 16px; }
+
+body.pagina-auth { background: linear-gradient(rgba(4,8,20,.45), rgba(4,8,20,.70)), url('../img/fundo-login.jpg') center/cover no-repeat fixed; }
+
+body.pagina-auth { background: linear-gradient(rgba(4,8,20,.45), rgba(4,8,20,.70)), url('../img/fundo-login.jpg') center/cover no-repeat fixed; }
+
+body.pagina-auth { background: linear-gradient(rgba(4,8,20,.45), rgba(4,8,20,.70)), url('../img/fundo-login.jpg') center/cover no-repeat fixed; }
+
+body.pagina-auth .auth-wrap { display: grid; place-items: center; width: 100%; padding-top: 20vh; box-sizing: border-box; }
+
+body.pagina-auth { background: linear-gradient(rgba(4,8,20,.45), rgba(4,8,20,.70)), url('../img/fundo-login.jpg') center/cover no-repeat fixed; }
+
+body.pagina-auth{padding:0!important;margin:0!important;display:block!important} body.pagina-auth .auth-wrap{max-width:480px;margin:0 auto!important;padding:22vh 20px 40px!important} body.pagina-auth .auth-caixa{margin:0 auto!important}
+
+body.pagina-auth .auth-caixa{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;right:auto!important}
+
+body.pagina-auth{background:red!important}
+
+body.pagina-auth{background:none!important} body.pagina-auth .auth-caixa{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content!important;transform:none!important}
+
+body.pagina-auth .auth-caixa{position:fixed!important;left:0!important;right:auto!important;top:15%!important;margin:0!important;transform:none!important}
+
+body.pagina-auth .auth-caixa{left:calc(50vw - 215px)!important;top:calc(50vh - 260px)!important;width:430px!important;max-width:92vw!important}
+
+body.pagina-auth .auth-caixa{left:34vw!important}
+
+body.pagina-auth .auth-caixa{left:31.5vw!important;top:19vh!important}
+
+body.pagina-auth{background:linear-gradient(rgba(4,8,20,.45),rgba(4,8,20,.70)),url(../img/fundo-login.jpg) center/cover no-repeat fixed!important}
+
+body.pagina-auth .auth-caixa{top:24vh!important}
+
+body.pagina-auth{background-position:center top!important}
+
+body.pagina-auth{background-size:78% auto!important;background-color:#040814!important}
+
+body.pagina-auth .auth-caixa{top:28vh!important}
+
+body.pagina-auth{background-size:100%% 100%%!important}
+
+body.pagina-auth{background-size:100% 100%!important}
+
+body.pagina-auth .auth-caixa{left:28vw!important;transform:none!important;rotate:0deg!important}
+
+body.pagina-auth .auth-caixa{left:30vw!important}
+
+body.pagina-auth .auth-caixa{left:36vw!important}
+
+body.pagina-auth .auth-caixa{top:33vh!important}
+
+body.pagina-auth{background-size:130% 100%!important;background-position:left top!important}
+
+body:not(.pagina-auth){background:linear-gradient(rgba(4,8,20,.55),rgba(4,8,20,.78)),url(../img/fundo-login.jpg) center/cover no-repeat fixed!important}
+main,.conteudo,.content{background:transparent!important}
+
+.contadores-login{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;display:flex;gap:52px;z-index:5;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.contador b{display:block;font-size:34px;color:#38bdf8}
+.contador span{color:#fff;font-size:12px;letter-spacing:2px}
+
+.contadores-login{bottom:72px!important}
+
+
+/* LATERAL */
+body:not(.pagina-auth){background:#0c0e13!important;color:#f2f4f8!important;padding-left:248px!important}
+body:not(.pagina-auth)>header{position:fixed!important;left:0;top:0;width:248px;height:104px;z-index:50;background:#10131a!important;border-right:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
+body:not(.pagina-auth) .abas{position:fixed!important;left:0;top:104px;bottom:0;width:248px;z-index:50;background:#10131a!important;border-right:1px solid rgba(255,255,255,.08);display:flex!important;flex-direction:column!important;gap:6px;padding:18px 14px!important;overflow-y:auto}
+body:not(.pagina-auth) .aba{width:100%!important;text-align:left!important;background:transparent!important;color:#aeb6c6!important;border:none!important;border-radius:12px!important;padding:13px 16px!important;font-size:15px!important}
+body:not(.pagina-auth) .aba:hover{background:rgba(255,255,255,.06)!important;color:#fff!important}
+body:not(.pagina-auth) .aba.ativa{background:linear-gradient(135deg,#ff7a1a,#ff9a3d)!important;color:#fff!important;font-weight:700}
+body:not(.pagina-auth) .conteudo{max-width:1180px;margin:0 auto;padding:28px!important}
+body:not(.pagina-auth) .cabecalho h1,body:not(.pagina-auth) h2,body:not(.pagina-auth) h3{color:#fff!important}
+body:not(.pagina-auth) .cabecalho p,body:not(.pagina-auth) .rotulo,body:not(.pagina-auth) .nota,body:not(.pagina-auth) .sub{color:#98a2b8!important}
+body:not(.pagina-auth) .cartao{background:#151922!important;background-image:none!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;box-shadow:0 10px 26px rgba(0,0,0,.28)!important;color:#f2f4f8!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi{background:#151922!important;background-image:none!important}
+body:not(.pagina-auth) .kpi strong{color:#fff!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(3) strong{color:#35d07f!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(4) strong{color:#ff5c5c!important}
+body:not(.pagina-auth) input,body:not(.pagina-auth) select,body:not(.pagina-auth) textarea{background:#0c0e13!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;border-radius:12px!important}
+body:not(.pagina-auth) button.principal{background:linear-gradient(135deg,#ff7a1a,#ff9a3d)!important;color:#fff!important;border:none!important;border-radius:12px!important}
+@media(max-width:820px){body:not(.pagina-auth){padding-left:0!important}body:not(.pagina-auth)>header{position:static!important;width:auto;height:auto}body:not(.pagina-auth) .abas{position:static!important;width:auto;flex-direction:row!important;overflow-x:auto}body:not(.pagina-auth) .aba{width:auto!important;white-space:nowrap}}
+
+/* VIVA */
+body:not(.pagina-auth){background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 500px at 30% 110%,rgba(255,122,26,.22),transparent 60%),linear-gradient(160deg,#0a1230,#070b1e 60%,#0d0a24)!important}
+body:not(.pagina-auth)>header{background:linear-gradient(180deg,#141c44,#0d1330)!important}
+body:not(.pagina-auth) .abas{background:linear-gradient(180deg,#0d1330,#0a0f28 55%,#120e33)!important}
+body:not(.pagina-auth) .aba{color:#c3cdf2!important}
+body:not(.pagina-auth) .aba::before{margin-right:10px}
+body:not(.pagina-auth) .aba:nth-child(1)::before{content:"📊"}
+body:not(.pagina-auth) .aba:nth-child(2)::before{content:"🛣️"}
+body:not(.pagina-auth) .aba:nth-child(3)::before{content:"🎯"}
+body:not(.pagina-auth) .aba:nth-child(4)::before{content:"🚚"}
+body:not(.pagina-auth) .aba:nth-child(5)::before{content:"🏆"}
+body:not(.pagina-auth) .aba:nth-child(6)::before{content:"📡"}
+body:not(.pagina-auth) .aba:nth-child(7)::before{content:"🛒"}
+body:not(.pagina-auth) .aba:nth-child(8)::before{content:"⬇️"}
+body:not(.pagina-auth) .aba:nth-child(9)::before{content:"👤"}
+body:not(.pagina-auth) .aba:nth-child(10)::before{content:"⚙️"}
+body:not(.pagina-auth) .aba:nth-child(11)::before{content:"🏢"}
+body:not(.pagina-auth) .aba:nth-child(12)::before{content:"🎧"}
+body:not(.pagina-auth) .aba:nth-child(13)::before{content:"🛡️"}
+body:not(.pagina-auth) .aba.ativa{background:linear-gradient(135deg,#ff7a1a,#ff4d6d)!important;box-shadow:0 8px 22px rgba(255,90,40,.45)!important}
+body:not(.pagina-auth) .cartao{background:linear-gradient(160deg,rgba(38,52,110,.85),rgba(16,22,52,.92))!important;border:1px solid rgba(140,160,255,.22)!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi{background:linear-gradient(160deg,rgba(38,52,110,.9),rgba(16,22,52,.95))!important}
+body:not(.pagina-auth) .kpi .rotulo{color:#aebbf0!important;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+body:not(.pagina-auth) .kpi .rotulo::before{margin-right:8px;font-size:16px}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(1) .rotulo::before{content:"📦"}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(2) .rotulo::before{content:"🛣️"}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(3) .rotulo::before{content:"💶"}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(4) .rotulo::before{content:"💵"}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(5) .rotulo::before{content:"🚚"}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(6) .rotulo::before{content:"🛡️"}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(1){box-shadow:inset 0 3px 0 #ff7a1a,0 14px 34px rgba(0,0,0,.45)!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(2){box-shadow:inset 0 3px 0 #22d3ee,0 14px 34px rgba(0,0,0,.45)!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(3){box-shadow:inset 0 3px 0 #35d07f,0 14px 34px rgba(0,0,0,.45)!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(4){box-shadow:inset 0 3px 0 #facc15,0 14px 34px rgba(0,0,0,.45)!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(5){box-shadow:inset 0 3px 0 #a78bfa,0 14px 34px rgba(0,0,0,.45)!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(6){box-shadow:inset 0 3px 0 #ff5c5c,0 14px 34px rgba(0,0,0,.45)!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(2) strong{color:#67e8f9!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(3) strong{color:#4ade80!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(4) strong{color:#fde047!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(5) strong{color:#c4b5fd!important}
+body:not(.pagina-auth) .cartoes .cartao:nth-child(6) strong{color:#fca5a5!important}
+body:not(.pagina-auth) canvas{filter:drop-shadow(0 6px 18px rgba(255,122,26,.45))}
+body:not(.pagina-auth) button.principal{background:linear-gradient(135deg,#ff7a1a,#ff4d6d)!important;box-shadow:0 10px 26px rgba(255,90,40,.5)!important;font-weight:700}
+body:not(.pagina-auth) input,body:not(.pagina-auth) select,body:not(.pagina-auth) textarea{background:rgba(7,11,30,.75)!important;border:1px solid rgba(140,160,255,.28)!important}
+
+/* SEM RODAPE */ body:not(.pagina-auth) #estatisticas-rodape{display:none!important}
+/* SEM FOOTER */ body:not(.pagina-auth) footer{display:none!important}
+/* GRUPOS */
+body:not(.pagina-auth) .grupo-aba{color:#7f8fc9;font-size:11px;font-weight:700;letter-spacing:.14em;margin:16px 10px 4px}
+body:not(.pagina-auth) .grupo-aba:first-child{margin-top:2px}
+body:not(.pagina-auth) .aba[data-aba="painel"]::before{content:"📊"}
+body:not(.pagina-auth) .aba[data-aba="viagens"]::before{content:"🛣️"}
+body:not(.pagina-auth) .aba[data-aba="missoes"]::before{content:"🎯"}
+body:not(.pagina-auth) .aba[data-aba="perfil"]::before{content:"👤"}
+body:not(.pagina-auth) .aba[data-aba="frota"]::before{content:"🚚"}
+body:not(.pagina-auth) .aba[data-aba="empresa"]::before{content:"🏢"}
+body:not(.pagina-auth) .aba[data-aba="loja"]::before{content:"🛒"}
+body:not(.pagina-auth) .aba[data-aba="ranking"]::before{content:"🏆"}
+body:not(.pagina-auth) .aba[data-aba="telemetria"]::before{content:"📡"}
+body:not(.pagina-auth) .aba[data-aba="download"]::before{content:"⬇️"}
+body:not(.pagina-auth) .aba[data-aba="config"]::before{content:"⚙️"}
+body:not(.pagina-auth) .aba[data-aba="suporte"]::before{content:"🎧"}
+body:not(.pagina-auth) .aba[data-aba="admin"]::before{content:"🛡️"}
+
+/* GRUPOS ICONES */
+body:not(.pagina-auth) .aba[data-aba="painel"]::before{content:"\1F4CA "}
+body:not(.pagina-auth) .aba[data-aba="viagens"]::before{content:"\1F6E3\FE0F "}
+body:not(.pagina-auth) .aba[data-aba="missoes"]::before{content:"\1F3AF "}
+body:not(.pagina-auth) .aba[data-aba="perfil"]::before{content:"\1F464 "}
+body:not(.pagina-auth) .aba[data-aba="frota"]::before{content:"\1F69A "}
+body:not(.pagina-auth) .aba[data-aba="empresa"]::before{content:"\1F3E2 "}
+body:not(.pagina-auth) .aba[data-aba="loja"]::before{content:"\1F6D2 "}
+body:not(.pagina-auth) .aba[data-aba="ranking"]::before{content:"\1F3C6 "}
+body:not(.pagina-auth) .aba[data-aba="telemetria"]::before{content:"\1F4E1 "}
+body:not(.pagina-auth) .aba[data-aba="download"]::before{content:"\2B07\FE0F "}
+body:not(.pagina-auth) .aba[data-aba="config"]::before{content:"\2699\FE0F "}
+body:not(.pagina-auth) .aba[data-aba="suporte"]::before{content:"\1F3A7 "}
+body:not(.pagina-auth) .aba[data-aba="admin"]::before{content:"\1F6E1\FE0F "}
+
+/* MOEDAS TOPO */
+body:not(.pagina-auth) .topo-extra{display:flex;align-items:center;gap:10px;margin-left:auto}
+body:not(.pagina-auth) .sino{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;width:40px;height:40px;font-size:17px;cursor:pointer}
+body:not(.pagina-auth) .sino-num{position:absolute;top:-5px;right:-5px;background:#22c7e6;color:#04222b;font-size:11px;font-weight:800;border-radius:999px;min-width:18px;height:18px;line-height:18px;text-align:center}
+body:not(.pagina-auth) .moedas{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(255,193,7,.18),rgba(255,152,0,.10));border:1px solid rgba(255,193,7,.45);color:#ffd54f;font-weight:800;font-size:16px;border-radius:999px;padding:8px 16px;cursor:pointer}
+body:not(.pagina-auth) .moedas:hover{border-color:#ffc107}
+body:not(.pagina-auth) .moeda-icone{font-size:18px}
+body:not(.pagina-auth) .usuario-info{margin-left:0}
+
+/* MOEDAS AJUSTE */
+body:not(.pagina-auth) .topo{display:flex!important;align-items:center!important;justify-content:space-between!important}
+body:not(.pagina-auth) .topo-direita{display:flex!important;align-items:center!important;gap:12px!important;margin-left:auto!important}
+body:not(.pagina-auth) .topo-extra{margin-left:0!important}
+body:not(.pagina-auth) .moeda-icone{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe082,#ffb300 70%);color:#7a5200;font-size:12px;font-weight:900;box-shadow:inset 0 0 0 2px rgba(122,82,0,.35)}
+
+/* ECONOMIA */
+body:not(.pagina-auth) .aba-economia{color:#ffd54f!important;font-weight:700}
+body:not(.pagina-auth) .aba[data-aba="economia"]::before{content:"O";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe082,#ffb300 70%);color:#7a5200;font-size:11px;font-weight:900;box-shadow:inset 0 0 0 2px rgba(122,82,0,.35)}
+body:not(.pagina-auth) .selo-novo{margin-left:auto;background:#ffc107;color:#4a3200;font-size:9px;font-weight:900;border-radius:999px;padding:2px 7px;letter-spacing:.06em}
+body:not(.pagina-auth) .eco-topo{display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,rgba(255,193,7,.14),rgba(255,152,0,.05));border:1px solid rgba(255,193,7,.35);border-radius:18px;padding:26px;margin:14px 0 18px}
+body:not(.pagina-auth) .moeda-grande{display:flex;align-items:center;justify-content:center;width:104px;height:104px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff3c4,#ffd54f 45%,#ffb300 78%,#e08e00);color:#8a5a00;font-size:46px;font-weight:900;box-shadow:inset 0 0 0 6px rgba(138,90,0,.35),inset 0 0 0 12px rgba(255,255,255,.18),0 10px 28px rgba(255,179,0,.35)}
+body:not(.pagina-auth) .eco-saldo{font-size:40px;font-weight:900;color:#ffd54f;line-height:1}
+body:not(.pagina-auth) .eco-sub{color:#aebadd;margin:6px 0 0}
+body:not(.pagina-auth) .eco-cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+body:not(.pagina-auth) .eco-cartao{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:20px}
+body:not(.pagina-auth) .eco-cartao h3{margin:0 0 8px}
+body:not(.pagina-auth) .eco-cartao p{color:#aebadd;margin:0 0 16px}
+body:not(.pagina-auth) .eco-btn{background:linear-gradient(135deg,#ffd54f,#ffb300);color:#4a3200;border:0;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer}
+
+/* SIMBOLO ONIX */
+body:not(.pagina-auth) .simbolo-onix{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 20px 7px 8px}
+body:not(.pagina-auth) .simbolo-icone{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff5f6d,#ff2e9a);color:#fff;font-weight:900;font-size:15px;box-shadow:0 6px 18px rgba(255,46,154,.45)}
+body:not(.pagina-auth) .simbolo-nome{color:#fff;font-weight:900;font-size:18px;letter-spacing:.22em}
+
 /* TEMA ONIX OURO V2 */
 body:not(.pagina-auth){background:linear-gradient(rgba(0,0,0,.92),rgba(5,5,5,.96)),url(../img/fundo-login.jpg) center/cover no-repeat fixed!important;color:#f5ecd2!important}
-body:not(.pagina-auth) .cartao{background:rgba(12,12,12,.88)!important;border:1px solid rgba(212,175,55,.35)!important;box-shadow:inset 0 3px 0 #d4af37,0 12px 30px rgba(0,0,0,.6)!important}
-body:not(.pagina-auth) .aba.ativa,body:not(.pagina-auth) button.principal{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a)!important;color:#000!important;font-weight:bold!important}
-body:not(.pagina-auth) th,body:not(.pagina-auth) .kpi strong{color:#d4af37!important}
+body:not(.pagina-auth) .cabecalho h1,body:not(.pagina-auth) h2,body:not(.pagina-auth) h3{color:#fff!important}
+body:not(.pagina-auth) .cabecalho p,body:not(.pagina-auth) .rotulo,body:not(.pagina-auth) .nota,body:not(.pagina-auth) .sub{color:#cbbd8f!important}
+body:not(.pagina-auth) .cartao{background:rgba(12,12,12,.88)!important;border:1px solid rgba(212,175,55,.35)!important;border-radius:18px!important;box-shadow:inset 0 3px 0 #d4af37,0 12px 30px rgba(0,0,0,.6)!important;color:#f5ecd2!important;backdrop-filter:blur(8px)}
+body:not(.pagina-auth) .kpi strong{color:#d4af37!important}
+body:not(.pagina-auth) .aba{background:rgba(12,12,12,.85)!important;color:#e8dcc0!important;border:1px solid rgba(212,175,55,.3)!important}
+body:not(.pagina-auth) .aba.ativa{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a)!important;color:#000!important;border-color:transparent!important;font-weight:bold!important}
+body:not(.pagina-auth) input,body:not(.pagina-auth) select,body:not(.pagina-auth) textarea{background:rgba(0,0,0,.7)!important;border:1px solid rgba(212,175,55,.35)!important;color:#fff!important;border-radius:12px!important}
+body:not(.pagina-auth) button.principal{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a)!important;color:#000!important;border:none!important;border-radius:12px!important;font-weight:bold!important}
+body:not(.pagina-auth) table{color:#f5ecd2!important}
+body:not(.pagina-auth) th{color:#d4af37!important}
+
 /* TEMA LOGIN OURO V2 */
 body.pagina-auth{background:radial-gradient(circle at top,#2a2410 0%,#050505 55%,#000 100%)!important;color:#f5ecd2!important}
 body.pagina-auth h1,body.pagina-auth h2{color:#d4af37!important}
+body.pagina-auth p,body.pagina-auth label{color:#e8dcc0!important}
 body.pagina-auth input{background:rgba(0,0,0,.75)!important;border:1px solid rgba(212,175,55,.45)!important;color:#fff!important;border-radius:12px!important}
+body.pagina-auth input::placeholder{color:#a99a6b!important}
 body.pagina-auth button{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a)!important;color:#000!important;border:none!important;border-radius:12px!important;font-weight:bold!important}
 body.pagina-auth a{color:#d4af37!important}
-/* Fundo do login Ônix KM */
-body:has(.auth-caixa) {
-  background: url('../fundo-onix.jpg.jpg') center center / cover no-repeat fixed !important;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding: 90px 16px 50px;
-  box-sizing: border-box;
-}
-.auth-caixa {
-  background: rgba(0,0,0,0.82) !important;
-  margin: auto;
-  position: relative;
-  z-index: 2;
-}
-.credito-douglas {
-  position: fixed;
-  bottom: 14px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #d4af37;
-  font-size: 14px;
-  z-index: 3;
-  text-shadow: 0 1px 4px #000;
-}
-/* Ajeitar Entrar / Criar conta */
-.escondido, .oculto {
-  display: none !important;
-}
-.auth-caixa {
-  width: 100%;
-  max-width: 380px;
-  padding: 24px !important;
-}
-.auth-abas {
-  display: flex;
-  gap: 8px;
-}
-.auth-abas button {
-  flex: 1;
-}
-.painel[hidden] {
-  display: none !important;
-}
-.abas {
-  display: flex;
-  gap: 8px;
-}
-.abas .aba {
-  flex: 1;
-}
+
+/* LOGIN CENTRALIZADO */
+body.pagina-auth{display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box}
+body.pagina-auth .auth-caixa{position:static;left:auto;right:auto;top:auto;transform:none;margin:0 auto}
+
+/* LOGIN CENTRALIZADO 2 */
+body.pagina-auth .auth-caixa{position:fixed;left:50%;top:50%;right:auto;transform:translate(-50%,-50%);margin:0;z-index:5}
+
+/* LOGIN CENTRALIZADO 3 */
+body.pagina-auth .auth-caixa{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;rotate:0deg!important;margin:0!important;z-index:5!important}
+
+/* FUNDO LOGIN */
+body.pagina-auth{background:linear-gradient(rgba(4,8,20,.30),rgba(4,8,20,.50)),url('../img/fundo-login.jpg') center/cover no-repeat fixed!important}
+
+/* FUNDO LOGIN 2 */
+body.pagina-auth{background-position:center top!important}
