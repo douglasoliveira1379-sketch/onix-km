@@ -462,3 +462,5 @@ body.pagina-auth{background-position:center top!important}
 
 .topo{padding-top:10px!important;padding-bottom:6px!important}
 .abas{top:110px!important}
+
+body:not(.pagina-auth){padding-left:300px!important}body:not(.pagina-auth)>header{width:300px!important;background:#0d1330!important;border-bottom:none!important}body:not(.pagina-auth) .abas{width:300px!important;top:104px!important}
