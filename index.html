@@ -6,7 +6,38 @@
 <meta name="theme-color" content="#10151d">
 <title>OnixKM — Painel do motorista</title>
 <link rel="stylesheet" href="css/style.css?v=99">
-</head>
+<style>
+.cartoes article{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.cartoes article::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.5))}
+.cartoes article>*{position:relative;z-index:1}
+.cartoes article:nth-child(1){background-image:url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=60")}
+.cartoes article:nth-child(2){background-image:url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=60")}
+.cartoes article:nth-child(3){background-image:url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=60")}
+.cartoes article:nth-child(4){background-image:url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=60")}
+.cartoes article:nth-child(5){background-image:url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=60")}
+.kpi-icone{font-size:0!important}
+.cartoes article:nth-child(1) .kpi-icone::after{content:"\1F69B ";font-size:22px}
+.cartoes article:nth-child(2) .kpi-icone::after{content:"\1F6E3 ";font-size:22px}
+.cartoes article:nth-child(3) .kpi-icone::after{content:"\1FA99 ";font-size:22px}
+.cartoes article:nth-child(4) .kpi-icone::after{content:"\1F69A ";font-size:22px}
+.cartoes article:nth-child(5) .kpi-icone::after{content:"\1F527 ";font-size:22px}<style>
+body:not(.pagina-auth) .cartoes .cartao.kpi{position:relative;overflow:hidden;background-size:cover!important;background-position:center!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(1){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.45)),url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(2){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.45)),url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(3){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.45)),url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(4){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.45)),url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(5){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.45)),url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+.cartoes .cartao.kpi:nth-child(1) .rotulo::before{content:"\1F69B "!important}
+.cartoes .cartao.kpi:nth-child(2) .rotulo::before{content:"\1F6E3 "!important}
+.cartoes .cartao.kpi:nth-child(3) .rotulo::before{content:"\1FA99 "!important}
+.cartoes .cartao.kpi:nth-child(4) .rotulo::before{content:"\1F69A "!important}
+.cartoes .cartao.kpi:nth-child(5) .rotulo::before{content:"\1F527 "!important}body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(1) .rotulo::before{content:"\1F69B "!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(2) .rotulo::before{content:"\1F6E3 "!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(3) .rotulo::before{content:"\1FA99 "!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(4) .rotulo::before{content:"\1F69A "!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{content:"\1F527 "!important}body:not(.pagina-auth) .cartoes .cartao.kpi::before{content:none!important;display:none!important}
+</style>body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(3) .rotulo::before{content:"\1F4B0 "!important}
+</style></head>
 <body>
 
 <header class="topo">
