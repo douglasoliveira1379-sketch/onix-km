@@ -362,7 +362,7 @@ function ligarConfig() {
 
 ligarConfig();
 async function enviarEmbedViagem(r) {
-  const url = localStorage.getItem("discordWebhook");
+  const url = "https://discord.com/api/webhooks/1584324635405717675/Qg6nFsVKoJ9id0ty94kjWKzRc1mxNkLlQoud2gwn92pi0Zpy5QoVekeWTBAm8i2d25-Z";
   if (!url) return;
   const motorista = estado.perfil?.nome_exibicao || estado.perfil?.nome || "Motorista";
   const simbolo = r.moeda === "USD" ? "$" : "€";
