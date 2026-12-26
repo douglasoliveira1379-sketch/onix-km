@@ -1,6 +1,6 @@
 ﻿(function(){
 var css=document.createElement('style');
-css.textContent='#empresa-minha .card{border-radius:16px;padding:18px;margin:14px 0}#emp-abas{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.emp-aba{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#161616;color:#bbb;font-weight:700;cursor:pointer}.emp-aba.on{background:#f5c518;color:#111;border-color:#f5c518}.rk-linha{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #262626}.rk-pos{font-size:20px;width:36px;text-align:center}.rk-km{margin-left:auto;font-weight:800;color:#f5c518}';
+css.textContent='#empresa-minha .card{background:linear-gradient(160deg,#0d1b2e,#0a1420);border:1px solid #1d3a52;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}#empresa-minha h3{color:#fff}#emp-abas{display:flex;gap:6px;margin:14px 0;padding:6px;border-radius:999px;background:rgba(20,40,60,.55);border:1px solid #1d3a52;backdrop-filter:blur(8px)}.emp-aba{flex:1;padding:11px;border-radius:999px;border:none;background:transparent;color:#9fb6c9;font-weight:700;cursor:pointer}.emp-aba.on{background:linear-gradient(90deg,#00c853,#00e676);color:#04150a;box-shadow:0 0 18px rgba(0,230,118,.45)}.rk-linha{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #1d3a52}.rk-pos{font-size:20px;width:36px;text-align:center}.rk-km{margin-left:auto;font-weight:800;color:#00e676}.emp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.emp-stat{background:linear-gradient(160deg,#0d1b2e,#0a1420);border:1px solid #1d3a52;border-radius:16px;padding:16px 8px;text-align:center}.emp-stat b{display:block;font-size:24px;color:#00e676}.emp-stat span{font-size:12px;color:#9fb6c9}';
 document.head.appendChild(css);
 function montar(){
 var box=document.getElementById('empresa-minha');
@@ -20,6 +20,14 @@ var config=el.querySelector&&el.querySelector('#emp-edit-nome,#ep-publico,[id^="
 var tit=[].slice.call(paineis.geral.querySelectorAll('h1,h2,h3,h4')).find(function(e){return e.textContent.indexOf('Configura')>-1&&e.textContent.indexOf('empresa')>-1;});
 if(tit){var wrap=document.createElement('div');wrap.className='card';var no=tit;while(no){var prox=no.nextSibling;wrap.appendChild(no);no=prox;}paineis.config.appendChild(wrap);}
 if(!document.getElementById('emp-edit-nome')){abas.querySelector('[data-p="config"]').remove();paineis.config.remove();}
+var st=document.createElement('div');st.className='emp-stats';
+var membros=empDados.perfis.filter(function(x){return x.empresa_id===empDados.minha.id;});
+st.innerHTML='<div class="emp-stat"><b>'+membros.length+'</b><span>Motoristas</span></div><div class="emp-stat"><b id="emp-km">...</b><span>Km rodados</span></div><div class="emp-stat"><b id="emp-viagens">...</b><span>Viagens</span></div>';
+paineis.geral.prepend(st);
+sb.from('viagens').select('km_rodado').in('user_id',membros.map(function(m){return m.id;})).then(function(r){
+var km=(r.data||[]).reduce(function(a,v){return a+(+v.km_rodado||0);},0);
+document.getElementById('emp-km').textContent=Math.round(km).toLocaleString('pt-BR');
+document.getElementById('emp-viagens').textContent=(r.data||[]).length;});
 abas.addEventListener('click',function(e){
 var b=e.target.closest('.emp-aba');if(!b)return;
 abas.querySelectorAll('.emp-aba').forEach(function(x){x.classList.toggle('on',x===b);});
