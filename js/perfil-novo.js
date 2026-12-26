@@ -23,7 +23,7 @@ sec.innerHTML=`
 </style>
 <div class="pf-capa"><button class="pf-eng" id="pf-eng" title="Editar perfil">⚙️</button></div>
 <div class="pf-topo"><img class="pf-foto" id="pf-foto" alt="">
-<div><div class="pf-nome"><span id="pf-nome">Motorista</span> <span id="pf-bandeira"></span></div>
+<div><div class="pf-nome"><span id="pf-nome">Motorista</span> <img id="pf-bandeira" style="width:30px;border-radius:4px;vertical-align:middle" alt=""></div>
 <div class="pf-sub" id="pf-desde"></div><div class="pf-sub">Divisão: <span id="perfil-divisao">Bronze</span></div></div></div>
 <div class="pf-cards">
 <div class="pf-card"><b id="pf-ent-mes">0</b><span>Entregas no mês</span></div>
@@ -55,7 +55,7 @@ async function carregar(){
 const {data:{user:u}}=await sb.auth.getUser(); if(!u)return; user=u;
 const {data:p}=await sb.from('perfis').select('*').eq('id',u.id).single(); perfil=p||{};
 $('pf-nome').textContent=perfil.nome||'Motorista';
-$('pf-bandeira').textContent=bandeira(perfil.pais||'BR');
+$('pf-bandeira').src='https://flagcdn.com/w80/'+codPais(perfil.pais).toLowerCase()+'.png';
 if(perfil.foto_url)$('pf-foto').src=perfil.foto_url;
 if(u.created_at)$('pf-desde').textContent='Membro desde '+new Date(u.created_at).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
 $('pf-nome-edit').value=perfil.nome||'';$('pf-empresa-edit').value=perfil.empresa||'';$('pf-email-edit').value=u.email||'';$('pf-pais-edit').value=codPais(perfil.pais);
