@@ -49,6 +49,7 @@ const estado = {
   document.querySelectorAll("[data-aba]").forEach((b) => {
     b.onclick = () => trocarAba(b.dataset.aba);
   });
+  try{var salva=localStorage.getItem('rk-aba');if(salva&&document.querySelector('[data-painel="'+salva+'"]'))trocarAba(salva);}catch(e){}
 
   const btnAdd = document.getElementById("btn-add-veiculo");
   if (btnAdd) btnAdd.onclick = abrirFormularioVeiculo;
@@ -79,6 +80,7 @@ const estado = {
 // Abas
 // ------------------------------------------------------------
 function trocarAba(nome) {
+  if(!document.querySelector('[data-painel="'+nome+'"]'))return;try{localStorage.setItem('rk-aba',nome);}catch(e){}
   document.querySelectorAll("[data-aba]").forEach((b) =>
     b.classList.toggle("ativa", b.dataset.aba === nome)
   );
