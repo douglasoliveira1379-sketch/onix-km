@@ -1,7 +1,41 @@
 ﻿(function(){
 var css=document.createElement('style');
-css.textContent='#empresa-minha .card{background:linear-gradient(160deg,#0d1b2e,#0a1420);border:1px solid #1d3a52;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}#empresa-minha h3{color:#fff}#emp-abas{display:flex;gap:6px;margin:14px 0;padding:6px;border-radius:999px;background:rgba(20,40,60,.55);border:1px solid #1d3a52;backdrop-filter:blur(8px)}.emp-aba{flex:1;padding:11px;border-radius:999px;border:none;background:transparent;color:#9fb6c9;font-weight:700;cursor:pointer}.emp-aba.on{background:linear-gradient(90deg,#00c853,#00e676);color:#04150a;box-shadow:0 0 18px rgba(0,230,118,.45)}.rk-linha{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #1d3a52}.rk-pos{font-size:20px;width:36px;text-align:center}.rk-km{margin-left:auto;font-weight:800;color:#00e676}.emp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.emp-stat{background:linear-gradient(160deg,#0d1b2e,#0a1420);border:1px solid #1d3a52;border-radius:16px;padding:16px 8px;text-align:center}.emp-stat b{display:block;font-size:24px;color:#00e676}.emp-stat span{font-size:12px;color:#9fb6c9}';
-document.head.appendChild(css);
+css.textContent='#empresa-minha .card{background:linear-gradient(160deg,#0d1b2e,#0a1420);border:1px solid #1d3a52;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}#empresa-minha h3{color:#fff}#emp-abas{display:flex;gap:6px;margin:14px 0;padding:6px;border-radius:999px;background:rgba(20,40,60,.55);border:1px solid #1d3a52;backdrop-filter:blur(8px)}.emp-aba{flex:1;padding:11px;border-radius:999px;border:none;background:transparent;color:#9fb6c9;font-weight:700;cursor:pointer}.emp-aba.on{background:linear-gradient(90deg,#00c853,#00e676);color:#04150a;box-shadow:0 0 18px rgba(0,230,118,.45)}.rk-linha{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #1d3a52}.rk-pos{font-size:20px;width:36px;text-align:center}.rk-km{margin-left:auto;font-weight:800;color:#00e676}.emp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.emp-stat{background:linear-gradient(160deg,#0d1b2e,#0a1420);border:1px solid #1d3a52;border-radius:16px;padding:16px 8px;text-align:center}.emp-stat b{display:block;font-size:24px;color:#00e676}.emp-stat span{font-size:12px;color:#9fb6c9}.rk-podio{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:18px 0 8px}.rk-top{text-align:center;width:30%}.rk-av{width:58px;height:58px;margin:0 auto;border-radius:50%;background:linear-gradient(160deg,#12314d,#0a1420);border:2px solid #1d3a52;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#00e676}.rk-top.um .rk-av{width:74px;height:74px;font-size:30px;border-color:#ffd54f;box-shadow:0 0 22px rgba(255,213,79,.45)}.rk-base{margin-top:8px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#00c853,#007a33);color:#04150a;font-weight:900;padding:8px 4px}.rk-nome{font-weight:700;font-size:13px;margin-top:8px;word-break:break-word}.rk-top small{color:#00e676;font-weight:700}';
+document.head.appendChild(css);css.textContent+=`.rk-base{align-items:center!important;justify-content:flex-start!important;text-align:center!important}
+.rk-top:nth-child(2) .rk-num{color:#ffd54f!important;text-shadow:0 0 20px rgba(255,193,7,.8)!important}
+.rk-placa{margin-left:auto!important;margin-right:auto!important}`;css.textContent+=`.rk-top:nth-child(1) .rk-base,.rk-top:nth-child(2) .rk-base,.rk-top:nth-child(3) .rk-base{background:linear-gradient(180deg,#33465c,#0a141f 70%)!important}
+.rk-placa{color:#fff!important;background:rgba(0,0,0,.65)!important}
+.rk-placa small{background:none!important;color:#00e676!important;font-size:14px!important}
+.rk-num{color:#ffd54f!important}
+.rk-top:nth-child(1) .rk-num{color:#eceff1!important}
+.rk-top:nth-child(3) .rk-num{color:#ffab91!important}`;css.textContent+=`.rk-podio{max-width:640px;padding:30px 22px 0;gap:6px}
+.rk-coroa{font-size:36px;line-height:1;filter:drop-shadow(0 4px 10px rgba(255,193,7,.55))}
+.rk-av{margin-top:6px;border:3px solid #00e676;box-shadow:0 0 24px rgba(0,230,118,.65)}
+.rk-top:nth-child(1) .rk-av{border-color:#cfd8dc;box-shadow:0 0 20px rgba(207,216,220,.6)}
+.rk-top:nth-child(2) .rk-av{border-color:#ffd54f}
+.rk-top:nth-child(3) .rk-av{border-color:#ff8a65;box-shadow:0 0 20px rgba(255,138,101,.6)}
+.rk-base{clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);background:linear-gradient(180deg,#33465c,#0a141f 70%);border-radius:0;flex-direction:column;align-items:center;justify-content:flex-start;padding:22px 8px 0;box-shadow:none}
+.rk-num{font-size:46px;font-weight:900;color:#ffd54f;text-shadow:0 0 20px rgba(255,193,7,.75);line-height:1}
+.rk-top:nth-child(1) .rk-num{color:#eceff1;text-shadow:0 0 18px rgba(236,239,241,.7)}
+.rk-top:nth-child(3) .rk-num{color:#ffab91;text-shadow:0 0 18px rgba(255,138,101,.7)}
+.rk-placa{background:rgba(0,0,0,.6);border:1px solid rgba(255,213,79,.55);border-radius:10px;padding:7px 12px;margin-top:12px;max-width:92%}
+.rk-top:nth-child(1) .rk-placa{border-color:rgba(207,216,220,.55)}
+.rk-top:nth-child(3) .rk-placa{border-color:rgba(255,138,101,.55)}
+.rk-placa b{display:block;font-size:13px;word-break:break-word}
+.rk-placa small{background:none;padding:0;margin-top:2px}`;css.textContent+=`.rk-podio{background:radial-gradient(ellipse at 50% 0%,rgba(0,230,118,.22),rgba(13,33,55,.55) 65%);border:1px solid rgba(0,230,118,.3);border-radius:20px;padding:26px 18px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.rk-av{background:linear-gradient(160deg,#1e88e5,#0a1a2c)}
+.rk-nome{display:inline-block;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px}
+.rk-top small{display:inline-block;margin-top:6px;background:rgba(0,230,118,.16);padding:2px 10px;border-radius:999px}
+.rk-base{margin-top:10px}`;css.textContent+=`.rk-podio{max-width:560px;margin:28px auto 12px;gap:10px}
+.rk-top{width:32%}
+.rk-base{border-radius:14px 14px 6px 6px;font-size:24px;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 12px 26px rgba(0,0,0,.4)}
+.rk-top:nth-child(1) .rk-base{background:linear-gradient(180deg,#eceff1,#90a4ae)}
+.rk-top:nth-child(1) .rk-av{border-color:#cfd8dc;color:#eceff1}
+.rk-top:nth-child(2) .rk-base{background:linear-gradient(180deg,#ffe082,#ffb300)}
+.rk-top:nth-child(2) .rk-av{animation:rkGlow 1.8s ease-in-out infinite}
+.rk-top:nth-child(3) .rk-base{background:linear-gradient(180deg,#ffccbc,#d84315)}
+.rk-top:nth-child(3) .rk-av{border-color:#ffab91;color:#ffccbc}
+@keyframes rkGlow{0%,100%{box-shadow:0 0 14px rgba(255,213,79,.35)}50%{box-shadow:0 0 34px rgba(255,213,79,.8)}}`;
 function montar(){
 var box=document.getElementById('empresa-minha');
 if(!box||box.hidden||document.getElementById('emp-abas')||typeof empDados==='undefined'||!empDados.minha)return;
@@ -42,7 +76,13 @@ var r=await sb.from('viagens').select('user_id,km_rodado').in('user_id',ids);
 var soma={};(r.data||[]).forEach(function(v){soma[v.user_id]=(soma[v.user_id]||0)+(+v.km_rodado||0);});
 membros.sort(function(a,b){return (soma[b.id]||0)-(soma[a.id]||0);});
 var medalha=['🥇','🥈','🥉'];
-p.innerHTML='<div class="card"><h3>🏆 Ranking interno</h3><p style="color:#999">Só motoristas da empresa, por km rodado.</p>'+membros.map(function(m,i){
+var ordem=[1,0,2];
+var altura={0:200,1:158,2:126};
+var coroa=['&#128081;','&#129352;','&#129353;'];
+var podio='<div class="rk-podio">'+ordem.map(function(i){var m=membros[i]||{nome:'Vago'};
+return '<div class="rk-top'+(i===0?' um':'')+'"><div class="rk-coroa">'+coroa[i]+'</div><div class="rk-av">'+(m.nome||'M').charAt(0).toUpperCase()+'</div><div class="rk-base" style="height:'+altura[i]+'px"><div class="rk-num">'+(i+1)+'&#186;</div><div class="rk-placa"><b>'+(m.nome||'Motorista')+'</b><small>'+Math.round(soma[m.id]||0).toLocaleString('pt-BR')+' km</small></div></div></div>';}).join('')+'</div>';
+
+p.innerHTML='<div class="card"><h3>🏆 Ranking interno</h3><p style="color:#999">Só motoristas da empresa, por km rodado.</p>'+podio+membros.map(function(m,i){
 return '<div class="rk-linha"><span class="rk-pos">'+(medalha[i]||(i+1)+'º')+'</span><b>'+(m.nome||m.apelido||'Motorista')+'</b><span class="rk-km">'+Math.round(soma[m.id]||0).toLocaleString('pt-BR')+' km</span></div>';}).join('')+'</div>';
 }
 new MutationObserver(montar).observe(document.body,{childList:true,subtree:true});
