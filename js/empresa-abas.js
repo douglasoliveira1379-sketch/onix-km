@@ -1,7 +1,17 @@
 ﻿(function(){
 var css=document.createElement('style');
 css.textContent='#empresa-minha .card{background:linear-gradient(160deg,#0d1b2e,#0a1420);border:1px solid #1d3a52;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}#empresa-minha h3{color:#fff}#emp-abas{display:flex;gap:6px;margin:14px 0;padding:6px;border-radius:999px;background:rgba(20,40,60,.55);border:1px solid #1d3a52;backdrop-filter:blur(8px)}.emp-aba{flex:1;padding:11px;border-radius:999px;border:none;background:transparent;color:#9fb6c9;font-weight:700;cursor:pointer}.emp-aba.on{background:linear-gradient(90deg,#00c853,#00e676);color:#04150a;box-shadow:0 0 18px rgba(0,230,118,.45)}.rk-linha{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #1d3a52}.rk-pos{font-size:20px;width:36px;text-align:center}.rk-km{margin-left:auto;font-weight:800;color:#00e676}.emp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.emp-stat{background:linear-gradient(160deg,#0d1b2e,#0a1420);border:1px solid #1d3a52;border-radius:16px;padding:16px 8px;text-align:center}.emp-stat b{display:block;font-size:24px;color:#00e676}.emp-stat span{font-size:12px;color:#9fb6c9}.rk-podio{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:18px 0 8px}.rk-top{text-align:center;width:30%}.rk-av{width:58px;height:58px;margin:0 auto;border-radius:50%;background:linear-gradient(160deg,#12314d,#0a1420);border:2px solid #1d3a52;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#00e676}.rk-top.um .rk-av{width:74px;height:74px;font-size:30px;border-color:#ffd54f;box-shadow:0 0 22px rgba(255,213,79,.45)}.rk-base{margin-top:8px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#00c853,#007a33);color:#04150a;font-weight:900;padding:8px 4px}.rk-nome{font-weight:700;font-size:13px;margin-top:8px;word-break:break-word}.rk-top small{color:#00e676;font-weight:700}';
-document.head.appendChild(css);css.textContent+=`.rk-podio{position:relative;overflow:hidden}
+document.head.appendChild(css);css.textContent+=`#empresa-minha div[style*="190px"]{display:none!important}
+#empresa-minha div[style*="-55px"]{margin-top:16px!important}
+.emp-banner{position:relative;overflow:hidden;border-radius:20px;margin:0 0 16px;padding:34px 30px;min-height:150px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#04101e 20%,#0a2a4a 55%,#005c2e 130%);border:1px solid rgba(0,230,118,.35);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.emp-banner::before{content:'';position:absolute;left:0;right:0;bottom:16px;height:6px;background:repeating-linear-gradient(90deg,#ffd54f 0 46px,transparent 46px 82px);opacity:.85;animation:rkRoad 1.1s linear infinite}
+@keyframes rkRoad{to{background-position-x:82px}}
+.emp-banner::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(0,230,118,.35),transparent 55%)}
+.emp-banner-txt{position:relative;z-index:1;display:flex;align-items:center;gap:18px}
+.emp-banner-txt h2{margin:0;font-size:clamp(26px,5vw,44px);font-weight:900;letter-spacing:.5px;text-transform:uppercase;background:linear-gradient(180deg,#fff,#8fd8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px rgba(0,176,255,.45))}
+.emp-banner-txt p{margin:6px 0 0;color:#b9f6ca;font-size:16px}
+.emp-banner-truck{position:relative;z-index:1;font-size:clamp(70px,13vw,128px);line-height:1;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6));animation:rkTruck 2.4s ease-in-out infinite}
+@keyframes rkTruck{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}`;css.textContent+=`.rk-podio{position:relative;overflow:hidden}
 .rk-podio::before{content:'';position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(2px 2px at 82% 16%,#b9f6ca,transparent),radial-gradient(3px 3px at 65% 34%,#fff,transparent),radial-gradient(2px 2px at 30% 10%,#ffe082,transparent),radial-gradient(2px 2px at 92% 42%,#fff,transparent),radial-gradient(2px 2px at 6% 52%,#b9f6ca,transparent);opacity:.85;pointer-events:none}
 .rk-podio::after{content:'';position:absolute;top:-10%;left:50%;width:340px;height:120%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,213,79,.28),transparent 70%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
 .rk-top{position:relative;z-index:1}
@@ -59,6 +69,13 @@ if(!box||box.hidden||document.getElementById('emp-abas')||typeof empDados==='und
 var filhos=[].slice.call(box.children);
 if(filhos.length<2)return;
 
+if(!document.querySelector('.emp-banner')&&window.empDados&&empDados.minha){
+var bn=document.createElement('div');bn.className='emp-banner';
+bn.innerHTML='<div class="emp-banner-txt">'+(window.empBrasao?empBrasao(empDados.minha):'')+'<div><h2>'+empDados.minha.nome+'</h2><p>'+(empDados.minha.descricao||'Transporte com forca e estilo')+'</p></div></div><div class="emp-banner-truck">&#128667;</div>';
+if(empDados.minha.banner_url){bn.style.backgroundImage='linear-gradient(90deg,rgba(2,10,20,.88) 25%,rgba(2,10,20,.25) 70%),url('+empDados.minha.banner_url+')';bn.style.backgroundSize='cover';bn.style.backgroundPosition='center';bn.style.minHeight='220px';var tr=bn.querySelector('.emp-banner-truck');if(tr)tr.remove();}
+var capa=box.querySelector('div[style*="190px"]');if(capa)capa.style.display='none';
+box.parentNode.insertBefore(bn,box);}
+var capa2=box.querySelector('div[style*="190px"]');if(capa2)capa2.style.display='none';
 var abas=document.createElement('div');abas.id='emp-abas';
 abas.innerHTML='<button class="emp-aba on" data-p="geral">Visão geral</button><button class="emp-aba" data-p="ranking">🏆 Ranking</button><button class="emp-aba" data-p="config">⚙️ Configurações</button>';
 var paineis={};
