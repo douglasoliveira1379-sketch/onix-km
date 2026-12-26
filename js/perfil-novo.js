@@ -1,9 +1,9 @@
-﻿import { sb } from './supabase.js';
+import { sb } from './supabase.js';
 const sec=document.querySelector('[data-painel="perfil"]');
 if(sec){
-const bandeira=c=>c?[...c.toUpperCase()].map(l=>String.fromCodePoint(127397+l.charCodeAt(0))).join(''):'';
+const codPais=c=>{const m={BRASIL:'BR',PORTUGAL:'PT',ARGENTINA:'AR',CHILE:'CL',COLOMBIA:'CO',MEXICO:'MX',ESPANHA:'ES','ESTADOS UNIDOS':'US',PARAGUAI:'PY',URUGUAI:'UY'};c=(c||'BR').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return m[c]||c.slice(0,2)};const bandeira=c=>[...codPais(c)].map(l=>String.fromCodePoint(127397+l.charCodeAt(0))).join('');
 sec.innerHTML=`
-<style>
+<input type="hidden" id="perfil-nome"><input type="hidden" id="perfil-empresa"><style>
 .pf-capa{position:relative;height:170px;border-radius:16px;overflow:hidden;background:url('img/fundo-login.jpg') center/cover}
 .pf-eng{position:absolute;top:12px;right:12px;background:#000a;color:#f5c542;border:1px solid #f5c542;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}
 .pf-topo{display:flex;gap:16px;align-items:flex-end;margin:-45px 16px 0;position:relative}
@@ -38,7 +38,7 @@ sec.innerHTML=`
 <h3 style="color:#f5c542;margin:0">⚙️ Editar perfil</h3>
 <label>Foto de perfil</label><input type="file" id="pf-arquivo" accept="image/*">
 <label>Nome exibido</label><input id="pf-nome-edit">
-<label>Email (não aparece no perfil)</label><input id="pf-email-edit" type="email">
+<label>Empresa</label><input id="pf-empresa-edit"><label>Email (não aparece no perfil)</label><input id="pf-email-edit" type="email">
 <label>País</label><select id="pf-pais-edit">
 <option value="BR">🇧🇷 Brasil</option><option value="PT">🇵🇹 Portugal</option>
 <option value="AR">🇦🇷 Argentina</option><option value="CL">🇨🇱 Chile</option>
@@ -58,7 +58,7 @@ $('pf-nome').textContent=perfil.nome||'Motorista';
 $('pf-bandeira').textContent=bandeira(perfil.pais||'BR');
 if(perfil.foto_url)$('pf-foto').src=perfil.foto_url;
 if(u.created_at)$('pf-desde').textContent='Membro desde '+new Date(u.created_at).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
-$('pf-nome-edit').value=perfil.nome||'';$('pf-email-edit').value=u.email||'';$('pf-pais-edit').value=perfil.pais||'BR';
+$('pf-nome-edit').value=perfil.nome||'';$('pf-empresa-edit').value=perfil.empresa||'';$('pf-email-edit').value=u.email||'';$('pf-pais-edit').value=codPais(perfil.pais);
 const {data:vs}=await sb.from('viagens').select('km_rodado,data_entrega,user_id');
 const todas=vs||[],minhas=todas.filter(v=>v.user_id===u.id);
 const agora=new Date(),mes=v=>{const d=new Date(v.data_entrega);return d.getMonth()===agora.getMonth()&&d.getFullYear()===agora.getFullYear()};
@@ -81,7 +81,7 @@ x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);
 fotoNova=c.toDataURL('image/jpeg',.85);$('pf-foto').src=fotoNova;};
 img.src=URL.createObjectURL(f);};
 $('pf-salvar').onclick=async()=>{
-const dados={nome:$('pf-nome-edit').value.trim(),pais:$('pf-pais-edit').value};
+const dados={nome:$('pf-nome-edit').value.trim(),pais:$('pf-pais-edit').value,empresa:$('pf-empresa-edit').value.trim()};
 if(fotoNova)dados.foto_url=fotoNova;
 const {error}=await sb.from('perfis').update(dados).eq('id',user.id);
 if(error)return alert('Erro ao salvar: '+error.message);
