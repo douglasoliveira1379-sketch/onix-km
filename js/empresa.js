@@ -3,7 +3,7 @@ function empEsc(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;
 function empNome(p){return p?(p.nome||p.nome_motorista||p.apelido||p.email||"Motorista"):"Motorista";}
 function empBrasao(x){return x.logo_url?'<img class="emp-brasao" src="'+empEsc(x.logo_url)+'" style="object-fit:cover">':'<div class="emp-brasao" style="background:'+x.cor+'">'+empEsc(x.nome.charAt(0).toUpperCase())+'</div>';}
 var empUid=null;
-var empDados={empresas:[],perfis:[],pedidos:[],minha:null};
+var empDados={empresas:[],perfis:[],pedidos:[],viagens:[],minha:null};
 async function carregarEmpresa(){
   if(typeof sb==="undefined")return;
   var sess=await sb.auth.getSession();
@@ -13,7 +13,8 @@ async function carregarEmpresa(){
   var e=await sb.from("empresas").select("*").order("criado_em");
   var p=await sb.from("perfis").select("*");
   var d=await sb.from("empresa_pedidos").select("*").eq("status","pendente");
-  empDados.empresas=e.data||[]; empDados.perfis=p.data||[]; empDados.pedidos=d.data||[];
+  var v=await sb.from("viagens").select("user_id,km_rodado,pagamento");
+  empDados.empresas=e.data||[]; empDados.perfis=p.data||[]; empDados.pedidos=d.data||[]; empDados.viagens=v.data||[];
   var meu=empDados.perfis.find(function(x){return x.id===uid;});
   empDados.minha=empDados.empresas.find(function(x){return x.dono_id===uid||(meu&&meu.empresa_id===x.id);})||null;
   desenharEmpresa(uid);
@@ -63,6 +64,8 @@ function desenharEmpresa(uid){
     if(x.discord_convite)botao+=' <a class="emp-btn" style="background:#5865F2;color:#fff;text-decoration:none" href="'+empEsc(x.discord_convite)+'" target="_blank">Discord</a>';
     return '<div class="emp-item">'+empBrasao(x)+'<div><div class="emp-nome">'+empEsc(x.nome)+'</div><div class="emp-desc">'+empEsc(x.descricao)+'</div><div class="emp-desc">'+qtd+' motorista(s)</div></div><div class="emp-espaco"></div>'+botao+'</div>';
   }).join(""):'<p class="emp-desc">Nenhuma empresa criada ainda. Seja o primeiro!</p>';
+
+
 }
 async function empCriar(){
   var nome=document.getElementById("emp-nome").value.trim();
