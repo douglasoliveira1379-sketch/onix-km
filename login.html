@@ -88,5 +88,58 @@ anima(els[2],dados.length);
 anima(els[3],viagens);
 console.log('CONTADORES REAIS',km,empresas.size,dados.length,viagens,ranking.error);
 </script>
+<script id="onix-i18n">
+(function(){
+var dic = {
+"Painel":"Dashboard","Viagens":"Trips","Missões":"Missions","Perfil":"Profile","Frota":"Fleet",
+"Criar empresa":"Create company","Garagem":"Garage","Eventos":"Events","Loja":"Shop","Banco":"Bank",
+"Configurações":"Settings","Suporte":"Support","Sair":"Logout","Entrar":"Sign in","Cadastrar":"Sign up",
+"Missões e contratos":"Missions and contracts","Criar sua empresa":"Create your company",
+"Comunidade e suporte":"Community and support","Entrar no Discord":"Join the Discord",
+"📢 Comunicado de suporte":"📢 Support announcement",
+"O suporte oficial da":"Official support from",
+"atende":"is available",
+"apenas aos domingos":"on Sundays only",
+", pelo nosso Discord oficial.":", through our official Discord.",
+"Durante a semana, deixe sua dúvida no canal de suporte do Discord que ela será respondida no domingo. Agradecemos a compreensão! 🙏":"During the week, leave your question in the Discord support channel and it will be answered on Sunday. Thank you for understanding! 🙏",
+"Em breve.":"Coming soon.","Salvar":"Save","Cancelar":"Cancel","Excluir":"Delete","Editar":"Edit",
+"Buscar":"Search","Nome":"Name","Senha":"Password","E-mail":"Email","Saldo":"Balance",
+"Motorista":"Driver","Caminhão":"Truck","Carga":"Cargo","Origem":"Origin","Destino":"Destination",
+"Distância":"Distance","Valor":"Value","Status":"Status","Data":"Date","Membros":"Members",
+"Empresa":"Company","Nível":"Level","Pontos":"Points","Comprar":"Buy","Vender":"Sell",
+"Acesse sua conta":"Access your account","Crie sua conta":"Create your account","E-MAIL":"EMAIL","SENHA":"PASSWORD","Esqueceu a senha?":"Forgot your password?","Ainda não tem conta?":"Don't have an account yet?","Já tem conta?":"Already have an account?","Criar conta":"Create account","KM RODADOS":"KM DRIVEN","EMPRESAS":"COMPANIES","MOTORISTAS":"DRIVERS","VIAGENS":"TRIPS","seu@email.com":"you@email.com","sua senha":"your password","mínimo de 8 caracteres":"minimum 8 characters","Como você aparece no ranking":"How you appear in the ranking","Ex.: Grupo Prime":"E.g.: Prime Group","Nome de exibição":"Display name","Empresa (opcional)":"Company (optional)","Voltar":"Back","Carregando...":"Loading...","Nenhum registro encontrado.":"No records found."
+};
+var inv = {}; for (var k in dic) inv[dic[k]] = k;
+var lang = localStorage.getItem("onix-lang") || ((navigator.language||"pt").toLowerCase().indexOf("pt")===0 ? "pt" : "en");
+function traduzir(no){
+  var mapa = lang==="en" ? dic : inv;
+  var walker = document.createTreeWalker(no, NodeFilter.SHOW_TEXT);
+  var n; while(n = walker.nextNode()){
+    var t = n.nodeValue.trim();
+    if(mapa[t]) n.nodeValue = n.nodeValue.replace(t, mapa[t]);
+  }
+  no.querySelectorAll && no.querySelectorAll("[placeholder]").forEach(function(el){
+    var p = el.getAttribute("placeholder").trim();
+    if(mapa[p]) el.setAttribute("placeholder", mapa[p]);
+  });
+}
+var btn = document.createElement("div");
+btn.style.cssText = "position:fixed;top:12px;right:12px;z-index:99999;background:#131c2e;border:2px solid #5865F2;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.55);overflow:hidden;font-family:sans-serif;";
+btn.innerHTML = '<button id="onix-pt" style="border:0;padding:8px 14px;cursor:pointer;font-weight:800;font-size:15px;"><img src="https://flagcdn.com/w40/br.png" alt="PT" style="width:22px;vertical-align:-4px;border-radius:3px;margin-right:5px;">PT</button><button id="onix-en" style="border:0;padding:8px 14px;cursor:pointer;font-weight:800;font-size:15px;"><img src="https://flagcdn.com/w40/us.png" alt="EN" style="width:22px;vertical-align:-4px;border-radius:3px;margin-right:5px;">EN</button>';
+document.body.appendChild(btn);
+function pintar(){
+  document.getElementById("onix-pt").style.background = lang==="pt" ? "#5865F2" : "transparent";
+  document.getElementById("onix-pt").style.color = "#fff";
+  document.getElementById("onix-en").style.background = lang==="en" ? "#5865F2" : "transparent";
+  document.getElementById("onix-en").style.color = "#fff";
+}
+function aplicar(){ document.documentElement.lang = lang==="en" ? "en" : "pt-BR"; traduzir(document.body); pintar(); }
+document.getElementById("onix-pt").onclick = function(){ if(lang!=="pt"){ lang="pt"; localStorage.setItem("onix-lang",lang); aplicar(); } };
+document.getElementById("onix-en").onclick = function(){ if(lang!=="en"){ lang="en"; localStorage.setItem("onix-lang",lang); aplicar(); } };
+new MutationObserver(function(muts){ if(lang==="en") muts.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) traduzir(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
+aplicar();
+})();
+</script>
 </body>
 </html>
+
