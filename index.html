@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10151d">
-<title>OnixKM — Painel do motorista</title>
+<title>OnixKM â€” Painel do motorista</title>
 <link rel="stylesheet" href="css/style.css?v=99">
 <style>
 .cartoes article{position:relative;overflow:hidden;background-size:cover;background-position:center}
@@ -44,32 +44,32 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
     <img src="img/logo-onix.jpg" alt="Onix KM" style="width:88px;height:88px;object-fit:cover;border-radius:12px">
     <div>
       
-      <small>Diário de bordo ETS2 &amp; ATS</small>
+      <small>DiÃ¡rio de bordo ETS2 &amp; ATS</small>
     </div>
   </div>
   <div class="topo-direita">
-    <span class="pilula"><span class="ponto"></span><span id="email-motorista">—</span></span>
+    <span class="pilula"><span class="ponto"></span><span id="email-motorista">â€”</span></span>
     
   </div>
 </header>
 
-<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">Missões</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><div class="grupo-aba">CLASSIFICAÇÃO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">Configurações</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
+<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">MissÃµes</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><div class="grupo-aba">CLASSIFICAÃ‡ÃƒO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">ConfiguraÃ§Ãµes</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
 
 <main class="conteudo">
 
   <!-- ================= PAINEL ================= -->
   <section data-painel="painel">
     <div class="cabecalho">
-      <h1 id="saudacao">Olá, motorista!</h1>
+      <h1 id="saudacao">OlÃ¡, motorista!</h1>
       <p class="sub">Acompanhe suas entregas no Euro Truck Simulator 2 e no American Truck Simulator.</p>
     </div>
 
     <div class="cartoes">
       <article class="cartao kpi"><span class="rotulo">Entregas</span><b id="kpi-entregas">0</b><span class="nota">viagens registradas</span></article>
-      <article class="cartao kpi"><span class="rotulo">Distância</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
-      <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bônus</span></article>
-      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veículos em operação</span></article>
-      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na última entrega</span></article>
+      <article class="cartao kpi"><span class="rotulo">DistÃ¢ncia</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
+      <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bÃ´nus</span></article>
+      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veÃ­culos em operaÃ§Ã£o</span></article>
+      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na Ãºltima entrega</span></article>
     </div>
 
     <article class="cartao" id="viagem-ativa" hidden>
@@ -80,14 +80,14 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>Distância por mês</h2>
-        <span class="pilula">últimos 6 meses</span>
+        <h2>DistÃ¢ncia por mÃªs</h2>
+        <span class="pilula">Ãºltimos 6 meses</span>
       </div>
       <div id="grafico-meses" class="grafico"></div>
       <div class="mini-kpis">
-        <span>Distância: <b id="gr-km">0 km</b></span>
-        <span>• Entregas: <b id="gr-entregas">0</b></span>
-        <span>• 💰 Moedas: <b id="gr-ganhos">0,00</b></span>
+        <span>DistÃ¢ncia: <b id="gr-km">0 km</b></span>
+        <span>â€¢ Entregas: <b id="gr-entregas">0</b></span>
+        <span>â€¢ ðŸ’° Moedas: <b id="gr-ganhos">0,00</b></span>
       </div>
     </article>
 
@@ -95,7 +95,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
   <!-- ================= VIAGENS ================= -->
   <section data-painel="viagens" hidden>
-    <div class="cabecalho"><h1>Histórico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">💰</span><span class="cv-titulo">Moedas no mês</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">📊</span><span class="cv-titulo">Média por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo">🛣️</span><span class="cv-titulo">Viagens no mês</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
+    <div class="cabecalho"><h1>HistÃ³rico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">ðŸ’°</span><span class="cv-titulo">Moedas no mÃªs</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">ðŸ“Š</span><span class="cv-titulo">MÃ©dia por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo">ðŸ›£ï¸</span><span class="cv-titulo">Viagens no mÃªs</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
     <article class="cartao">
       <div class="barra-titulo">
         <h2>Entregas registradas</h2>
@@ -108,7 +108,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>Distância</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
+            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>DistÃ¢ncia</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
           </thead>
           <tbody id="tabela-viagens"></tbody>
         </table>
@@ -119,12 +119,12 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
   <!-- ================= FROTA ================= -->
   <section data-painel="frota" hidden>
-    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">—</p></div>
+    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">â€”</p></div>
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>Veículos cadastrados</h2>
-        <button id="btn-add-veiculo" class="discreto" type="button">＋ Adicionar veículo</button>
+        <h2>VeÃ­culos cadastrados</h2>
+        <button id="btn-add-veiculo" class="discreto" type="button">ï¼‹ Adicionar veÃ­culo</button>
       </div>
 
       <form id="form-add-veiculo" class="grade-form" hidden>
@@ -140,23 +140,23 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
           <input id="veiculo-marca" type="text" required placeholder="Ex.: Scania R 2016">
         </div>
         <div>
-          <label for="veiculo-identificacao">Identificação / placa</label>
+          <label for="veiculo-identificacao">IdentificaÃ§Ã£o / placa</label>
           <input id="veiculo-identificacao" type="text" placeholder="Ex.: PR-001">
         </div>
         <div>
-          <label for="veiculo-odometro">Odômetro (km)</label>
+          <label for="veiculo-odometro">OdÃ´metro (km)</label>
           <input id="veiculo-odometro" type="number" min="0" step="1" placeholder="0">
         </div>
         <div>
-          <label for="veiculo-status">Situação</label>
+          <label for="veiculo-status">SituaÃ§Ã£o</label>
           <select id="veiculo-status">
-            <option value="Em operação">Em operação</option>
+            <option value="Em operaÃ§Ã£o">Em operaÃ§Ã£o</option>
             <option value="Na garagem">Na garagem</option>
-            <option value="Manutenção">Manutenção</option>
+            <option value="ManutenÃ§Ã£o">ManutenÃ§Ã£o</option>
           </select>
         </div>
         <div class="acoes-form">
-          <button class="principal" type="submit">Salvar veículo</button>
+          <button class="principal" type="submit">Salvar veÃ­culo</button>
         </div>
         <div class="acoes-form">
           <button id="btn-cancelar-veiculo" class="discreto" type="button">Cancelar</button>
@@ -166,12 +166,12 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>Jogo</th><th>Veículo</th><th>Identificação</th><th>Odômetro</th><th>Situação</th><th></th></tr>
+            <tr><th>Jogo</th><th>VeÃ­culo</th><th>IdentificaÃ§Ã£o</th><th>OdÃ´metro</th><th>SituaÃ§Ã£o</th><th></th></tr>
           </thead>
           <tbody id="tabela-frota"></tbody>
         </table>
       </div>
-      <p id="frota-vazio" class="vazio">Sua frota ainda está vazia.</p>
+      <p id="frota-vazio" class="vazio">Sua frota ainda estÃ¡ vazia.</p>
     </article>
   </section>
 
@@ -179,21 +179,21 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
   <section data-painel="ranking" hidden>
     <div class="cabecalho">
       <h1>Ranking</h1>
-      <p class="sub">Distância total de cada motorista do OnixKM.</p>
+      <p class="sub">DistÃ¢ncia total de cada motorista do OnixKM.</p>
     </div>
 
     <div class="cartoes">
-      <article class="cartao kpi"><span class="rotulo">Sua posição</span><b id="rk-posicao">—</b><span class="nota">no ranking geral</span></article>
-      <article class="cartao kpi"><span class="rotulo">Divisão</span><b id="rk-divisao">Bronze</b><span class="nota">pela distância</span></article>
-      <article class="cartao kpi"><span class="rotulo">Distância</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
+      <article class="cartao kpi"><span class="rotulo">Sua posiÃ§Ã£o</span><b id="rk-posicao">â€”</b><span class="nota">no ranking geral</span></article>
+      <article class="cartao kpi"><span class="rotulo">DivisÃ£o</span><b id="rk-divisao">Bronze</b><span class="nota">pela distÃ¢ncia</span></article>
+      <article class="cartao kpi"><span class="rotulo">DistÃ¢ncia</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
       <article class="cartao kpi"><span class="rotulo">Motoristas</span><b id="rk-total">0</b><span class="nota">no ranking</span></article>
     </div>
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>Classificação</h2>
+        <h2>ClassificaÃ§Ã£o</h2>
         <select id="filtro-divisao" class="campo-curto">
-          <option value="todas">Todas as divisões</option>
+          <option value="todas">Todas as divisÃµes</option>
           <option value="Diamante">Diamante</option>
           <option value="Ouro">Ouro</option>
           <option value="Prata">Prata</option>
@@ -203,7 +203,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>Divisão</th><th>Entregas</th><th>Distância</th><th>💰 Moedas</th></tr>
+            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>DivisÃ£o</th><th>Entregas</th><th>DistÃ¢ncia</th><th>ðŸ’° Moedas</th></tr>
           </thead>
           <tbody id="tabela-ranking"></tbody>
         </table>
@@ -216,23 +216,23 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
   <section data-painel="telemetria" hidden>
     <div class="cabecalho">
       <h1>Telemetria ao vivo</h1>
-      <p class="sub">Dados enviados pelo aplicativo local que lê o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
+      <p class="sub">Dados enviados pelo aplicativo local que lÃª o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
     </div>
 
     <div class="cartoes">
       <article class="cartao kpi"><span class="rotulo">Velocidade</span><b id="tel-velocidade">0 km/h</b><span class="nota">do jogo</span></article>
       <article class="cartao kpi"><span class="rotulo">RPM</span><b id="tel-rpm">0 rpm</b><span class="nota">motor</span></article>
-      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">—</b><span class="nota">câmbio atual</span></article>
-      <article class="cartao kpi"><span class="rotulo">Combustível</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
-      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhão</span></article>
-      <article class="cartao kpi"><span class="rotulo">Posição</span><b id="tel-posicao">sem posição</b><span class="nota">coordenadas</span></article>
+      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">â€”</b><span class="nota">cÃ¢mbio atual</span></article>
+      <article class="cartao kpi"><span class="rotulo">CombustÃ­vel</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
+      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhÃ£o</span></article>
+      <article class="cartao kpi"><span class="rotulo">PosiÃ§Ã£o</span><b id="tel-posicao">sem posiÃ§Ã£o</b><span class="nota">coordenadas</span></article>
     </div>
 
     <article class="cartao">
       <div class="barra-titulo"><h2>Amostras recentes</h2><span id="tel-hora" class="nota">aguardando</span></div>
       <div class="tabela-rolagem">
         <table>
-          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>Combustível</th><th>Dano</th></tr></thead>
+          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>CombustÃ­vel</th><th>Dano</th></tr></thead>
           <tbody id="tabela-telemetria"></tbody>
         </table>
       </div>
@@ -270,12 +270,12 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
           <button class="principal" type="submit">Salvar perfil</button>
         </div>
       </form>
-      <p class="dica">Divisão atual: <b id="perfil-divisao">Bronze</b></p>
+      <p class="dica">DivisÃ£o atual: <b id="perfil-divisao">Bronze</b></p>
     </article>
   </section>
 
 <section data-painel="config" hidden>
-  <div class="cabecalho"><h1>Configurações</h1></div>
+  <div class="cabecalho"><h1>ConfiguraÃ§Ãµes</h1></div>
   <article class="cartao">
     <form id="form-config" class="grade-form">
       <div>
@@ -289,9 +289,9 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
     </form>
     <p class="dica" id="config-status"></p>
   </article>
-</section><section class="painel" data-painel="missoes" hidden><h2>Missões</h2><p>Em breve.</p></section>
+</section><section class="painel" data-painel="missoes" hidden><h2>MissÃµes</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="loja" hidden><h2>Loja Onix</h2><p>Em breve.</p></section>
-<section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>Descrição</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasão</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
+<section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>DescriÃ§Ã£o</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasÃ£o</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
 <section class="painel" data-painel="suporte" hidden><h2>Suporte</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="admin" hidden><h2>Admin</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="economia" hidden>
@@ -310,8 +310,11 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 <script type="module">
   import "./js/dashboard.js?v=5";
 </script>
-<script type="module" src="js/estatisticas.js"></script><script src="js/empresa.js?v=5"></script><script src=js/empresa-perfil.js?v=13></script><script src="js/empresa-abas.js?v=26"></script></body>
+<script type="module" src="js/estatisticas.js"></script><script src="js/empresa.js?v=5"></script><script src=js/empresa-perfil.js?v=13></script><script src="js/empresa-abas.js?v=26"></script>
+<script src="js/podio-animado.js?v=2"></script></body>
 </html>
+
+
 
 
 
