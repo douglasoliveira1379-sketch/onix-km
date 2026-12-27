@@ -438,7 +438,30 @@ aplicar();
 })();
 </script>
 <script src="js/loja.js"></script>
-<script type="module" src="contratos.js?v=6"></script></body>
+<script type="module" src="contratos.js?v=6"></script><script>(function(){if(window.OXSYNC)return;window.OXSYNC=1;var pronto=false,emp=null,orig=localStorage.setItem;
+function eid(){try{return empDados&&empDados.minha&&empDados.minha.id}catch(e){return null}}
+async function sincronizar(dados){if(!pronto||!emp||!window.sb)return;var tipos=[];
+for(var i=0;i<dados.length;i++){var d=dados[i];if(!d.tipo)continue;tipos.push(d.tipo);
+await sb.from('divisoes_empresa').upsert({empresa_id:emp,divisao:d.tipo,webhook:d.discord||null});}
+var r=await sb.from('divisoes_empresa').select('divisao').eq('empresa_id',emp);
+if(r.data){for(var j=0;j<r.data.length;j++){if(tipos.indexOf(r.data[j].divisao)<0){
+await sb.from('divisoes_empresa').delete().eq('empresa_id',emp).eq('divisao',r.data[j].divisao);}}}}
+async function carregar(){if(!window.sb||!eid())return false;emp=eid();
+var r=await sb.from('divisoes_empresa').select('*').eq('empresa_id',emp);
+if(r.error){console.log('OXSYNC',r.error);return false}
+var local=[];try{local=JSON.parse(localStorage.getItem('onixDivisoes')||'[]')}catch(e){}
+var mudou=false;(r.data||[]).forEach(function(row){
+var ex=local.find(function(d){return d.tipo==row.divisao});
+if(!ex){local.push({tipo:row.divisao,nome:row.divisao,valor:0,data:row.criado_em,semana:0,discord:row.webhook||''});mudou=true}
+else if(row.webhook&&ex.discord!=row.webhook){ex.discord=row.webhook;mudou=true}});
+if(mudou){orig.call(localStorage,'onixDivisoes',JSON.stringify(local));
+var k='oxsync_'+emp+'_'+local.map(function(d){return d.tipo}).join(',');
+if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.reload();return true}}
+pronto=true;sincronizar(local);return true}
+localStorage.setItem=function(k,v){orig.apply(this,arguments);
+if(k=='onixDivisoes'&&pronto){try{sincronizar(JSON.parse(v||'[]'))}catch(e){}}};
+var t=setInterval(async function(){if(await carregar())clearInterval(t)},1000);
+setTimeout(function(){clearInterval(t)},30000);})();</script></body>
 </html>
 
 
