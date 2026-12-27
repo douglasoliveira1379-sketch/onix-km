@@ -546,7 +546,7 @@ var TIPOS=[['Agricultura',5000],['Frutas',5000],['Combustíveis',15000],['Risco 
 var CIDADES=['Berlin','Paris','Hamburg','München','Köln','Frankfurt','Stuttgart','Düsseldorf','Nürnberg','Hannover'];
 var dados=JSON.parse(localStorage.getItem('onixDivisoes')||'[]');
 function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
-function fmt(n){return n.toLocaleString('pt-BR');}
+function fmt(n){return (n||0).toLocaleString('pt-BR');}
 var t=document.createElement('div');
 t.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99999;overflow:auto;padding:25px;font-family:Arial';
 document.body.appendChild(t);
@@ -630,7 +630,7 @@ var TIPOS=[
 var CIDADES=['Berlin','Paris','Hamburg','München','Köln','Frankfurt','Stuttgart','Düsseldorf','Nürnberg','Hannover'];
 var dados=JSON.parse(localStorage.getItem('onixDivisoes')||'[]');
 function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
-function fmt(n){return n.toLocaleString('pt-BR');}
+function fmt(n){return (n||0).toLocaleString('pt-BR');}
 function info(tipo){for(var i=0;i<TIPOS.length;i++)if(TIPOS[i][0]===tipo)return TIPOS[i];return TIPOS[0];}
 var t=document.createElement('div');
 t.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100000;overflow:auto;padding:25px;font-family:Arial';
@@ -710,7 +710,7 @@ dados.forEach(function(d){if(!vistos[d.tipo]){vistos[d.tipo]=1;if(d.semana!==SEM
 dados=limpo;
 function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
 salvar();
-function fmt(n){return n.toLocaleString('pt-BR');}
+function fmt(n){return (n||0).toLocaleString('pt-BR');}
 function info(tipo){for(var i=0;i<TIPOS.length;i++)if(TIPOS[i][0]===tipo)return TIPOS[i];return TIPOS[0];}
 function tem(tipo){return dados.some(function(d){return d.tipo===tipo;});}
 function sorteio(txt){var h=0;for(var i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>>>0;return function(){h=(h*1103515245+12345)>>>0;return h/4294967296;};}
@@ -795,7 +795,7 @@ dados.forEach(function(d){if(!vistos[d.tipo]){vistos[d.tipo]=1;if(d.semana!==SEM
 dados=limpo;
 function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
 salvar();
-function fmt(n){return n.toLocaleString('pt-BR');}
+function fmt(n){return (n||0).toLocaleString('pt-BR');}
 function info(tipo){for(var i=0;i<TIPOS.length;i++)if(TIPOS[i][0]===tipo)return TIPOS[i];return TIPOS[0];}
 function tem(tipo){return dados.some(function(d){return d.tipo===tipo;});}
 function sorteio(txt){var h=0;for(var i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>>>0;return function(){h=(h*1103515245+12345)>>>0;return h/4294967296;};}
