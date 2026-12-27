@@ -60,7 +60,7 @@ async function iniciar(){
   (vg.data||[]).forEach(function(v){kmTotal+=Number(v.km_rodado||0);});
   var timer=setInterval(function(){
     if(document.getElementById('contratos-box')){clearInterval(timer);return;}
-    var alvo=[...document.querySelectorAll('h1,h2,h3,h4')].find(function(e){return e.textContent.indexOf(nomes[nivel])>-1;});
+    var alvo=[...document.querySelectorAll('h1,h2,h3,h4')].find(function(e){return /de Contrato|Como funcionam/i.test(e.textContent);});
     if(!alvo)return;
     var box=document.createElement('div');
     box.id='contratos-box';
