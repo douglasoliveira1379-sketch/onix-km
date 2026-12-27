@@ -1,10 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10151d">
-<title>OnixKM Ã¢â‚¬â€ Painel do motorista</title>
+<title>OnixKM â€” Painel do motorista</title>
 <link rel="stylesheet" href="css/style.css?v=99">
 <style>
 .cartoes article{position:relative;overflow:hidden;background-size:cover;background-position:center}
@@ -44,32 +44,32 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
     <img src="img/logo-onix.jpg" alt="Onix KM" style="width:88px;height:88px;object-fit:cover;border-radius:12px">
     <div>
       
-      <small>DiÃƒÂ¡rio de bordo ETS2 &amp; ATS</small>
+      <small>DiÃ¡rio de bordo ETS2 &amp; ATS</small>
     </div>
   </div>
   <div class="topo-direita">
-    <span class="pilula"><span class="ponto"></span><span id="email-motorista">Ã¢â‚¬â€</span></span>
+    <span class="pilula"><span class="ponto"></span><span id="email-motorista">â€”</span></span>
     
   </div>
 </header>
 
-<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">MissÃƒÂµes</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><div class="grupo-aba">CLASSIFICAÃƒâ€¡ÃƒÆ’O</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">ConfiguraÃƒÂ§ÃƒÂµes</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
+<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">MissÃµes</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><div class="grupo-aba">CLASSIFICAÃ‡ÃƒO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">ConfiguraÃ§Ãµes</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
 
 <main class="conteudo">
 
   <!-- ================= PAINEL ================= -->
   <section data-painel="painel">
     <div class="cabecalho">
-      <h1 id="saudacao">OlÃƒÂ¡, motorista!</h1>
+      <h1 id="saudacao">OlÃ¡, motorista!</h1>
       <p class="sub">Acompanhe suas entregas no Euro Truck Simulator 2 e no American Truck Simulator.</p>
     </div>
 
     <div class="cartoes">
       <article class="cartao kpi"><span class="rotulo">Entregas</span><b id="kpi-entregas">0</b><span class="nota">viagens registradas</span></article>
-      <article class="cartao kpi"><span class="rotulo">DistÃƒÂ¢ncia</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
-      <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bÃƒÂ´nus</span></article>
-      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veÃƒÂ­culos em operaÃƒÂ§ÃƒÂ£o</span></article>
-      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na ÃƒÂºltima entrega</span></article>
+      <article class="cartao kpi"><span class="rotulo">DistÃ¢ncia</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
+      <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bÃ´nus</span></article>
+      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veÃ­culos em operaÃ§Ã£o</span></article>
+      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na Ãºltima entrega</span></article>
     </div>
 
     <article class="cartao" id="viagem-ativa" hidden>
@@ -80,14 +80,14 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>DistÃƒÂ¢ncia por mÃƒÂªs</h2>
-        <span class="pilula">ÃƒÂºltimos 6 meses</span>
+        <h2>DistÃ¢ncia por mÃªs</h2>
+        <span class="pilula">Ãºltimos 6 meses</span>
       </div>
       <div id="grafico-meses" class="grafico"></div>
       <div class="mini-kpis">
-        <span>DistÃƒÂ¢ncia: <b id="gr-km">0 km</b></span>
-        <span>Ã¢â‚¬Â¢ Entregas: <b id="gr-entregas">0</b></span>
-        <span>Ã¢â‚¬Â¢ Ã°Å¸â€™Â° Moedas: <b id="gr-ganhos">0,00</b></span>
+        <span>DistÃ¢ncia: <b id="gr-km">0 km</b></span>
+        <span>â€¢ Entregas: <b id="gr-entregas">0</b></span>
+        <span>â€¢ ðŸ’° Moedas: <b id="gr-ganhos">0,00</b></span>
       </div>
     </article>
 
@@ -95,7 +95,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
   <!-- ================= VIAGENS ================= -->
   <section data-painel="viagens" hidden>
-    <div class="cabecalho"><h1>HistÃƒÂ³rico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">Ã°Å¸â€™Â°</span><span class="cv-titulo">Moedas no mÃƒÂªs</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">Ã°Å¸â€œÅ </span><span class="cv-titulo">MÃƒÂ©dia por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo">Ã°Å¸â€ºÂ£Ã¯Â¸Â</span><span class="cv-titulo">Viagens no mÃƒÂªs</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
+    <div class="cabecalho"><h1>HistÃ³rico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">ðŸ’°</span><span class="cv-titulo">Moedas no mÃªs</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">ðŸ“Š</span><span class="cv-titulo">MÃ©dia por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo">ðŸ›£ï¸</span><span class="cv-titulo">Viagens no mÃªs</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
     <article class="cartao">
       <div class="barra-titulo">
         <h2>Entregas registradas</h2>
@@ -108,7 +108,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>DistÃƒÂ¢ncia</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
+            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>DistÃ¢ncia</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
           </thead>
           <tbody id="tabela-viagens"></tbody>
         </table>
@@ -119,12 +119,12 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
   <!-- ================= FROTA ================= -->
   <section data-painel="frota" hidden>
-    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">Ã¢â‚¬â€</p></div>
+    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">â€”</p></div>
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>VeÃƒÂ­culos cadastrados</h2>
-        <button id="btn-add-veiculo" class="discreto" type="button">Ã¯Â¼â€¹ Adicionar veÃƒÂ­culo</button>
+        <h2>VeÃ­culos cadastrados</h2>
+        <button id="btn-add-veiculo" class="discreto" type="button">ï¼‹ Adicionar veÃ­culo</button>
       </div>
 
       <form id="form-add-veiculo" class="grade-form" hidden>
@@ -140,23 +140,23 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
           <input id="veiculo-marca" type="text" required placeholder="Ex.: Scania R 2016">
         </div>
         <div>
-          <label for="veiculo-identificacao">IdentificaÃƒÂ§ÃƒÂ£o / placa</label>
+          <label for="veiculo-identificacao">IdentificaÃ§Ã£o / placa</label>
           <input id="veiculo-identificacao" type="text" placeholder="Ex.: PR-001">
         </div>
         <div>
-          <label for="veiculo-odometro">OdÃƒÂ´metro (km)</label>
+          <label for="veiculo-odometro">OdÃ´metro (km)</label>
           <input id="veiculo-odometro" type="number" min="0" step="1" placeholder="0">
         </div>
         <div>
-          <label for="veiculo-status">SituaÃƒÂ§ÃƒÂ£o</label>
+          <label for="veiculo-status">SituaÃ§Ã£o</label>
           <select id="veiculo-status">
-            <option value="Em operaÃƒÂ§ÃƒÂ£o">Em operaÃƒÂ§ÃƒÂ£o</option>
+            <option value="Em operaÃ§Ã£o">Em operaÃ§Ã£o</option>
             <option value="Na garagem">Na garagem</option>
-            <option value="ManutenÃƒÂ§ÃƒÂ£o">ManutenÃƒÂ§ÃƒÂ£o</option>
+            <option value="ManutenÃ§Ã£o">ManutenÃ§Ã£o</option>
           </select>
         </div>
         <div class="acoes-form">
-          <button class="principal" type="submit">Salvar veÃƒÂ­culo</button>
+          <button class="principal" type="submit">Salvar veÃ­culo</button>
         </div>
         <div class="acoes-form">
           <button id="btn-cancelar-veiculo" class="discreto" type="button">Cancelar</button>
@@ -166,12 +166,12 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>Jogo</th><th>VeÃƒÂ­culo</th><th>IdentificaÃƒÂ§ÃƒÂ£o</th><th>OdÃƒÂ´metro</th><th>SituaÃƒÂ§ÃƒÂ£o</th><th></th></tr>
+            <tr><th>Jogo</th><th>VeÃ­culo</th><th>IdentificaÃ§Ã£o</th><th>OdÃ´metro</th><th>SituaÃ§Ã£o</th><th></th></tr>
           </thead>
           <tbody id="tabela-frota"></tbody>
         </table>
       </div>
-      <p id="frota-vazio" class="vazio">Sua frota ainda estÃƒÂ¡ vazia.</p>
+      <p id="frota-vazio" class="vazio">Sua frota ainda estÃ¡ vazia.</p>
     </article>
   </section>
 
@@ -179,21 +179,21 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
   <section data-painel="ranking" hidden>
     <div class="cabecalho">
       <h1>Ranking</h1>
-      <p class="sub">DistÃƒÂ¢ncia total de cada motorista do OnixKM.</p>
+      <p class="sub">DistÃ¢ncia total de cada motorista do OnixKM.</p>
     </div>
 
     <div class="cartoes">
-      <article class="cartao kpi"><span class="rotulo">Sua posiÃƒÂ§ÃƒÂ£o</span><b id="rk-posicao">Ã¢â‚¬â€</b><span class="nota">no ranking geral</span></article>
-      <article class="cartao kpi"><span class="rotulo">DivisÃƒÂ£o</span><b id="rk-divisao">Bronze</b><span class="nota">pela distÃƒÂ¢ncia</span></article>
-      <article class="cartao kpi"><span class="rotulo">DistÃƒÂ¢ncia</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
+      <article class="cartao kpi"><span class="rotulo">Sua posiÃ§Ã£o</span><b id="rk-posicao">â€”</b><span class="nota">no ranking geral</span></article>
+      <article class="cartao kpi"><span class="rotulo">DivisÃ£o</span><b id="rk-divisao">Bronze</b><span class="nota">pela distÃ¢ncia</span></article>
+      <article class="cartao kpi"><span class="rotulo">DistÃ¢ncia</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
       <article class="cartao kpi"><span class="rotulo">Motoristas</span><b id="rk-total">0</b><span class="nota">no ranking</span></article>
     </div>
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>ClassificaÃƒÂ§ÃƒÂ£o</h2>
+        <h2>ClassificaÃ§Ã£o</h2>
         <select id="filtro-divisao" class="campo-curto">
-          <option value="todas">Todas as divisÃƒÂµes</option>
+          <option value="todas">Todas as divisÃµes</option>
           <option value="Diamante">Diamante</option>
           <option value="Ouro">Ouro</option>
           <option value="Prata">Prata</option>
@@ -203,7 +203,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>DivisÃƒÂ£o</th><th>Entregas</th><th>DistÃƒÂ¢ncia</th><th>Ã°Å¸â€™Â° Moedas</th></tr>
+            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>DivisÃ£o</th><th>Entregas</th><th>DistÃ¢ncia</th><th>ðŸ’° Moedas</th></tr>
           </thead>
           <tbody id="tabela-ranking"></tbody>
         </table>
@@ -216,23 +216,23 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
   <section data-painel="telemetria" hidden>
     <div class="cabecalho">
       <h1>Telemetria ao vivo</h1>
-      <p class="sub">Dados enviados pelo aplicativo local que lÃƒÂª o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
+      <p class="sub">Dados enviados pelo aplicativo local que lÃª o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
     </div>
 
     <div class="cartoes">
       <article class="cartao kpi"><span class="rotulo">Velocidade</span><b id="tel-velocidade">0 km/h</b><span class="nota">do jogo</span></article>
       <article class="cartao kpi"><span class="rotulo">RPM</span><b id="tel-rpm">0 rpm</b><span class="nota">motor</span></article>
-      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">Ã¢â‚¬â€</b><span class="nota">cÃƒÂ¢mbio atual</span></article>
-      <article class="cartao kpi"><span class="rotulo">CombustÃƒÂ­vel</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
-      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhÃƒÂ£o</span></article>
-      <article class="cartao kpi"><span class="rotulo">PosiÃƒÂ§ÃƒÂ£o</span><b id="tel-posicao">sem posiÃƒÂ§ÃƒÂ£o</b><span class="nota">coordenadas</span></article>
+      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">â€”</b><span class="nota">cÃ¢mbio atual</span></article>
+      <article class="cartao kpi"><span class="rotulo">CombustÃ­vel</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
+      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhÃ£o</span></article>
+      <article class="cartao kpi"><span class="rotulo">PosiÃ§Ã£o</span><b id="tel-posicao">sem posiÃ§Ã£o</b><span class="nota">coordenadas</span></article>
     </div>
 
     <article class="cartao">
       <div class="barra-titulo"><h2>Amostras recentes</h2><span id="tel-hora" class="nota">aguardando</span></div>
       <div class="tabela-rolagem">
         <table>
-          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>CombustÃƒÂ­vel</th><th>Dano</th></tr></thead>
+          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>CombustÃ­vel</th><th>Dano</th></tr></thead>
           <tbody id="tabela-telemetria"></tbody>
         </table>
       </div>
@@ -247,10 +247,10 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
     <p>Programa de telemetria para ETS2 e ATS. Baixe, extraia o ZIP e siga os passos.</p>
     <p><a class="botao" href="downloads/OnixKM.zip" download style="display:inline-block;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:18px">Baixar OnixKM.zip (11 MB)</a>
 <div style="background:#fff3cd;border:1px solid #ffecb5;color:#664d03;padding:14px 16px;border-radius:10px;margin:16px 0;font-size:15px;line-height:1.5;text-align:left;">
-<strong>âš ï¸ Aviso do navegador Ã© normal, pode baixar sem medo!</strong><br>
-Como o ONIX KM Ã© um programa novo e gratuito, o Chrome e o Windows ainda nÃ£o conhecem ele, por isso podem mostrar um aviso de seguranÃ§a. Isso <strong>nÃ£o quer dizer que tem vÃ­rus</strong>.<br><br>
+<strong>⚠️ Aviso do navegador é normal, pode baixar sem medo!</strong><br>
+Como o ONIX KM é um programa novo e gratuito, o Chrome e o Windows ainda não conhecem ele, por isso podem mostrar um aviso de segurança. Isso <strong>não quer dizer que tem vírus</strong>.<br><br>
 <strong>Se o Chrome bloquear o download:</strong> clique na setinha ao lado do arquivo baixado e depois em <strong>"Manter"</strong>.<br>
-<strong>Se o Windows mostrar a tela azul ao abrir:</strong> clique em <strong>"Mais informaÃ§Ãµes"</strong> e depois em <strong>"Executar mesmo assim"</strong>.
+<strong>Se o Windows mostrar a tela azul ao abrir:</strong> clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar mesmo assim"</strong>.
 </div></p>
     <ol>
       <li>Extraia o ZIP.</li>
@@ -276,12 +276,12 @@ Como o ONIX KM Ã© um programa novo e gratuito, o Chrome e o Windows ainda nÃ�
           <button class="principal" type="submit">Salvar perfil</button>
         </div>
       </form>
-      <p class="dica">DivisÃƒÂ£o atual: <b id="perfil-divisao">Bronze</b></p>
+      <p class="dica">DivisÃ£o atual: <b id="perfil-divisao">Bronze</b></p>
     </article>
   </section>
 
 <section data-painel="config" hidden>
-  <div class="cabecalho"><h1>ConfiguraÃƒÂ§ÃƒÂµes</h1></div>
+  <div class="cabecalho"><h1>ConfiguraÃ§Ãµes</h1></div>
   <article class="cartao">
     <form id="form-config" class="grade-form">
       <div>
@@ -295,9 +295,9 @@ Como o ONIX KM Ã© um programa novo e gratuito, o Chrome e o Windows ainda nÃ�
     </form>
     <p class="dica" id="config-status"></p>
   </article>
-</section><section class="painel" data-painel="missoes" hidden><h2>MissÃƒÂµes</h2><p>Em breve.</p></section>
-<section class="painel" data-painel="loja" hidden><style>.loja-titulo{text-align:center;color:#f5d76e;font-size:34px;margin:6px 0 2px;text-shadow:0 0 18px rgba(212,175,55,.55)}.loja-sub{text-align:center;color:#cfd6e4;margin:0 0 20px}.loja-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}.loja-card{position:relative;background:linear-gradient(180deg,#141c33,#070b18);border:1px solid #d4af37;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 0 22px rgba(212,175,55,.18);transition:.25s}.loja-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(212,175,55,.38)}.loja-icone{width:118px;height:118px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:68px;background:radial-gradient(circle,#ffe9a8 0,#b8860b 42%,#2a1f05 72%);box-shadow:0 0 34px rgba(245,215,110,.65),inset 0 0 22px rgba(0,0,0,.45);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}.loja-card h3{color:#fff;margin:8px 0 6px;font-size:20px}.loja-desc{color:#aeb8cc;font-size:14px;min-height:38px;margin:0}.loja-preco{color:#f5d76e;font-size:28px;font-weight:bold;margin:12px 0}.loja-btn{width:100%;background:linear-gradient(180deg,#ffe9a8,#d4af37);color:#1a1405;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 16px rgba(212,175,55,.45)}.loja-btn:hover{filter:brightness(1.1)}.loja-selo{position:absolute;top:12px;right:-8px;background:#d4af37;color:#1a1405;font-size:12px;font-weight:bold;padding:5px 10px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.4)}.loja-icone img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}.loja-icone{width:175px;height:175px;background:radial-gradient(circle at 50% 35%,#fff3c4 0,#d4af37 34%,#6b4e08 62%,#120c02 78%);border:2px solid #f5d76e;box-shadow:0 0 42px rgba(245,215,110,.75),inset 0 -18px 28px rgba(0,0,0,.65)}.loja-icone img{width:152px;height:152px;filter:sepia(1) saturate(3.2) hue-rotate(2deg) brightness(1.18) contrast(1.12) drop-shadow(0 12px 14px rgba(0,0,0,.65))}.loja-card{background:linear-gradient(180deg,#1b2442,#05070f 70%);border:2px solid #d4af37}.loja-card h3{color:#ffe9a8;text-shadow:0 2px 10px rgba(212,175,55,.6)}.loja-icone{width:100%;height:195px;border-radius:14px;overflow:hidden;background:#000}.loja-icone img{width:100%;height:100%;object-fit:cover;filter:none}.loja-icone{height:225px}.loja-icone img{object-fit:contain}.loja-aviso{margin-top:22px;background:linear-gradient(90deg,#1a1405,#2a1f05,#1a1405);border:1px solid #d4af37;border-radius:14px;padding:18px;text-align:center;color:#ffe9a8;font-size:16px;box-shadow:0 0 20px rgba(212,175,55,.25)}</style><h2 class="loja-titulo">ðŸ›’ Loja Ã”nix</h2><p class="loja-sub">Itens de coleÃ§Ã£o para o seu perfil ou para o perfil da sua empresa.</p><div class="loja-grid"><div class="loja-card"><div class="loja-icone"><img src="https://builder.crownawards.com/StoreFront/ImageCompositionServlet?files=jsp/builderimages/BaseFiles/TRBESM.png,jsp/builderimages/Figurine/FITT03.png,jsp/builderimages/BaseColor/MA2X3BK1_TRBESM.png"></div><h3>CaminhÃ£o de Ouro</h3><p class="loja-desc">Um caminhÃ£o dourado brilhando na sua vitrine de apoio.</p><p class="loja-preco">R$ 4,90</p><button class="loja-btn">â—† Comprar com Pix</button></div><div class="loja-card"><div class="loja-icone"><img src="https://ootp.ai/wp-content/uploads/2024/08/crown_related_to_the_character_marcos.webp"></div><h3>Rei da Estrada</h3><p class="loja-desc">A coroa de quem manda nas estradas do ETS2 e do ATS.</p><p class="loja-preco">R$ 9,90</p><button class="loja-btn">â—† Comprar com Pix</button></div><div class="loja-card"><span class="loja-selo">â­ MAIS TOP</span><div class="loja-icone"><img src="https://foto.wuestenigel.com/photos/preview/golden-trophy-on-black-background.webp"></div><h3>Lenda Ã”nix</h3><p class="loja-desc">O trofÃ©u mÃ¡ximo de quem apoia a Ã”nixKM de verdade.</p><p class="loja-preco">R$ 14,90</p><button class="loja-btn">â—† Comprar com Pix</button></div><div class="loja-card"><div class="loja-icone"><img src="https://pngpix.com/images/file/golden-heart-vector-png-06132024-1jww3q6xv8spjc0o.jpg"></div><h3>Selo de Apoiador</h3><p class="loja-desc">Mostre todo mÃªs que vocÃª ajuda a manter o site no ar.</p><p class="loja-preco">R$ 2,90</p><button class="loja-btn">â—† Comprar com Pix</button></div></div><p class="loja-aviso">ðŸ’› Esses valores serÃ£o usados para manter o site no ar e trazer melhorias para todos os motoristas. Obrigado pelo apoio!</p></section>
-<section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>DescriÃƒÂ§ÃƒÂ£o</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasÃƒÂ£o</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
+</section><section class="painel" data-painel="missoes" hidden><h2>MissÃµes</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="loja" hidden><style>.loja-titulo{text-align:center;color:#f5d76e;font-size:34px;margin:6px 0 2px;text-shadow:0 0 18px rgba(212,175,55,.55)}.loja-sub{text-align:center;color:#cfd6e4;margin:0 0 20px}.loja-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}.loja-card{position:relative;background:linear-gradient(180deg,#141c33,#070b18);border:1px solid #d4af37;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 0 22px rgba(212,175,55,.18);transition:.25s}.loja-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(212,175,55,.38)}.loja-icone{width:118px;height:118px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:68px;background:radial-gradient(circle,#ffe9a8 0,#b8860b 42%,#2a1f05 72%);box-shadow:0 0 34px rgba(245,215,110,.65),inset 0 0 22px rgba(0,0,0,.45);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}.loja-card h3{color:#fff;margin:8px 0 6px;font-size:20px}.loja-desc{color:#aeb8cc;font-size:14px;min-height:38px;margin:0}.loja-preco{color:#f5d76e;font-size:28px;font-weight:bold;margin:12px 0}.loja-btn{width:100%;background:linear-gradient(180deg,#ffe9a8,#d4af37);color:#1a1405;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 16px rgba(212,175,55,.45)}.loja-btn:hover{filter:brightness(1.1)}.loja-selo{position:absolute;top:12px;right:-8px;background:#d4af37;color:#1a1405;font-size:12px;font-weight:bold;padding:5px 10px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.4)}.loja-icone img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}.loja-icone{width:175px;height:175px;background:radial-gradient(circle at 50% 35%,#fff3c4 0,#d4af37 34%,#6b4e08 62%,#120c02 78%);border:2px solid #f5d76e;box-shadow:0 0 42px rgba(245,215,110,.75),inset 0 -18px 28px rgba(0,0,0,.65)}.loja-icone img{width:152px;height:152px;filter:sepia(1) saturate(3.2) hue-rotate(2deg) brightness(1.18) contrast(1.12) drop-shadow(0 12px 14px rgba(0,0,0,.65))}.loja-card{background:linear-gradient(180deg,#1b2442,#05070f 70%);border:2px solid #d4af37}.loja-card h3{color:#ffe9a8;text-shadow:0 2px 10px rgba(212,175,55,.6)}.loja-icone{width:100%;height:195px;border-radius:14px;overflow:hidden;background:#000}.loja-icone img{width:100%;height:100%;object-fit:cover;filter:none}.loja-icone{height:225px}.loja-icone img{object-fit:contain}.loja-aviso{margin-top:22px;background:linear-gradient(90deg,#1a1405,#2a1f05,#1a1405);border:1px solid #d4af37;border-radius:14px;padding:18px;text-align:center;color:#ffe9a8;font-size:16px;box-shadow:0 0 20px rgba(212,175,55,.25)}</style><h2 class="loja-titulo">🛒 Loja Ônix</h2><p class="loja-sub">Itens de coleção para o seu perfil ou para o perfil da sua empresa.</p><div class="loja-grid"><div class="loja-card"><div class="loja-icone"><img src="https://builder.crownawards.com/StoreFront/ImageCompositionServlet?files=jsp/builderimages/BaseFiles/TRBESM.png,jsp/builderimages/Figurine/FITT03.png,jsp/builderimages/BaseColor/MA2X3BK1_TRBESM.png"></div><h3>Caminhão de Ouro</h3><p class="loja-desc">Um caminhão dourado brilhando na sua vitrine de apoio.</p><p class="loja-preco">R$ 4,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><div class="loja-icone"><img src="https://ootp.ai/wp-content/uploads/2024/08/crown_related_to_the_character_marcos.webp"></div><h3>Rei da Estrada</h3><p class="loja-desc">A coroa de quem manda nas estradas do ETS2 e do ATS.</p><p class="loja-preco">R$ 9,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><span class="loja-selo">⭐ MAIS TOP</span><div class="loja-icone"><img src="https://foto.wuestenigel.com/photos/preview/golden-trophy-on-black-background.webp"></div><h3>Lenda Ônix</h3><p class="loja-desc">O troféu máximo de quem apoia a ÔnixKM de verdade.</p><p class="loja-preco">R$ 14,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><div class="loja-icone"><img src="https://pngpix.com/images/file/golden-heart-vector-png-06132024-1jww3q6xv8spjc0o.jpg"></div><h3>Selo de Apoiador</h3><p class="loja-desc">Mostre todo mês que você ajuda a manter o site no ar.</p><p class="loja-preco">R$ 2,90</p><button class="loja-btn">◆ Comprar com Pix</button></div></div><p class="loja-aviso">💛 Esses valores serão usados para manter o site no ar e trazer melhorias para todos os motoristas. Obrigado pelo apoio!</p></section>
+<section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>DescriÃ§Ã£o</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasÃ£o</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
 <section class="painel" data-painel="suporte" hidden>
 <h2>Suporte</h2>
 <div style="position:relative;border-radius:16px;overflow:hidden;margin:16px 0;border:1px solid #2b3a55;">
@@ -310,9 +310,9 @@ Como o ONIX KM Ã© um programa novo e gratuito, o Chrome e o Windows ainda nÃ�
   </div>
 </div>
 <div style="background:#1b2740;border:1px solid #2b3a55;border-left:5px solid #5865F2;color:#e8eefc;padding:16px 18px;border-radius:12px;line-height:1.6;">
-  <strong style="font-size:17px;">ðŸ“¢ Comunicado de suporte</strong><br>
+  <strong style="font-size:17px;">📢 Comunicado de suporte</strong><br>
   O suporte oficial da <strong>ONIX KM</strong> atende <strong>apenas aos domingos</strong>, pelo nosso Discord oficial.<br>
-  Durante a semana, deixe sua dÃºvida no canal de suporte do Discord que ela serÃ¡ respondida no domingo. Agradecemos a compreensÃ£o! ðŸ™
+  Durante a semana, deixe sua dúvida no canal de suporte do Discord que ela será respondida no domingo. Agradecemos a compreensão! 🙏
 </div></section>
 <section class="painel" data-painel="admin" hidden><h2>Admin</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="economia" hidden>
@@ -335,23 +335,23 @@ Como o ONIX KM Ã© um programa novo e gratuito, o Chrome e o Windows ainda nÃ�
 <script src="js/podio-animado.js?v=2"></script><script type="module" src="js/perfil-novo.js?v=3"></script><script id="onix-i18n">
 (function(){
 var dic = {
-"Painel":"Dashboard","Viagens":"Trips","MissÃµes":"Missions","Perfil":"Profile","Frota":"Fleet",
+"Painel":"Dashboard","Viagens":"Trips","Missões":"Missions","Perfil":"Profile","Frota":"Fleet",
 "Criar empresa":"Create company","Garagem":"Garage","Eventos":"Events","Loja":"Shop","Banco":"Bank",
-"ConfiguraÃ§Ãµes":"Settings","Suporte":"Support","Sair":"Logout","Entrar":"Sign in","Cadastrar":"Sign up",
-"MissÃµes e contratos":"Missions and contracts","Criar sua empresa":"Create your company",
+"Configurações":"Settings","Suporte":"Support","Sair":"Logout","Entrar":"Sign in","Cadastrar":"Sign up",
+"Missões e contratos":"Missions and contracts","Criar sua empresa":"Create your company",
 "Comunidade e suporte":"Community and support","Entrar no Discord":"Join the Discord",
-"ðŸ“¢ Comunicado de suporte":"ðŸ“¢ Support announcement",
+"📢 Comunicado de suporte":"📢 Support announcement",
 "O suporte oficial da":"Official support from",
 "atende":"is available",
 "apenas aos domingos":"on Sundays only",
 ", pelo nosso Discord oficial.":", through our official Discord.",
-"Durante a semana, deixe sua dÃºvida no canal de suporte do Discord que ela serÃ¡ respondida no domingo. Agradecemos a compreensÃ£o! ðŸ™":"During the week, leave your question in the Discord support channel and it will be answered on Sunday. Thank you for understanding! ðŸ™",
+"Durante a semana, deixe sua dúvida no canal de suporte do Discord que ela será respondida no domingo. Agradecemos a compreensão! 🙏":"During the week, leave your question in the Discord support channel and it will be answered on Sunday. Thank you for understanding! 🙏",
 "Em breve.":"Coming soon.","Salvar":"Save","Cancelar":"Cancel","Excluir":"Delete","Editar":"Edit",
 "Buscar":"Search","Nome":"Name","Senha":"Password","E-mail":"Email","Saldo":"Balance",
-"Motorista":"Driver","CaminhÃ£o":"Truck","Carga":"Cargo","Origem":"Origin","Destino":"Destination",
-"DistÃ¢ncia":"Distance","Valor":"Value","Status":"Status","Data":"Date","Membros":"Members",
-"Empresa":"Company","NÃ­vel":"Level","Pontos":"Points","Comprar":"Buy","Vender":"Sell",
-"Acesse sua conta":"Access your account","Crie sua conta":"Create your account","E-MAIL":"EMAIL","SENHA":"PASSWORD","Esqueceu a senha?":"Forgot your password?","Ainda nÃ£o tem conta?":"Don't have an account yet?","JÃ¡ tem conta?":"Already have an account?","Criar conta":"Create account","KM RODADOS":"KM DRIVEN","EMPRESAS":"COMPANIES","MOTORISTAS":"DRIVERS","VIAGENS":"TRIPS","seu@email.com":"you@email.com","sua senha":"your password","mÃ­nimo de 8 caracteres":"minimum 8 characters","Como vocÃª aparece no ranking":"How you appear in the ranking","Ex.: Grupo Prime":"E.g.: Prime Group","Nome de exibiÃ§Ã£o":"Display name","Empresa (opcional)":"Company (optional)","Voltar":"Back","Esqueci minha senha":"Forgot my password","OnixKM - projeto independente para ETS2 e ATS":"OnixKM - independent project for ETS2 and ATS","Carregando...":"Loading...","Nenhum registro encontrado.":"No records found."
+"Motorista":"Driver","Caminhão":"Truck","Carga":"Cargo","Origem":"Origin","Destino":"Destination",
+"Distância":"Distance","Valor":"Value","Status":"Status","Data":"Date","Membros":"Members",
+"Empresa":"Company","Nível":"Level","Pontos":"Points","Comprar":"Buy","Vender":"Sell",
+"Acesse sua conta":"Access your account","Crie sua conta":"Create your account","E-MAIL":"EMAIL","SENHA":"PASSWORD","Esqueceu a senha?":"Forgot your password?","Ainda não tem conta?":"Don't have an account yet?","Já tem conta?":"Already have an account?","Criar conta":"Create account","KM RODADOS":"KM DRIVEN","EMPRESAS":"COMPANIES","MOTORISTAS":"DRIVERS","VIAGENS":"TRIPS","seu@email.com":"you@email.com","sua senha":"your password","mínimo de 8 caracteres":"minimum 8 characters","Como você aparece no ranking":"How you appear in the ranking","Ex.: Grupo Prime":"E.g.: Prime Group","Nome de exibição":"Display name","Empresa (opcional)":"Company (optional)","Voltar":"Back","Esqueci minha senha":"Forgot my password","OnixKM - projeto independente para ETS2 e ATS":"OnixKM - independent project for ETS2 and ATS","Carregando...":"Loading...","Nenhum registro encontrado.":"No records found."
 };
 var inv = {}; for (var k in dic) inv[dic[k]] = k;
 var lang = localStorage.getItem("onix-lang") || ((navigator.language||"pt").toLowerCase().indexOf("pt")===0 ? "pt" : "en");
@@ -417,40 +417,40 @@ aplicar();
 
 <script>
 (function(){
-var L=[['â­ LicenÃ§a BÃ¡sica',500,'50.000'],['â­â­ LicenÃ§a Regional',2000,'100.000'],['â­â­â­ LicenÃ§a Nacional',5000,'200.000'],['â­â­â­â­ LicenÃ§a Pesada',10000,'400.000'],['â­â­â­â­â­ LicenÃ§a Especial',20000,'800.000']];
+var L=[['⭐ Licença Básica',500,'50.000'],['⭐⭐ Licença Regional',2000,'100.000'],['⭐⭐⭐ Licença Nacional',5000,'200.000'],['⭐⭐⭐⭐ Licença Pesada',10000,'400.000'],['⭐⭐⭐⭐⭐ Licença Especial',20000,'800.000']];
 window.comprarLicenca=async function(nivel,preco){
 try{
-if(typeof sb==='undefined'||!empDados.minha){alert('Crie sua empresa primeiro para comprar licenÃ§as.');return;}
+if(typeof sb==='undefined'||!empDados.minha){alert('Crie sua empresa primeiro para comprar licenças.');return;}
 var lic=await sb.from('licencas').select('*').eq('dono_id',empUid);
 if(lic.error)throw lic.error;
 var minhas=lic.data||[];
-if(minhas.some(function(l){return l.nivel===nivel&&l.status==='ativa';})){alert('VocÃª jÃ¡ tem essa licenÃ§a.');return;}
-if(nivel>1&&!minhas.some(function(l){return l.nivel===nivel-1&&l.status==='ativa';})){alert('Compre a licenÃ§a anterior primeiro.');return;}
+if(minhas.some(function(l){return l.nivel===nivel&&l.status==='ativa';})){alert('Você já tem essa licença.');return;}
+if(nivel>1&&!minhas.some(function(l){return l.nivel===nivel-1&&l.status==='ativa';})){alert('Compre a licença anterior primeiro.');return;}
 var vg=await sb.from('viagens').select('*').eq('user_id',empUid);
 if(vg.error)throw vg.error;
 var ganhas=(vg.data||[]).reduce(function(s,v){return s+Math.round(Number(v.km_rodado||0)*0.4+25+(Number(v.dano||0)==0?25:0));},0);
 var gastas=minhas.reduce(function(s,l){return s+(l.preco_pago||0);},0);
 var saldo=ganhas-gastas;
-if(saldo<preco){alert('Moedas insuficientes. Seu saldo Ã© '+saldo.toLocaleString('pt-BR')+' e a licenÃ§a custa '+preco.toLocaleString('pt-BR')+'.');return;}
+if(saldo<preco){alert('Moedas insuficientes. Seu saldo é '+saldo.toLocaleString('pt-BR')+' e a licença custa '+preco.toLocaleString('pt-BR')+'.');return;}
 var ins=await sb.from('licencas').insert({empresa_id:empDados.minha.id,dono_id:empUid,nivel:nivel,preco_pago:preco});
 if(ins.error)throw ins.error;
-alert('LicenÃ§a comprada com sucesso!');
+alert('Licença comprada com sucesso!');
 location.reload();
 }catch(e){alert('Erro ao comprar: '+(e.message||e));}
 };var t=document.createElement('div');
 t.style.cssText='display:none;position:fixed;inset:0;background:#0d1226;z-index:99999;overflow:auto;padding:30px';
 var h='<div style="max-width:800px;margin:auto;background:#141414;color:#fff;border:1px solid #333;border-radius:14px;padding:25px;font-family:Arial">';
-h+='<button id="fecharLic" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">Fechar</button><h2>LicenÃ§as de Contrato</h2>';
+h+='<button id="fecharLic" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">Fechar</button><h2>Licenças de Contrato</h2>';
 L.forEach(function(l,i){
 h+='<div style="background:#1e1e1e;border:1px solid #333;border-radius:12px;padding:18px;margin:14px 0"><h3>'+l[0]+'</h3>';
-h+='<p>PreÃ§o: '+l[1].toLocaleString('pt-BR')+' moedas | Km mÃ¡ximo: '+l[2]+' km</p><p>Km rodado: 0 / '+l[2]+'</p>';
+h+='<p>Preço: '+l[1].toLocaleString('pt-BR')+' moedas | Km máximo: '+l[2]+' km</p><p>Km rodado: 0 / '+l[2]+'</p>';
 h+='<div style="background:#333;height:10px;border-radius:6px"><div style="background:#f5b301;height:10px;width:0%"></div></div><br>';
-h+= i==0 ? '<button onclick="comprarLicenca(1,500)" style="background:#f5b301;border:0;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer">Comprar por 500</button>' : '<button disabled style="background:#444;color:#bbb;border:0;border-radius:8px;padding:10px 18px">Compre a licenÃ§a anterior primeiro</button>';
+h+= i==0 ? '<button onclick="comprarLicenca(1,500)" style="background:#f5b301;border:0;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer">Comprar por 500</button>' : '<button disabled style="background:#444;color:#bbb;border:0;border-radius:8px;padding:10px 18px">Compre a licença anterior primeiro</button>';
 h+='</div>';});
-h+='<h3>Como funcionam as licenÃ§as?</h3><p>Para aceitar contratos, sua empresa precisa ter a licenÃ§a daquele nÃ­vel. As licenÃ§as sÃ£o compradas em ordem, sem pular nenhuma. Quanto mais cara a licenÃ§a, maiores os contratos que ela libera e mais quilÃ´metros ela aguenta rodar.</p>';
-h+='<p>Cada licenÃ§a tem um limite de quilÃ´metros. SÃ³ conta o km dos contratos aceitos naquela licenÃ§a, km rodado por fora nÃ£o gasta nada. Quando atinge o limite, ela vence e nÃ£o aceita contratos novos atÃ© ser renovada. A renovaÃ§Ã£o custa 60% do preÃ§o de uma nova e zera o odÃ´metro.</p>';
-h+='<h3>Como funciona a venda?</h3><p>VocÃª pode vender sua licenÃ§a de volta para o site por 40% do preÃ§o dela, ou anunciar no Mercado de LicenÃ§as e negociar com outra empresa pelo preÃ§o que combinarem, com taxa de 5% do site. No anÃºncio aparece quantos km a licenÃ§a jÃ¡ rodou e quantos restam.</p>';
-h+='<p>Vender ou deixar vencer uma licenÃ§a nÃ£o cancela contratos em andamento, sÃ³ impede aceitar contratos novos daquele nÃ­vel.</p></div>';
+h+='<h3>Como funcionam as licenças?</h3><p>Para aceitar contratos, sua empresa precisa ter a licença daquele nível. As licenças são compradas em ordem, sem pular nenhuma. Quanto mais cara a licença, maiores os contratos que ela libera e mais quilômetros ela aguenta rodar.</p>';
+h+='<p>Cada licença tem um limite de quilômetros. Só conta o km dos contratos aceitos naquela licença, km rodado por fora não gasta nada. Quando atinge o limite, ela vence e não aceita contratos novos até ser renovada. A renovação custa 60% do preço de uma nova e zera o odômetro.</p>';
+h+='<h3>Como funciona a venda?</h3><p>Você pode vender sua licença de volta para o site por 40% do preço dela, ou anunciar no Mercado de Licenças e negociar com outra empresa pelo preço que combinarem, com taxa de 5% do site. No anúncio aparece quantos km a licença já rodou e quantos restam.</p>';
+h+='<p>Vender ou deixar vencer uma licença não cancela contratos em andamento, só impede aceitar contratos novos daquele nível.</p></div>';
 t.innerHTML=h;document.body.appendChild(t);
 document.getElementById('fecharLic').onclick=function(){t.style.display='none';};
 var itens=document.querySelectorAll('a,button,li,div,span');
@@ -458,9 +458,9 @@ for(var i=0;i<itens.length;i++){
 if(itens[i].textContent.trim()==='Loja Onix'){
 var alvo=itens[i].closest('a,button,li')||itens[i];
 var novo=alvo.cloneNode(true);
-novo.textContent='LicenÃ§as';novo.removeAttribute('href');novo.style.cursor='pointer';
+novo.textContent='Licenças';novo.removeAttribute('href');novo.style.cursor='pointer';
 Array.from(novo.attributes).forEach(function(a){if(a.name!=='class'&&a.name!=='style')novo.removeAttribute(a.name);});novo.querySelectorAll('*').forEach(function(el){Array.from(el.attributes).forEach(function(a){if(a.name!=='class'&&a.name!=='style')el.removeAttribute(a.name);});el.className=el.className.replace(/active|ativo|selecionado/g,'');});novo.className=novo.className.replace(/active|ativo|selecionado/g,'');novo.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();Array.from(alvo.parentNode.children).forEach(function(el){el.classList.remove('ativa','active');});novo.classList.add('ativa');t.style.display='block';atualizarLicencas();},true);
 alvo.parentNode.insertBefore(novo,alvo.nextSibling);alvo.parentNode.addEventListener('click',function(e){if(!novo.contains(e.target)){t.style.display='none';novo.classList.remove('ativa');}},true);return;}}
-async function atualizarLicencas(){try{var r=await sb.from('licencas').select('nivel').eq('dono_id',empUid).eq('status','ativa');var minhas=(r.data||[]).map(function(x){return x.nivel});var btns=t.querySelectorAll('button');L.forEach(function(l,i){var btn=btns[i+1];if(!btn)return;if(minhas.indexOf(i+1)>=0){btn.textContent='Adquirida';btn.disabled=true;btn.style.background='#27ae60';btn.style.color='#fff'}else if(i==0||minhas.indexOf(i)>=0){btn.textContent='Comprar';btn.disabled=false;btn.style.background='#f5b301';btn.style.color='#000';btn.onclick=function(){comprarLicenca(i+1,l[1])}}else{btn.textContent='Compre a licença anterior primeiro';btn.disabled=true}})}catch(e){console.log(e)}}
+async function atualizarLicencas(){try{var r=await sb.from('licencas').select('nivel').eq('dono_id',empUid).eq('status','ativa');var minhas=(r.data||[]).map(function(x){return x.nivel});var btns=t.querySelectorAll('button');L.forEach(function(l,i){var btn=btns[i+1];if(!btn)return;if(minhas.indexOf(i+1)>=0){btn.textContent='Adquirida';btn.disabled=true;btn.style.background='#27ae60';btn.style.color='#fff'}else if(i==0||minhas.indexOf(i)>=0){btn.textContent='Comprar';btn.disabled=false;btn.style.background='#f5b301';btn.style.color='#000';btn.onclick=function(){comprarLicenca(i+1,l[1])}}else{btn.textContent='Compre a licenca anterior primeiro';btn.disabled=true}})}catch(e){console.log(e)}}
 })();
 </script>
