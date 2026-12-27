@@ -453,7 +453,7 @@ var local=[];try{local=JSON.parse(localStorage.getItem('onixDivisoes')||'[]')}ca
 var mudou=false;(r.data||[]).forEach(function(row){
 var ex=local.find(function(d){return d.tipo==row.divisao});
 if(!ex){local.push({tipo:row.divisao,nome:row.divisao,valor:0,data:row.criado_em,semana:0,discord:row.webhook||''});mudou=true}
-else if(row.webhook&&ex.discord!=row.webhook){ex.discord=row.webhook;mudou=true}});
+else{if(ex.valor==null){ex.valor=0;mudou=true}if(ex.semana==null){ex.semana=0;mudou=true}if(row.webhook&&ex.discord!=row.webhook){ex.discord=row.webhook;mudou=true}}});
 if(mudou){orig.call(localStorage,'onixDivisoes',JSON.stringify(local));
 var k='oxsync_'+emp+'_'+local.map(function(d){return d.tipo}).join(',');
 if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.reload();return true}}
@@ -902,3 +902,4 @@ var tent=setInterval(function(){
 setTimeout(function(){clearInterval(tent);},20000);
 })();
 </script>
+
