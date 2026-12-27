@@ -520,7 +520,7 @@ async function atualizarLicencas(){try{var r=await sb.from('licencas').select('n
 <script>
 (function(){
 var TIPOS=[['Agricultura',5000],['Frutas',5000],['Combustíveis',15000],['Risco Biológico',10000],['Madeira',8000],['Construção',12000],['Eletrônicos',20000],['Veículos',25000]];
-var CIDADES=['São Paulo','Campinas','Curitiba','Belo Horizonte','Goiânia','Salvador','Fortaleza','Porto Alegre','Ribeirão Preto','Uberlândia'];
+var CIDADES=['Berlin','Paris','Hamburg','München','Köln','Frankfurt','Stuttgart','Düsseldorf','Nürnberg','Hannover'];
 var dados=JSON.parse(localStorage.getItem('onixDivisoes')||'[]');
 function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
 function fmt(n){return n.toLocaleString('pt-BR');}
@@ -604,7 +604,7 @@ var TIPOS=[
 ['Construção',12000,'🏗️','https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600'],
 ['Eletrônicos',20000,'💻','https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600'],
 ['Veículos',25000,'🚗','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600']];
-var CIDADES=['São Paulo','Campinas','Curitiba','Belo Horizonte','Goiânia','Salvador','Fortaleza','Porto Alegre','Ribeirão Preto','Uberlândia'];
+var CIDADES=['Berlin','Paris','Hamburg','München','Köln','Frankfurt','Stuttgart','Düsseldorf','Nürnberg','Hannover'];
 var dados=JSON.parse(localStorage.getItem('onixDivisoes')||'[]');
 function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
 function fmt(n){return n.toLocaleString('pt-BR');}
