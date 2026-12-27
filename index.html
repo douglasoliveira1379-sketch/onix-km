@@ -656,7 +656,7 @@ desenhar();
 var tent=setInterval(function(){
  var itens=document.querySelectorAll('a,button,li,div,span');
  for(var i=0;i<itens.length;i++){
-  if(itens[i].textContent.trim()==='Divisões'){
+  if(itens[i].textContent.includes('Divisões')&&itens[i].textContent.trim().length<30){
    var alvo=itens[i].closest('a,button,li')||itens[i];
    var novo=alvo.cloneNode(true);novo.removeAttribute('href');novo.style.cursor='pointer';
    novo.onclick=function(e){e.preventDefault();desenhar();t.style.display='block';};
