@@ -1,4 +1,4 @@
-﻿import { sb } from './js/supabase.js';
+import { sb } from './js/supabase.js';
 var cidades=['São Paulo','Campinas','Santos','Curitiba','Belo Horizonte','Rio de Janeiro','Goiânia','Brasília','Salvador','Porto Alegre','Florianópolis','Vitória','Uberlândia','Ribeirão Preto','Sorocaba','Joinville'];
 var faixas={1:[50,200],2:[200,500],3:[500,1000],4:[1000,2000],5:[2000,4000]};
 var nomes={1:'Básica',2:'Regional',3:'Nacional',4:'Pesada',5:'Especial'};
@@ -54,13 +54,13 @@ async function iniciar(){
   if(!u.data||!u.data.user){setTimeout(iniciar,1500);return;}
   empUid=u.data.user.id;
   var lic=await sb.from('licencas').select('*').eq('dono_id',empUid);
-  (lic.data||[]).forEach(function(l){if(l.status==='ativa'&&l.nivel>nivel)nivel=l.nivel;});
+  (lic.data||[]).forEach(function(l){if(l.nivel>nivel)nivel=l.nivel;});
   if(!nivel)return;
   var vg=await sb.from('viagens').select('*').eq('user_id',empUid);
   (vg.data||[]).forEach(function(v){kmTotal+=Number(v.km_rodado||0);});
   var timer=setInterval(function(){
     if(document.getElementById('contratos-box')){clearInterval(timer);return;}
-    var alvo=[...document.querySelectorAll('h1,h2,h3,h4,div,span')].find(function(e){return e.children.length===0&&/adquiridas/i.test(e.textContent);});
+    var alvo=[...document.querySelectorAll('h1,h2,h3,h4,div,span')].find(function(e){return e.children.length===0&&/de Contrato/i.test(e.textContent);});
     if(!alvo)return;
     var box=document.createElement('div');
     box.id='contratos-box';
