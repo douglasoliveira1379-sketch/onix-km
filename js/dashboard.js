@@ -14,7 +14,7 @@ import {
   hojeISO,
 } from "./supabase.js?v=2";
 import { sair } from "./auth.js";
-import { carregarRanking, carregarRanking } from "./ranking.js?v=6";
+import { carregarRanking } from "./ranking.js?v=6";
 import {
   adicionarVeiculo,
   abrirFormularioVeiculo,
