@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -581,7 +581,7 @@ window.oxDivAceitar=function(i,nome,rec){
  alert('Contrato aceito: '+nome);
 };
 window.oxDivFinalizar=function(i){
- dados[i].lucro+=dados[i].recompensa||0;dados[i].finalizados++;dados[i].contrato='-';dados[i].recompensa=0;salvar();desenhar();
+ dados[i].lucro+=dados[i].recompensa||0;dados[i].finalizados=(dados[i].finalizados||0)+1;dados[i].contrato='-';dados[i].recompensa=0;salvar();desenhar();
 };
 function desenhar(){
  var h='<div style="max-width:950px;margin:auto;background:#121212;color:#eee;border:1px solid #333;border-radius:12px;padding:22px">';
@@ -593,7 +593,7 @@ function desenhar(){
  h+='<table style="width:100%;border-collapse:collapse;text-align:left"><tr style="background:#1565c0;color:#fff"><th style="padding:10px">Divisão</th><th>Contrato atual</th><th>Contratos Finalizados</th><th>Funcionários</th><th>Lucro</th><th>Comprado em</th><th></th></tr>';
  if(!dados.length)h+='<tr><td colspan="7" style="padding:15px">Nenhuma divisão ainda. Escolha um tipo e clique em Novo.</td></tr>';
  dados.forEach(function(d,i){
-  h+='<tr style="border-bottom:1px solid #333"><td style="padding:10px"><b>'+d.tipo+'</b></td><td>'+d.contrato+'</td><td>'+d.finalizados+'</td><td>'+d.funcionarios+'</td><td>'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
+  h+='<tr style="border-bottom:1px solid #333"><td style="padding:10px"><b>'+d.tipo+'</b></td><td>'+d.contrato+'</td><td>'+(d.finalizados||0)+'</td><td>'+(d.funcionarios||0)+'</td><td>'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
   h+='<td><button onclick="oxDivContratos('+i+')" style="background:#1565c0;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer">Contratos</button>';
   if(d.contrato!=='-')h+=' <button onclick="oxDivFinalizar('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer">Finalizar</button>';
   h+='</td></tr><tr><td colspan="7"><div id="oxDivLista'+i+'"></div></td></tr>';
@@ -654,7 +654,7 @@ window.ox2Contratos=function(i){
  box.innerHTML=h;
 };
 window.ox2Aceitar=function(i,nome,rec){dados[i].contrato=nome;dados[i].recompensa=rec;salvar();desenhar();alert('Contrato aceito: '+nome);};
-window.ox2Finalizar=function(i){dados[i].lucro+=dados[i].recompensa||0;dados[i].finalizados++;dados[i].contrato='-';dados[i].recompensa=0;salvar();desenhar();};
+window.ox2Finalizar=function(i){dados[i].lucro+=dados[i].recompensa||0;dados[i].finalizados=(dados[i].finalizados||0)+1;dados[i].contrato='-';dados[i].recompensa=0;salvar();desenhar();};
 function desenhar(){
  var h='<div style="max-width:1000px;margin:auto;background:#121212;color:#eee;border:1px solid #333;border-radius:14px;overflow:hidden">';
  h+='<div style="background:linear-gradient(90deg,#0d47a1,#1565c0,#42a5f5);padding:22px"><button onclick="this.closest(\'div\').parentNode.parentNode.style.display=\'none\'" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer">Fechar</button><h2 style="margin:0;color:#fff">🏢 Divisões</h2><p style="margin:5px 0 0;color:#dbeafe">Compre divisões, aceite contratos e lucre com sua empresa</p></div>';
@@ -667,7 +667,7 @@ function desenhar(){
  if(!dados.length)h+='<tr><td colspan="7" style="padding:15px">Nenhuma divisão ainda, compre uma acima 👆</td></tr>';
  dados.forEach(function(d,i){
   var inf=info(d.tipo);
-  h+='<tr style="border-bottom:1px solid #333"><td style="padding:8px"><img src="'+inf[3]+'" style="width:64px;height:40px;object-fit:cover;border-radius:6px;vertical-align:middle"> <b>'+inf[2]+' '+d.tipo+'</b></td><td>'+d.contrato+'</td><td>'+d.finalizados+'</td><td>'+d.funcionarios+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
+  h+='<tr style="border-bottom:1px solid #333"><td style="padding:8px"><img src="'+inf[3]+'" style="width:64px;height:40px;object-fit:cover;border-radius:6px;vertical-align:middle"> <b>'+inf[2]+' '+d.tipo+'</b></td><td>'+d.contrato+'</td><td>'+(d.finalizados||0)+'</td><td>'+(d.funcionarios||0)+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
   h+='<td><button onclick="ox2Contratos('+i+')" style="background:#1565c0;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer">📋 Contratos</button>';
   if(d.contrato!=='-')h+=' <button onclick="ox2Finalizar('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer">🏁 Finalizar</button>';
   h+='</td></tr><tr><td colspan="7"><div id="ox2Lista'+i+'"></div></td></tr>';
@@ -737,7 +737,7 @@ window.ox3Contratos=function(i){
  box.innerHTML=h;
 };
 window.ox3Aceitar=function(i,nome,rec){dados[i].contrato=nome;dados[i].recompensa=rec;dados[i].semana=SEMANA;salvar();desenhar();alert('Contrato aceito: '+nome);};
-window.ox3Finalizar=function(i){dados[i].lucro+=dados[i].recompensa||0;dados[i].finalizados++;dados[i].contrato='-';dados[i].recompensa=0;salvar();desenhar();};
+window.ox3Finalizar=function(i){dados[i].lucro+=dados[i].recompensa||0;dados[i].finalizados=(dados[i].finalizados||0)+1;dados[i].contrato='-';dados[i].recompensa=0;salvar();desenhar();};
 function desenhar(){
  var h='<div style="max-width:1150px;margin:auto;background:rgba(10,12,28,.92);color:#eee;border:1px solid #446;border-radius:16px;overflow:hidden;font-size:18px">';
  h+='<div style="background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)),url(https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1400) center/cover;padding:38px 25px"><button onclick="this.closest(\'div\').parentNode.parentNode.style.display=\'none\'" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:16px;cursor:pointer">Fechar</button><h1 style="margin:0;color:#fff;font-size:42px">🏢 Divisões</h1><p style="margin:8px 0 0;color:#dbeafe;font-size:20px">Compre uma vez, contratos novos toda segunda-feira</p></div>';
@@ -753,7 +753,7 @@ function desenhar(){
  if(!dados.length)h+='<tr><td colspan="7" style="padding:18px">Nenhuma divisão ainda, compre uma acima 👆</td></tr>';
  dados.forEach(function(d,i){
   var inf=info(d.tipo);
-  h+='<tr style="border-bottom:1px solid #445"><td style="padding:12px"><img src="'+inf[3]+'" style="width:92px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle"> <b style="font-size:20px">'+inf[2]+' '+d.tipo+'</b></td><td>'+d.contrato+'</td><td>'+d.finalizados+'</td><td>'+d.funcionarios+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
+  h+='<tr style="border-bottom:1px solid #445"><td style="padding:12px"><img src="'+inf[3]+'" style="width:92px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle"> <b style="font-size:20px">'+inf[2]+' '+d.tipo+'</b></td><td>'+d.contrato+'</td><td>'+(d.finalizados||0)+'</td><td>'+(d.funcionarios||0)+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
   h+='<td><button onclick="ox3Contratos('+i+')" style="background:#1565c0;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">📋 Contratos</button>';
   if(d.contrato!=='-')h+=' <button onclick="ox3Finalizar('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">🏁 Finalizar</button>';
   h+='</td></tr><tr><td colspan="7"><div id="ox3Lista'+i+'"></div></td></tr>';
@@ -850,7 +850,7 @@ window.ox4Aceitar=function(i,j){
 };
 window.ox4Finalizar=function(i){
  var nome=dados[i].contrato,rec=dados[i].recompensa||0;
- dados[i].lucro+=rec;dados[i].finalizados++;dados[i].contrato='-';dados[i].recompensa=0;salvar();
+ dados[i].lucro=(dados[i].lucro||0)+rec;dados[i].finalizados=(dados[i].finalizados||0)+1;dados[i].contrato='-';dados[i].recompensa=0;salvar();
  enviarDiscord(i,'🏁 Contrato finalizado: '+nome,'**Divisão:** '+dados[i].tipo+'\n**Recompensa recebida:** '+fmt(rec)+' moedas\n**Lucro total da divisão:** '+fmt(dados[i].lucro)+' moedas\n**Contratos finalizados:** '+dados[i].finalizados);
  desenhar();
 };
@@ -869,7 +869,7 @@ function desenhar(){
  if(!dados.length)h+='<tr><td colspan="7" style="padding:18px">Nenhuma divisão ainda, compre uma acima 👆</td></tr>';
  dados.forEach(function(d,i){
   var inf=info(d.tipo);
-  h+='<tr style="border-bottom:1px solid #445"><td style="padding:12px"><img src="'+inf[3]+'" style="width:92px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle"> <b style="font-size:20px">'+inf[2]+' '+d.tipo+'</b>'+(d.discord?' <span title="Discord conectado">💬</span>':'')+'</td><td>'+d.contrato+'</td><td>'+d.finalizados+'</td><td>'+d.funcionarios+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
+  h+='<tr style="border-bottom:1px solid #445"><td style="padding:12px"><img src="'+inf[3]+'" style="width:92px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle"> <b style="font-size:20px">'+inf[2]+' '+d.tipo+'</b>'+(d.discord?' <span title="Discord conectado">💬</span>':'')+'</td><td>'+d.contrato+'</td><td>'+(d.finalizados||0)+'</td><td>'+(d.funcionarios||0)+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
   h+='<td style="white-space:nowrap"><button onclick="ox4Contratos('+i+')" style="background:#1565c0;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">📋 Contratos</button> ';
   h+='<button title="Configurar Discord" onclick="ox4Config('+i+')" style="background:#5865F2;color:#fff;border:0;border-radius:8px;padding:11px 14px;font-size:17px;cursor:pointer">⚙️</button>';
   if(d.contrato!=='-')h+=' <button onclick="ox4Finalizar('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">🏁 Finalizar</button>';
