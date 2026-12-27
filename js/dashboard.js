@@ -14,7 +14,7 @@ import {
   hojeISO,
 } from "./supabase.js?v=2";
 import { sair } from "./auth.js";
-import { atualizarRanking, desenharRanking } from "./ranking.js?v=6";
+import { carregarRanking, desenharRanking } from "./ranking.js?v=6";
 import {
   adicionarVeiculo,
   abrirFormularioVeiculo,
@@ -71,7 +71,7 @@ const estado = {
   }
 
   await recarregar();
-  await atualizarRanking(estado.sessao.user.id);
+  await carregarRanking(estado.sessao.user.id);
   ligarTempoReal();
   ligarTelemetria(estado.sessao.user.id);
 })();
@@ -243,7 +243,7 @@ async function registrarViagem(e) {
   desenharGrafico(estado.viagens);
   aviso("Viagem registrada.", "ok");
   enviarEmbedViagem(registro);
-  await atualizarRanking(estado.sessao.user.id);
+  await carregarRanking(estado.sessao.user.id);
 }
 
 async function salvarVeiculo(e) {
@@ -282,7 +282,7 @@ async function apagarViagem(id) {
   desenharViagens();
   desenharGrafico(estado.viagens);
   aviso("Viagem excluída.", "ok");
-  await atualizarRanking(estado.sessao.user.id);
+  await carregarRanking(estado.sessao.user.id);
 }
 
 async function apagarVeiculo(id) {
@@ -310,7 +310,7 @@ async function atualizarPerfil(e) {
     });
     document.getElementById("saudacao").textContent = "Olá, " + estado.perfil.nome + "!";
     aviso("Perfil atualizado.", "ok");
-    await atualizarRanking(estado.sessao.user.id);
+    await carregarRanking(estado.sessao.user.id);
   } catch (erro) {
     aviso("Erro ao salvar perfil: " + erro.message, "erro");
   }
