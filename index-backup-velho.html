@@ -1,0 +1,326 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<title>OnixKM â€” Painel do motorista</title>
+<link rel="stylesheet" href="css/style.css?v=99">
+<style>
+.cartoes article{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.cartoes article::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.5))}
+.cartoes article>*{position:relative;z-index:1}
+.cartoes article:nth-child(1){background-image:url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=60")}
+.cartoes article:nth-child(2){background-image:url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=60")}
+.cartoes article:nth-child(3){background-image:url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=60")}
+.cartoes article:nth-child(4){background-image:url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=60")}
+.cartoes article:nth-child(5){background-image:url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=60")}
+.kpi-icone{font-size:0!important}
+.cartoes article:nth-child(1) .kpi-icone::after{content:"\1F69B ";font-size:22px}
+.cartoes article:nth-child(2) .kpi-icone::after{content:"\1F6E3 ";font-size:22px}
+.cartoes article:nth-child(3) .kpi-icone::after{content:"\1F4B0 ";font-size:22px}
+.cartoes article:nth-child(4) .kpi-icone::after{content:"\1F69A ";font-size:22px}
+.cartoes article:nth-child(5) .kpi-icone::after{content:"\1F527 ";font-size:22px}<style>
+body:not(.pagina-auth) .cartoes .cartao.kpi{position:relative;overflow:hidden;background-size:cover!important;background-position:center!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(1){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.62)),url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(2){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.62)),url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(3){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.62)),url("https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(4){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.62)),url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-child(5){background:linear-gradient(120deg,rgba(10,15,25,.94),rgba(10,15,25,.62)),url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=60") center/cover no-repeat!important}
+.cartoes .cartao.kpi:nth-child(1) .rotulo::before{content:"\1F69B "!important}
+.cartoes .cartao.kpi:nth-child(2) .rotulo::before{content:"\1F6E3 "!important}
+.cartoes .cartao.kpi:nth-child(3) .rotulo::before{content:"\1F4B0 "!important}
+.cartoes .cartao.kpi:nth-child(4) .rotulo::before{content:"\1F69A "!important}
+.cartoes .cartao.kpi:nth-child(5) .rotulo::before{content:"\1F527 "!important}body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(1) .rotulo::before{content:"\1F69B "!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(2) .rotulo::before{content:"\1F6E3 "!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(3) .rotulo::before{content:"\1F4B0 "!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(4) .rotulo::before{content:"\1F69A "!important}
+body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{content:"\1F527 "!important}body:not(.pagina-auth) .cartoes .cartao.kpi::before{content:none!important;display:none!important}
+</style></head>
+<body>
+
+<header class="topo">
+  <div class="marca">
+    <img src="img/logo-onix.jpg" alt="Onix KM" style="width:88px;height:88px;object-fit:cover;border-radius:12px">
+    <div>
+      
+      <small>DiÃ¡rio de bordo ETS2 &amp; ATS</small>
+    </div>
+  </div>
+  <div class="topo-direita">
+    <span class="pilula"><span class="ponto"></span><span id="email-motorista">â€”</span></span>
+    
+  </div>
+</header>
+
+<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">MissÃµes</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><div class="grupo-aba">CLASSIFICAÃ‡ÃƒO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">ConfiguraÃ§Ãµes</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
+
+<main class="conteudo">
+
+  <!-- ================= PAINEL ================= -->
+  <section data-painel="painel">
+    <div class="cabecalho">
+      <h1 id="saudacao">OlÃ¡, motorista!</h1>
+      <p class="sub">Acompanhe suas entregas no Euro Truck Simulator 2 e no American Truck Simulator.</p>
+    </div>
+
+    <div class="cartoes">
+      <article class="cartao kpi"><span class="rotulo">Entregas</span><b id="kpi-entregas">0</b><span class="nota">viagens registradas</span></article>
+      <article class="cartao kpi"><span class="rotulo">DistÃ¢ncia</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
+      <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bÃ´nus</span></article>
+      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veÃ­culos em operaÃ§Ã£o</span></article>
+      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na Ãºltima entrega</span></article>
+    </div>
+
+    <article class="cartao" id="viagem-ativa" hidden>
+      <div class="barra-titulo"><h2>Viagem ativa</h2><span class="pilula"><span class="ponto"></span>ao vivo</span></div>
+      <div id="viagem-ativa-texto" class="ativo-texto"></div>
+      <div class="progresso"><div id="viagem-ativa-barra" class="progresso-barra"></div></div>
+    </article>
+
+    <article class="cartao">
+      <div class="barra-titulo">
+        <h2>DistÃ¢ncia por mÃªs</h2>
+        <span class="pilula">Ãºltimos 6 meses</span>
+      </div>
+      <div id="grafico-meses" class="grafico"></div>
+      <div class="mini-kpis">
+        <span>DistÃ¢ncia: <b id="gr-km">0 km</b></span>
+        <span>â€¢ Entregas: <b id="gr-entregas">0</b></span>
+        <span>â€¢ ðŸ’° Moedas: <b id="gr-ganhos">0,00</b></span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ================= VIAGENS ================= -->
+  <section data-painel="viagens" hidden>
+    <div class="cabecalho"><h1>HistÃ³rico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">ðŸ’°</span><span class="cv-titulo">Moedas no mÃªs</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">ðŸ“Š</span><span class="cv-titulo">MÃ©dia por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo">ðŸ›£ï¸</span><span class="cv-titulo">Viagens no mÃªs</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
+    <article class="cartao">
+      <div class="barra-titulo">
+        <h2>Entregas registradas</h2>
+        <select id="filtro-jogo" class="campo-curto">
+          <option value="todos">Todos os jogos</option>
+          <option value="ETS2">ETS2</option>
+          <option value="ATS">ATS</option>
+        </select>
+      </div>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>DistÃ¢ncia</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
+          </thead>
+          <tbody id="tabela-viagens"></tbody>
+        </table>
+      </div>
+      <p id="viagens-vazio" class="vazio">Nenhuma viagem registrada ainda.</p>
+    </article>
+  </section>
+
+  <!-- ================= FROTA ================= -->
+  <section data-painel="frota" hidden>
+    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">â€”</p></div>
+
+    <article class="cartao">
+      <div class="barra-titulo">
+        <h2>VeÃ­culos cadastrados</h2>
+        <button id="btn-add-veiculo" class="discreto" type="button">ï¼‹ Adicionar veÃ­culo</button>
+      </div>
+
+      <form id="form-add-veiculo" class="grade-form" hidden>
+        <div>
+          <label for="veiculo-jogo">Jogo</label>
+          <select id="veiculo-jogo">
+            <option value="ETS2">ETS2</option>
+            <option value="ATS">ATS</option>
+          </select>
+        </div>
+        <div>
+          <label for="veiculo-marca">Marca e modelo</label>
+          <input id="veiculo-marca" type="text" required placeholder="Ex.: Scania R 2016">
+        </div>
+        <div>
+          <label for="veiculo-identificacao">IdentificaÃ§Ã£o / placa</label>
+          <input id="veiculo-identificacao" type="text" placeholder="Ex.: PR-001">
+        </div>
+        <div>
+          <label for="veiculo-odometro">OdÃ´metro (km)</label>
+          <input id="veiculo-odometro" type="number" min="0" step="1" placeholder="0">
+        </div>
+        <div>
+          <label for="veiculo-status">SituaÃ§Ã£o</label>
+          <select id="veiculo-status">
+            <option value="Em operaÃ§Ã£o">Em operaÃ§Ã£o</option>
+            <option value="Na garagem">Na garagem</option>
+            <option value="ManutenÃ§Ã£o">ManutenÃ§Ã£o</option>
+          </select>
+        </div>
+        <div class="acoes-form">
+          <button class="principal" type="submit">Salvar veÃ­culo</button>
+        </div>
+        <div class="acoes-form">
+          <button id="btn-cancelar-veiculo" class="discreto" type="button">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th>Jogo</th><th>VeÃ­culo</th><th>IdentificaÃ§Ã£o</th><th>OdÃ´metro</th><th>SituaÃ§Ã£o</th><th></th></tr>
+          </thead>
+          <tbody id="tabela-frota"></tbody>
+        </table>
+      </div>
+      <p id="frota-vazio" class="vazio">Sua frota ainda estÃ¡ vazia.</p>
+    </article>
+  </section>
+
+  <!-- ================= RANKING ================= -->
+  <section data-painel="ranking" hidden>
+    <div class="cabecalho">
+      <h1>Ranking</h1>
+      <p class="sub">DistÃ¢ncia total de cada motorista do OnixKM.</p>
+    </div>
+
+    <div class="cartoes">
+      <article class="cartao kpi"><span class="rotulo">Sua posiÃ§Ã£o</span><b id="rk-posicao">â€”</b><span class="nota">no ranking geral</span></article>
+      <article class="cartao kpi"><span class="rotulo">DivisÃ£o</span><b id="rk-divisao">Bronze</b><span class="nota">pela distÃ¢ncia</span></article>
+      <article class="cartao kpi"><span class="rotulo">DistÃ¢ncia</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
+      <article class="cartao kpi"><span class="rotulo">Motoristas</span><b id="rk-total">0</b><span class="nota">no ranking</span></article>
+    </div>
+
+    <article class="cartao">
+      <div class="barra-titulo">
+        <h2>ClassificaÃ§Ã£o</h2>
+        <select id="filtro-divisao" class="campo-curto">
+          <option value="todas">Todas as divisÃµes</option>
+          <option value="Diamante">Diamante</option>
+          <option value="Ouro">Ouro</option>
+          <option value="Prata">Prata</option>
+          <option value="Bronze">Bronze</option>
+        </select>
+      </div>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>DivisÃ£o</th><th>Entregas</th><th>DistÃ¢ncia</th><th>ðŸ’° Moedas</th></tr>
+          </thead>
+          <tbody id="tabela-ranking"></tbody>
+        </table>
+      </div>
+      <p id="ranking-vazio" class="vazio">Nenhum motorista no ranking ainda.</p>
+    </article>
+  </section>
+
+  <!-- ================= TELEMETRIA ================= -->
+  <section data-painel="telemetria" hidden>
+    <div class="cabecalho">
+      <h1>Telemetria ao vivo</h1>
+      <p class="sub">Dados enviados pelo aplicativo local que lÃª o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
+    </div>
+
+    <div class="cartoes">
+      <article class="cartao kpi"><span class="rotulo">Velocidade</span><b id="tel-velocidade">0 km/h</b><span class="nota">do jogo</span></article>
+      <article class="cartao kpi"><span class="rotulo">RPM</span><b id="tel-rpm">0 rpm</b><span class="nota">motor</span></article>
+      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">â€”</b><span class="nota">cÃ¢mbio atual</span></article>
+      <article class="cartao kpi"><span class="rotulo">CombustÃ­vel</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
+      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhÃ£o</span></article>
+      <article class="cartao kpi"><span class="rotulo">PosiÃ§Ã£o</span><b id="tel-posicao">sem posiÃ§Ã£o</b><span class="nota">coordenadas</span></article>
+    </div>
+
+    <article class="cartao">
+      <div class="barra-titulo"><h2>Amostras recentes</h2><span id="tel-hora" class="nota">aguardando</span></div>
+      <div class="tabela-rolagem">
+        <table>
+          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>CombustÃ­vel</th><th>Dano</th></tr></thead>
+          <tbody id="tabela-telemetria"></tbody>
+        </table>
+      </div>
+      <p id="telemetria-vazio" class="vazio">Nenhuma leitura recebida ainda.</p>
+    </article>
+  </section>
+
+  <!-- ================= PERFIL ================= -->
+  <section data-painel="download" hidden>
+  <div class="cartao">
+    <h2>Baixar o OnixKM</h2>
+    <p>Programa de telemetria para ETS2 e ATS. Baixe, extraia o ZIP e siga os passos.</p>
+    <p><a class="botao" href="downloads/OnixKM.zip" download style="display:inline-block;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:18px">Baixar OnixKM.zip (11 MB)</a></p>
+    <ol>
+      <li>Extraia o ZIP.</li>
+      <li>Copie <b>scs-telemetry.dll</b> para a pasta <b>bin\win_x64\plugins</b> do jogo (crie a pasta plugins se nao existir).</li>
+      <li>Abra o jogo.</li>
+      <li>Abra o <b>OnixTelemetria.exe</b>, digite seu codigo da aba Perfil e clique em Conectar.</li>
+    </ol>
+  </div>
+</section>
+<section data-painel="perfil" hidden>
+    <div class="cabecalho"><h1>Perfil do motorista</h1></div>
+    <article class="cartao">
+      <form id="form-perfil" class="grade-form">
+        <div>
+          <label for="perfil-nome">Nome exibido</label>
+          <input id="perfil-nome" type="text" required>
+        </div>
+        <div>
+          <label for="perfil-empresa">Empresa</label>
+          <input id="perfil-empresa" type="text">
+        </div>
+        <div class="acoes-form">
+          <button class="principal" type="submit">Salvar perfil</button>
+        </div>
+      </form>
+      <p class="dica">DivisÃ£o atual: <b id="perfil-divisao">Bronze</b></p>
+    </article>
+  </section>
+
+<section data-painel="config" hidden>
+  <div class="cabecalho"><h1>ConfiguraÃ§Ãµes</h1></div>
+  <article class="cartao">
+    <form id="form-config" class="grade-form">
+      <div>
+        <label for="discord-webhook">Webhook do Discord</label>
+        <input id="discord-webhook" type="url" placeholder="https://discord.com/api/webhooks/...">
+      </div>
+      <div class="acoes-form">
+        <button class="principal" type="submit">Salvar</button>
+        <button id="testar-discord" type="button">Testar</button>
+      </div>
+    </form>
+    <p class="dica" id="config-status"></p>
+  </article>
+</section><section class="painel" data-painel="missoes" hidden><h2>MissÃµes</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="loja" hidden><h2>Loja Onix</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>DescriÃ§Ã£o</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasÃ£o</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
+<section class="painel" data-painel="suporte" hidden><h2>Suporte</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="admin" hidden><h2>Admin</h2><p>Em breve.</p></section>
+<section class="painel" data-painel="economia" hidden>
+<h2>Economia</h2>
+<div class="eco-topo"><div class="moeda-grande">O</div><div><div class="eco-saldo"><span id="saldo-moedas-eco">0</span> moedas</div><p class="eco-sub">Seu saldo de moedas OnixKM</p></div></div>
+<div class="eco-cartoes">
+<div class="eco-cartao"><h3>Ganhar moedas</h3><p>Complete missoes e viagens para acumular moedas.</p><button class="eco-btn" type="button" onclick="document.querySelector('[data-aba=missoes]').click()">Ver missoes</button></div>
+<div class="eco-cartao"><h3>Gastar moedas</h3><p>Troque suas moedas por itens na Loja Onix.</p><button class="eco-btn" type="button" onclick="document.querySelector('[data-aba=loja]').click()">Abrir loja</button></div>
+</div>
+</section>
+</main>
+
+<footer class="rodape"><div id="estatisticas-rodape" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;text-align:center;margin-bottom:12px"></div>OnixKM</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+  import "./js/dashboard.js?v=5";
+</script>
+<script type="module" src="js/estatisticas.js"></script><script src="js/empresa.js?v=5"></script><script src=js/empresa-perfil.js?v=13></script><script src="js/empresa-abas.js?v=26"></script>
+<script src="js/podio-animado.js?v=2"></script></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
