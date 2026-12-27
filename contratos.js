@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
 var cidades=['São Paulo','Campinas','Santos','Curitiba','Belo Horizonte','Rio de Janeiro','Goiânia','Brasília','Salvador','Porto Alegre','Florianópolis','Vitória','Uberlândia','Ribeirão Preto','Sorocaba','Joinville'];
 var faixas={1:[50,200],2:[200,500],3:[500,1000],4:[1000,2000],5:[2000,4000]};
 var nomes={1:'Básica',2:'Regional',3:'Nacional',4:'Pesada',5:'Especial'};
@@ -26,14 +26,14 @@ window.aceitarContrato=function(i){
 window.cancelarContrato=function(){localStorage.removeItem('contratoAtivo');renderContratos();};
 window.concluirContrato=async function(){
   var c=JSON.parse(localStorage.getItem('contratoAtivo')||'null'); if(!c)return;
-  var r=await sb.from('licencas').insert({dono_id:empUid,nivel:0,preco:-c.premio,status:'premio'});
+  var r=await sb.from('licencas').insert({dono_id:empUid,nivel:0,preco_pago:-c.premio,status:'premio'});
   if(r.error){alert('Erro ao creditar prêmio: '+r.error.message);return;}
   localStorage.removeItem('contratoAtivo');
   alert('Contrato concluído! +'+c.premio+' moedas.');
   location.reload();
 };
 async function renderContratos(){
-  var sec=document.getElementById('missoes'); if(!sec)return;
+  var sec=document.querySelector('[data-painel=missoes]'); if(!sec)return;
   if(typeof sb==='undefined'||typeof empUid==='undefined'||!empUid){setTimeout(renderContratos,1000);return;}
   var lic=await sb.from('licencas').select('*').eq('dono_id',empUid);
   var nivel=0;(lic.data||[]).forEach(function(l){if(l.status==='ativa'&&l.nivel>nivel)nivel=l.nivel;});
