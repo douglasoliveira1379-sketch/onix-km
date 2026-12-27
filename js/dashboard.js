@@ -14,7 +14,7 @@ import {
   hojeISO,
 } from "./supabase.js?v=2";
 import { sair } from "./auth.js";
-import { carregarRanking, desenharRanking } from "./ranking.js?v=6";
+import { carregarRanking, carregarRanking } from "./ranking.js?v=6";
 import {
   adicionarVeiculo,
   abrirFormularioVeiculo,
@@ -61,7 +61,7 @@ const estado = {
   if (formVeiculo) formVeiculo.onsubmit = salvarVeiculo;
 
   const filtroRanking = document.getElementById("filtro-divisao");
-  if (filtroRanking) filtroRanking.onchange = () => desenharRanking(estado.sessao.user.id);
+  if (filtroRanking) filtroRanking.onchange = () => carregarRanking(estado.sessao.user.id);
 
   try {
     estado.perfil = await carregarPerfil(estado.sessao.user.id);
