@@ -418,7 +418,24 @@ aplicar();
 <script>
 (function(){
 var L=[['⭐ Licença Básica',500,'50.000'],['⭐⭐ Licença Regional',2000,'100.000'],['⭐⭐⭐ Licença Nacional',5000,'200.000'],['⭐⭐⭐⭐ Licença Pesada',10000,'400.000'],['⭐⭐⭐⭐⭐ Licença Especial',20000,'800.000']];
-var t=document.createElement('div');
+window.comprarLicenca=async function(nivel,preco){
+try{
+if(typeof sb==='undefined'||!empDados.minha){alert('Crie sua empresa primeiro para comprar licenças.');return;}
+var lic=await sb.from('licencas').select('*').eq('dono_id',empUid);
+if(lic.error)throw lic.error;
+var minhas=lic.data||[];
+if(minhas.some(function(l){return l.nivel===nivel&&l.status==='ativa';})){alert('Você já tem essa licença.');return;}
+if(nivel>1&&!minhas.some(function(l){return l.nivel===nivel-1&&l.status==='ativa';})){alert('Compre a licença anterior primeiro.');return;}
+var ganhas=(typeof estado!=='undefined'&&estado.viagens)?estado.viagens.reduce(function(s,v){return s+moedasViagem(v);},0):0;
+var gastas=minhas.reduce(function(s,l){return s+(l.preco_pago||0);},0);
+var saldo=ganhas-gastas;
+if(saldo<preco){alert('Moedas insuficientes. Seu saldo é '+saldo.toLocaleString('pt-BR')+' e a licença custa '+preco.toLocaleString('pt-BR')+'.');return;}
+var ins=await sb.from('licencas').insert({empresa_id:empDados.minha.id,dono_id:empUid,nivel:nivel,preco_pago:preco});
+if(ins.error)throw ins.error;
+alert('Licença comprada com sucesso!');
+location.reload();
+}catch(e){alert('Erro ao comprar: '+(e.message||e));}
+};var t=document.createElement('div');
 t.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;overflow:auto;padding:30px';
 var h='<div style="max-width:800px;margin:auto;background:#141414;color:#fff;border:1px solid #333;border-radius:14px;padding:25px;font-family:Arial">';
 h+='<button id="fecharLic" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">Fechar</button><h2>Licenças de Contrato</h2>';
@@ -426,7 +443,7 @@ L.forEach(function(l,i){
 h+='<div style="background:#1e1e1e;border:1px solid #333;border-radius:12px;padding:18px;margin:14px 0"><h3>'+l[0]+'</h3>';
 h+='<p>Preço: '+l[1].toLocaleString('pt-BR')+' moedas | Km máximo: '+l[2]+' km</p><p>Km rodado: 0 / '+l[2]+'</p>';
 h+='<div style="background:#333;height:10px;border-radius:6px"><div style="background:#f5b301;height:10px;width:0%"></div></div><br>';
-h+= i==0 ? '<button style="background:#f5b301;border:0;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer">Comprar por 500</button>' : '<button disabled style="background:#444;color:#bbb;border:0;border-radius:8px;padding:10px 18px">Compre a licença anterior primeiro</button>';
+h+= i==0 ? '<button onclick="comprarLicenca(1,500)" style="background:#f5b301;border:0;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer">Comprar por 500</button>' : '<button disabled style="background:#444;color:#bbb;border:0;border-radius:8px;padding:10px 18px">Compre a licença anterior primeiro</button>';
 h+='</div>';});
 h+='<h3>Como funcionam as licenças?</h3><p>Para aceitar contratos, sua empresa precisa ter a licença daquele nível. As licenças são compradas em ordem, sem pular nenhuma. Quanto mais cara a licença, maiores os contratos que ela libera e mais quilômetros ela aguenta rodar.</p>';
 h+='<p>Cada licença tem um limite de quilômetros. Só conta o km dos contratos aceitos naquela licença, km rodado por fora não gasta nada. Quando atinge o limite, ela vence e não aceita contratos novos até ser renovada. A renovação custa 60% do preço de uma nova e zera o odômetro.</p>';
