@@ -426,7 +426,9 @@ if(lic.error)throw lic.error;
 var minhas=lic.data||[];
 if(minhas.some(function(l){return l.nivel===nivel&&l.status==='ativa';})){alert('Você já tem essa licença.');return;}
 if(nivel>1&&!minhas.some(function(l){return l.nivel===nivel-1&&l.status==='ativa';})){alert('Compre a licença anterior primeiro.');return;}
-var ganhas=(typeof estado!=='undefined'&&estado.viagens)?estado.viagens.reduce(function(s,v){return s+moedasViagem(v);},0):0;
+var vg=await sb.from('viagens').select('*').eq('user_id',empUid);
+if(vg.error)throw vg.error;
+var ganhas=(vg.data||[]).reduce(function(s,v){return s+moedasViagem(v);},0);
 var gastas=minhas.reduce(function(s,l){return s+(l.preco_pago||0);},0);
 var saldo=ganhas-gastas;
 if(saldo<preco){alert('Moedas insuficientes. Seu saldo é '+saldo.toLocaleString('pt-BR')+' e a licença custa '+preco.toLocaleString('pt-BR')+'.');return;}
