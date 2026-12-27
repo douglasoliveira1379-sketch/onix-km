@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -440,7 +440,7 @@ if(itens[i].textContent.trim()==='Loja Onix'){
 var alvo=itens[i].closest('a,button,li')||itens[i];
 var novo=alvo.cloneNode(true);
 novo.textContent='Licenças';novo.removeAttribute('href');novo.style.cursor='pointer';
-novo.onclick=function(e){e.preventDefault();t.style.display='block';};
+novo.removeAttribute('onclick');novo.className=novo.className.replace(/active|ativo|selecionado/g,'');novo.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();t.style.display='block';},true);
 alvo.parentNode.insertBefore(novo,alvo.nextSibling);return;}}
 })();
 </script>
