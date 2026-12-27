@@ -1,8 +1,9 @@
-(function(){
+﻿import { sb } from './js/supabase.js';
 var cidades=['São Paulo','Campinas','Santos','Curitiba','Belo Horizonte','Rio de Janeiro','Goiânia','Brasília','Salvador','Porto Alegre','Florianópolis','Vitória','Uberlândia','Ribeirão Preto','Sorocaba','Joinville'];
 var faixas={1:[50,200],2:[200,500],3:[500,1000],4:[1000,2000],5:[2000,4000]};
 var nomes={1:'Básica',2:'Regional',3:'Nacional',4:'Pesada',5:'Especial'};
-function ofertas(nivel){
+var empUid=null, kmTotal=0, nivel=0;
+function ofertas(){
   var hoje=new Date().toISOString().slice(0,10);
   var salvo=JSON.parse(localStorage.getItem('contratosOfertas')||'null');
   if(salvo&&salvo.dia===hoje&&salvo.nivel===nivel)return salvo.lista;
@@ -17,13 +18,12 @@ function ofertas(nivel){
   return lista;
 }
 window.aceitarContrato=function(i){
-  var lista=window._contratosLista||[];
-  var c=lista[i]; if(!c)return;
-  c.kmInicial=window._contratosKmTotal||0;
+  var c=(window._contratosLista||[])[i]; if(!c)return;
+  c.kmInicial=kmTotal;
   localStorage.setItem('contratoAtivo',JSON.stringify(c));
-  renderContratos();
+  desenhar();
 };
-window.cancelarContrato=function(){localStorage.removeItem('contratoAtivo');renderContratos();};
+window.cancelarContrato=function(){localStorage.removeItem('contratoAtivo');desenhar();};
 window.concluirContrato=async function(){
   var c=JSON.parse(localStorage.getItem('contratoAtivo')||'null'); if(!c)return;
   var r=await sb.from('licencas').insert({dono_id:empUid,nivel:0,preco_pago:-c.premio,status:'premio'});
@@ -32,33 +32,41 @@ window.concluirContrato=async function(){
   alert('Contrato concluído! +'+c.premio+' moedas.');
   location.reload();
 };
-async function renderContratos(){
-  var sec=document.querySelector('[data-painel=missoes]'); if(!sec)return;
-  if(typeof sb==='undefined'||typeof empUid==='undefined'||!empUid){setTimeout(renderContratos,1000);return;}
-  var lic=await sb.from('licencas').select('*').eq('dono_id',empUid);
-  var nivel=0;(lic.data||[]).forEach(function(l){if(l.status==='ativa'&&l.nivel>nivel)nivel=l.nivel;});
-  var vg=await sb.from('viagens').select('*').eq('user_id',empUid);
-  var kmTotal=0;(vg.data||[]).forEach(function(v){kmTotal+=Number(v.km_rodado||0);});
-  window._contratosKmTotal=kmTotal;
-  var html='<h2>📋 Contratos</h2>';
-  if(!nivel){html+='<p>Compre uma licença na Loja para liberar contratos.</p>';sec.innerHTML=html;return;}
-  html+='<p>Sua licença: <b>'+nomes[nivel]+'</b> | Km total rodado: <b>'+kmTotal.toFixed(0)+' km</b></p>';
+function desenhar(){
+  var box=document.getElementById('contratos-box'); if(!box)return;
+  var html='<h3>📋 Contratos ('+nomes[nivel]+')</h3><p>Km total rodado: <b>'+kmTotal.toFixed(0)+' km</b></p>';
   var ativo=JSON.parse(localStorage.getItem('contratoAtivo')||'null');
   if(ativo){
     var feito=Math.max(0,kmTotal-(ativo.kmInicial||0));
     var pct=Math.min(100,Math.round(feito/ativo.km*100));
-    html+='<div style="border:2px solid #f5c518;border-radius:12px;padding:16px;margin:12px 0"><h3>🚛 Contrato ativo</h3><p><b>'+ativo.origem+' → '+ativo.destino+'</b></p><p>'+feito.toFixed(0)+' / '+ativo.km+' km ('+pct+'%) | Prêmio: <b>'+ativo.premio+' moedas</b></p><div style="background:#333;border-radius:8px;height:14px"><div style="background:#f5c518;height:14px;border-radius:8px;width:'+pct+'%"></div></div>';
-    if(feito>=ativo.km)html+='<p><button onclick="concluirContrato()">✅ Concluir e receber prêmio</button></p>';
-    else html+='<p><button onclick="cancelarContrato()">Cancelar contrato</button></p>';
+    html+='<div style="border:2px solid #f5c518;border-radius:12px;padding:14px;margin:10px 0"><b>🚛 '+ativo.origem+' → '+ativo.destino+'</b><p>'+feito.toFixed(0)+' / '+ativo.km+' km ('+pct+'%) | Prêmio: <b>'+ativo.premio+' moedas</b></p><div style="background:#333;border-radius:8px;height:14px"><div style="background:#f5c518;height:14px;border-radius:8px;width:'+pct+'%"></div></div>';
+    html+= feito>=ativo.km ? '<p><button onclick="concluirContrato()">✅ Concluir e receber prêmio</button></p>' : '<p><button onclick="cancelarContrato()">Cancelar contrato</button></p>';
     html+='</div>';
   }
-  var lista=ofertas(nivel); window._contratosLista=lista;
-  html+='<h3>Viagens disponíveis hoje</h3>';
+  var lista=ofertas(); window._contratosLista=lista;
   lista.forEach(function(c,i){
-    html+='<div style="border:1px solid #444;border-radius:12px;padding:16px;margin:12px 0"><p><b>'+c.origem+' → '+c.destino+'</b></p><p>Distância: '+c.km+' km | Prêmio: <b>'+c.premio+' moedas</b></p><button '+(ativo?'disabled':'')+' onclick="aceitarContrato('+i+')">Aceitar contrato</button></div>';
+    html+='<div style="border:1px solid #444;border-radius:12px;padding:14px;margin:10px 0"><b>'+c.origem+' → '+c.destino+'</b><p>'+c.km+' km | Prêmio: <b>'+c.premio+' moedas</b></p><button '+(ativo?'disabled':'')+' onclick="aceitarContrato('+i+')">Aceitar contrato</button></div>';
   });
-  sec.innerHTML=html;
+  box.innerHTML=html;
 }
-window.renderContratos=renderContratos;
-renderContratos();
-})();
+async function iniciar(){
+  var u=await sb.auth.getUser();
+  if(!u.data||!u.data.user){setTimeout(iniciar,1500);return;}
+  empUid=u.data.user.id;
+  var lic=await sb.from('licencas').select('*').eq('dono_id',empUid);
+  (lic.data||[]).forEach(function(l){if(l.status==='ativa'&&l.nivel>nivel)nivel=l.nivel;});
+  if(!nivel)return;
+  var vg=await sb.from('viagens').select('*').eq('user_id',empUid);
+  (vg.data||[]).forEach(function(v){kmTotal+=Number(v.km_rodado||0);});
+  var timer=setInterval(function(){
+    if(document.getElementById('contratos-box')){clearInterval(timer);return;}
+    var alvo=[...document.querySelectorAll('h1,h2,h3,h4,div,span')].find(function(e){return e.children.length===0&&/adquiridas/i.test(e.textContent);});
+    if(!alvo)return;
+    var box=document.createElement('div');
+    box.id='contratos-box';
+    box.style.cssText='margin-top:20px;text-align:left';
+    alvo.parentElement.appendChild(box);
+    desenhar();
+  },800);
+}
+iniciar();

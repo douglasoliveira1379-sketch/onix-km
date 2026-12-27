@@ -1,4 +1,4 @@
-﻿import { supabase } from "./supabase.js";
+import { sb as supabase } from "./supabase.js";
 let R={aba:"empresas",periodo:"mensal",jogo:"todos",divisao:"todas",mes:new Date(),dados:null};
 const MESES=["Janeiro","Fevereiro","Marco","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
