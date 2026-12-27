@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -515,5 +515,81 @@ novo.textContent='Licenças';novo.removeAttribute('href');novo.style.cursor='poi
 Array.from(novo.attributes).forEach(function(a){if(a.name!=='class'&&a.name!=='style')novo.removeAttribute(a.name);});novo.querySelectorAll('*').forEach(function(el){Array.from(el.attributes).forEach(function(a){if(a.name!=='class'&&a.name!=='style')el.removeAttribute(a.name);});el.className=el.className.replace(/active|ativo|selecionado/g,'');});novo.className=novo.className.replace(/active|ativo|selecionado/g,'');novo.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();Array.from(alvo.parentNode.children).forEach(function(el){el.classList.remove('ativa','active');});novo.classList.add('ativa');t.style.display='block';atualizarLicencas();},true);
 alvo.parentNode.insertBefore(novo,alvo.nextSibling);alvo.parentNode.addEventListener('click',function(e){if(!novo.contains(e.target)){t.style.display='none';novo.classList.remove('ativa');}},true);return;}}
 async function atualizarLicencas(){try{var r=await sb.from('licencas').select('nivel').eq('dono_id',empUid).eq('status','ativa');var minhas=(r.data||[]).map(function(x){return x.nivel});var btns=t.querySelectorAll('button');L.forEach(function(l,i){var btn=btns[i+1];if(!btn)return;if(minhas.indexOf(i+1)>=0){btn.textContent='Adquirida';btn.disabled=true;btn.style.background='#27ae60';btn.style.color='#fff'}else if(i==0||minhas.indexOf(i)>=0){btn.textContent='Comprar';btn.disabled=false;btn.style.background='#f5b301';btn.style.color='#000';btn.onclick=function(){comprarLicenca(i+1,l[1])}}else{btn.textContent='Compre a licenca anterior primeiro';btn.disabled=true}})}catch(e){console.log(e)}}
+})();
+</script>
+<script>
+(function(){
+var TIPOS=[['Agricultura',5000],['Frutas',5000],['Combustíveis',15000],['Risco Biológico',10000],['Madeira',8000],['Construção',12000],['Eletrônicos',20000],['Veículos',25000]];
+var CIDADES=['São Paulo','Campinas','Curitiba','Belo Horizonte','Goiânia','Salvador','Fortaleza','Porto Alegre','Ribeirão Preto','Uberlândia'];
+var dados=JSON.parse(localStorage.getItem('onixDivisoes')||'[]');
+function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
+function fmt(n){return n.toLocaleString('pt-BR');}
+var t=document.createElement('div');
+t.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99999;overflow:auto;padding:25px;font-family:Arial';
+document.body.appendChild(t);
+function contratos(tipo){
+ var lista=[];
+ for(var i=0;i<5;i++){
+  var km=200+Math.floor(Math.random()*1800), tarefas=[], n=2+Math.floor(Math.random()*3);
+  for(var j=0;j<n;j++){var a=CIDADES[Math.floor(Math.random()*CIDADES.length)],b=CIDADES[Math.floor(Math.random()*CIDADES.length)];tarefas.push(a+' → '+b+' ('+(100+Math.floor(Math.random()*900))+' km)');}
+  lista.push({nome:tipo+' #'+(1000+Math.floor(Math.random()*9000)),km:km,recompensa:km*3,perda:Math.floor(km*1.5),tarefas:tarefas});
+ }
+ return lista;
+}
+window.oxDivNovo=function(){
+ var sel=document.getElementById('oxDivTipo'), i=sel.selectedIndex;
+ if(!confirm('Comprar divisão '+TIPOS[i][0]+' por '+fmt(TIPOS[i][1])+' moedas?'))return;
+ dados.push({tipo:TIPOS[i][0],contrato:'-',finalizados:0,funcionarios:0,lucro:0,data:new Date().toLocaleDateString('pt-BR')});
+ salvar();desenhar();
+};
+window.oxDivContratos=function(i){
+ var box=document.getElementById('oxDivLista'+i);
+ if(box.innerHTML){box.innerHTML='';return;}
+ var h='';
+ contratos(dados[i].tipo).forEach(function(c,j){
+  h+='<div style="background:#1b1b1b;border:1px solid #333;border-radius:8px;margin:8px 0;padding:12px"><b style="cursor:pointer" onclick="var e=document.getElementById(\'oxC'+i+'_'+j+'\');e.style.display=e.style.display==\'none\'?\'block\':\'none\'">▸ '+c.nome+' | '+fmt(c.km)+' km | Recompensa: '+fmt(c.recompensa)+' moedas</b>';
+  h+='<div id="oxC'+i+'_'+j+'" style="display:none;margin-top:10px"><p><b>Tarefas:</b></p>'+c.tarefas.map(function(x){return '<p>• '+x+'</p>';}).join('');
+  h+='<p>Perda se falhar: '+fmt(c.perda)+' moedas</p><button onclick="oxDivAceitar('+i+',\''+c.nome+'\','+c.recompensa+')" style="background:#2e7d32;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer">Aceitar</button></div></div>';
+ });
+ box.innerHTML=h;
+};
+window.oxDivAceitar=function(i,nome,rec){
+ dados[i].contrato=nome;dados[i].recompensa=rec;salvar();desenhar();
+ alert('Contrato aceito: '+nome);
+};
+window.oxDivFinalizar=function(i){
+ dados[i].lucro+=dados[i].recompensa||0;dados[i].finalizados++;dados[i].contrato='-';dados[i].recompensa=0;salvar();desenhar();
+};
+function desenhar(){
+ var h='<div style="max-width:950px;margin:auto;background:#121212;color:#eee;border:1px solid #333;border-radius:12px;padding:22px">';
+ h+='<button onclick="this.closest(\'div\').parentNode.style.display=\'none\'" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer">Fechar</button>';
+ h+='<h2 style="color:#4da3ff">Divisões</h2>';
+ h+='<div style="margin:15px 0"><select id="oxDivTipo" style="padding:10px;border-radius:6px;background:#1e1e1e;color:#fff;border:1px solid #444">';
+ TIPOS.forEach(function(x){h+='<option>'+x[0]+' - '+fmt(x[1])+' moedas</option>';});
+ h+='</select> <button onclick="oxDivNovo()" style="background:#1565c0;color:#fff;border:0;border-radius:6px;padding:10px 18px;cursor:pointer">+ Novo</button></div>';
+ h+='<table style="width:100%;border-collapse:collapse;text-align:left"><tr style="background:#1565c0;color:#fff"><th style="padding:10px">Divisão</th><th>Contrato atual</th><th>Contratos Finalizados</th><th>Funcionários</th><th>Lucro</th><th>Comprado em</th><th></th></tr>';
+ if(!dados.length)h+='<tr><td colspan="7" style="padding:15px">Nenhuma divisão ainda. Escolha um tipo e clique em Novo.</td></tr>';
+ dados.forEach(function(d,i){
+  h+='<tr style="border-bottom:1px solid #333"><td style="padding:10px"><b>'+d.tipo+'</b></td><td>'+d.contrato+'</td><td>'+d.finalizados+'</td><td>'+d.funcionarios+'</td><td>'+fmt(d.lucro)+' moedas</td><td>'+d.data+'</td>';
+  h+='<td><button onclick="oxDivContratos('+i+')" style="background:#1565c0;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer">Contratos</button>';
+  if(d.contrato!=='-')h+=' <button onclick="oxDivFinalizar('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer">Finalizar</button>';
+  h+='</td></tr><tr><td colspan="7"><div id="oxDivLista'+i+'"></div></td></tr>';
+ });
+ h+='</table></div>';
+ t.innerHTML=h;
+}
+desenhar();
+var tent=setInterval(function(){
+ var itens=document.querySelectorAll('a,button,li,div,span');
+ for(var i=0;i<itens.length;i++){
+  if(itens[i].textContent.trim()==='Licenças'){
+   var alvo=itens[i].closest('a,button,li')||itens[i];
+   var novo=alvo.cloneNode(true);novo.textContent='Divisões';novo.removeAttribute('href');novo.style.cursor='pointer';
+   novo.onclick=function(e){e.preventDefault();desenhar();t.style.display='block';};
+   alvo.parentNode.replaceChild(novo,alvo);clearInterval(tent);return;
+  }
+ }
+},500);
+setTimeout(function(){clearInterval(tent);},15000);
 })();
 </script>
