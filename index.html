@@ -428,7 +428,7 @@ if(minhas.some(function(l){return l.nivel===nivel&&l.status==='ativa';})){alert(
 if(nivel>1&&!minhas.some(function(l){return l.nivel===nivel-1&&l.status==='ativa';})){alert('Compre a licença anterior primeiro.');return;}
 var vg=await sb.from('viagens').select('*').eq('user_id',empUid);
 if(vg.error)throw vg.error;
-var ganhas=(vg.data||[]).reduce(function(s,v){return s+moedasViagem(v);},0);
+var ganhas=(vg.data||[]).reduce(function(s,v){return s+Math.round(Number(v.km_rodado||0)*0.4+25+(Number(v.dano||0)==0?25:0));},0);
 var gastas=minhas.reduce(function(s,l){return s+(l.preco_pago||0);},0);
 var saldo=ganhas-gastas;
 if(saldo<preco){alert('Moedas insuficientes. Seu saldo é '+saldo.toLocaleString('pt-BR')+' e a licença custa '+preco.toLocaleString('pt-BR')+'.');return;}
@@ -438,7 +438,7 @@ alert('Licença comprada com sucesso!');
 location.reload();
 }catch(e){alert('Erro ao comprar: '+(e.message||e));}
 };var t=document.createElement('div');
-t.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;overflow:auto;padding:30px';
+t.style.cssText='display:none;position:fixed;inset:0;background:#0d1226;z-index:99999;overflow:auto;padding:30px';
 var h='<div style="max-width:800px;margin:auto;background:#141414;color:#fff;border:1px solid #333;border-radius:14px;padding:25px;font-family:Arial">';
 h+='<button id="fecharLic" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">Fechar</button><h2>Licenças de Contrato</h2>';
 L.forEach(function(l,i){
