@@ -1,11 +1,11 @@
 import { sb } from './js/supabase.js';
-var cidades=['São Paulo','Campinas','Santos','Curitiba','Belo Horizonte','Rio de Janeiro','Goiânia','Brasília','Salvador','Porto Alegre','Florianópolis','Vitória','Uberlândia','Ribeirão Preto','Sorocaba','Joinville'];
+var cidades=['Berlim','Munique','Hamburgo','Frankfurt','Colônia','Paris','Lyon','Marselha','Bordeaux','Lille','Madri','Barcelona','Valência','Sevilha','Bilbau','Roma','Milão','Nápoles','Turim','Veneza','Amsterdã','Roterdã','Bruxelas','Luxemburgo','Viena','Salzburgo','Praga','Varsóvia','Cracóvia','Budapeste','Bucareste','Sófia','Atenas','Istambul','Londres','Manchester','Liverpool','Edimburgo','Cardiff','Oslo','Estocolmo','Copenhague','Helsinque','Lisboa','Porto','Zurique','Genebra','Bratislava','Liubliana','Zagreb','Belgrado','Tirana','Skopje'];
 var faixas={1:[50,200],2:[200,500],3:[500,1000],4:[1000,2000],5:[2000,4000]};
 var nomes={1:'Básica',2:'Regional',3:'Nacional',4:'Pesada',5:'Especial'};
 var empUid=null, kmTotal=0, nivel=0;
 function ofertas(){
   var hoje=new Date().toISOString().slice(0,10);
-  var salvo=JSON.parse(localStorage.getItem('contratosOfertas')||'null');
+  var salvo=JSON.parse(localStorage.getItem('contratosOfertasETS')||'null');
   if(salvo&&salvo.dia===hoje&&salvo.nivel===nivel)return salvo.lista;
   var lista=[],f=faixas[nivel]||faixas[1];
   for(var i=0;i<5;i++){
@@ -14,28 +14,28 @@ function ofertas(){
     var km=Math.round(f[0]+Math.random()*(f[1]-f[0]));
     lista.push({origem:a,destino:b,km:km,premio:Math.round(km*(0.6+nivel*0.2))});
   }
-  localStorage.setItem('contratosOfertas',JSON.stringify({dia:hoje,nivel:nivel,lista:lista}));
+  localStorage.setItem('contratosOfertasETS',JSON.stringify({dia:hoje,nivel:nivel,lista:lista}));
   return lista;
 }
 window.aceitarContrato=function(i){
   var c=(window._contratosLista||[])[i]; if(!c)return;
   c.kmInicial=kmTotal;
-  localStorage.setItem('contratoAtivo',JSON.stringify(c));
+  localStorage.setItem('contratoAtivoETS',JSON.stringify(c));
   desenhar();
 };
-window.cancelarContrato=function(){localStorage.removeItem('contratoAtivo');desenhar();};
+window.cancelarContrato=function(){localStorage.removeItem('contratoAtivoETS');desenhar();};
 window.concluirContrato=async function(){
-  var c=JSON.parse(localStorage.getItem('contratoAtivo')||'null'); if(!c)return;
+  var c=JSON.parse(localStorage.getItem('contratoAtivoETS')||'null'); if(!c)return;
   var r=await sb.from('licencas').insert({dono_id:empUid,nivel:0,preco_pago:-c.premio,status:'premio'});
   if(r.error){alert('Erro ao creditar prêmio: '+r.error.message);return;}
-  localStorage.removeItem('contratoAtivo');
+  localStorage.removeItem('contratoAtivoETS');
   alert('Contrato concluído! +'+c.premio+' moedas.');
   location.reload();
 };
 function desenhar(){
   var box=document.getElementById('contratos-box'); if(!box)return;
   var html='<h3>📋 Contratos ('+nomes[nivel]+')</h3><p>Km total rodado: <b>'+kmTotal.toFixed(0)+' km</b></p>';
-  var ativo=JSON.parse(localStorage.getItem('contratoAtivo')||'null');
+  var ativo=JSON.parse(localStorage.getItem('contratoAtivoETS')||'null');
   if(ativo){
     var feito=Math.max(0,kmTotal-(ativo.kmInicial||0));
     var pct=Math.min(100,Math.round(feito/ativo.km*100));
