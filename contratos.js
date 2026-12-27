@@ -55,12 +55,12 @@ async function iniciar(){
   empUid=u.data.user.id;
   var lic=await sb.from('licencas').select('*').eq('dono_id',empUid);
   (lic.data||[]).forEach(function(l){if(l.nivel>nivel)nivel=l.nivel;});
-  if(!nivel)return;
+  if(!nivel)nivel=1;
   var vg=await sb.from('viagens').select('*').eq('user_id',empUid);
   (vg.data||[]).forEach(function(v){kmTotal+=Number(v.km_rodado||0);});
   var timer=setInterval(function(){
     if(document.getElementById('contratos-box')){clearInterval(timer);return;}
-    var alvo=[...document.querySelectorAll('h1,h2,h3,h4,div,span')].find(function(e){return e.children.length===0&&/de Contrato/i.test(e.textContent);});
+    var alvo=[...document.querySelectorAll('h1,h2,h3,h4')].find(function(e){return /de Contrato|Como funcionam/i.test(e.textContent);});
     if(!alvo)return;
     var box=document.createElement('div');
     box.id='contratos-box';
