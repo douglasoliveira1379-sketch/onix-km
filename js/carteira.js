@@ -11,6 +11,7 @@ function registrar(nome,valor){
  var h=hist();h.push({nome:nome,valor:valor,data:new Date().toISOString().slice(0,10)});
  localStorage.setItem('oxHistorico',JSON.stringify(h));desenhar();
 }
+function instalar(){if(window.__oxWrap||!window.ox4Novo||!window.ox4Aceitar)return;window.__oxWrap=true;
 var comprarOriginal=window.ox4Novo;
 if(comprarOriginal)window.ox4Novo=function(i){
  var antes=divs().length,preco=0,nome='',confirmOriginal=window.confirm;
@@ -38,6 +39,8 @@ if(aceitarOriginal)window.ox4Aceitar=function(i,j){
  }
  location.reload();
 };
+}
+setInterval(instalar,500);instalar();
 function atualizarTarefas(d){
  var mudou=false;
  d.forEach(function(div){
