@@ -23,7 +23,7 @@ if(comprarOriginal)window.ox4Novo=function(i){
  };
  comprarOriginal(i);
  window.confirm=confirmOriginal;
- if(divs().length>antes&&preco)registrar('Compra da divisão '+nome,preco);
+ if(divs().length>antes){var dd2=divs();dd2.forEach(function(x){if(x.tipo===nome)x.compradoEmTs=Date.now()});salvarDivs(dd2);if(preco)registrar('Compra da divisão '+nome,preco);location.reload()}
 };
 var aceitarOriginal=window.ox4Aceitar;
 if(aceitarOriginal)window.ox4Aceitar=function(i,j){
@@ -71,6 +71,31 @@ function atualizarTarefas(d){
  return d;
 }
 function desenhar(){
+
+ var resetTs=Number(localStorage.getItem('oxResetTs')||0);
+ if(!resetTs){resetTs=Date.now();localStorage.setItem('oxResetTs',resetTs);localStorage.removeItem('oxContratoBackup')}
+ var dd=divs(),mudou=false;
+ dd=dd.filter(function(div){var manter=div.tipo==='Agricultura'||Number(div.compradoEmTs||0)>resetTs;if(!manter)mudou=true;return manter});
+ if(!localStorage.getItem('oxResetFeito')){
+  localStorage.setItem('oxResetFeito','1');
+  dd.forEach(function(div){if(div.tipo==='Agricultura'){div.contrato='-';div.tarefas=[];div.recompensa=0;delete div.fim;delete div.inicio;delete div.tarefasFeitas}});
+  salvarDivs(dd);location.reload();return;
+ }
+ if(mudou)salvarDivs(dd);
+ var backups=[];try{backups=JSON.parse(localStorage.getItem('oxContratoBackup')||'[]')}catch(e){}
+ dd.forEach(function(div){
+  if(div.contrato&&div.contrato!=='-'&&div.tarefas&&div.tarefas.length){
+   backups=backups.filter(function(b){return b.tipo!==div.tipo});backups.push(div);
+  }
+ });
+ localStorage.setItem('oxContratoBackup',JSON.stringify(backups));
+ var restaurou=false;
+ backups.forEach(function(b){
+  if(b.fim&&new Date(b.fim)<new Date())return;
+  var div=dd.filter(function(x){return x.tipo===b.tipo})[0];
+  if(div&&div.contrato!==b.contrato){Object.assign(div,b);restaurou=true}
+ });
+ if(restaurou){salvarDivs(dd);if(!sessionStorage.getItem('oxRestaurou')){sessionStorage.setItem('oxRestaurou','1');location.reload();return}}
  var el=document.getElementById('cv-moedas');
  if(el)el.textContent=saldo().toLocaleString('pt-BR');
  var box=document.getElementById('ox-historico');
