@@ -461,7 +461,7 @@ pronto=true;sincronizar(local);return true}
 localStorage.setItem=function(k,v){orig.apply(this,arguments);
 if(k=='onixDivisoes'&&pronto){try{sincronizar(JSON.parse(v||'[]'))}catch(e){}}};
 var t=setInterval(async function(){if(await carregar())clearInterval(t)},1000);
-setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/carteira.js?v=2"></script></body>
+setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/carteira.js?v=3"></script></body>
 </html>
 
 
@@ -902,6 +902,7 @@ var tent=setInterval(function(){
 setTimeout(function(){clearInterval(tent);},20000);
 })();
 </script>
+
 
 
 
