@@ -85,24 +85,25 @@ function desenhar(){
   }).join(''):'<div>Nada ainda</div>');
  }
  var d=atualizarTarefas(divs());
- var ativos=d.filter(function(div){return div.tarefas&&div.tarefas.length});
+ var ativos=d.filter(function(div){return div.contrato&&div.contrato!=='-'});
  var cards=document.getElementById('ox-contrato-cards');
  if(!ativos.length){if(cards)cards.remove();return}
- if(!cards){
-  cards=document.createElement('div');cards.id='ox-contrato-cards';
-  if(box&&box.parentNode)box.parentNode.insertBefore(cards,box);
-  else document.body.appendChild(cards);
- }
+ if(!cards){cards=document.createElement('div');cards.id='ox-contrato-cards'}
+ var titulo=[].slice.call(document.querySelectorAll('h1,h2,h3,div')).filter(function(e){return e.children.length===0&&e.textContent.indexOf('Minhas Divis')>=0})[0];
+ if(titulo&&titulo.parentNode){if(cards.parentNode!==titulo.parentNode)titulo.parentNode.appendChild(cards)}
+ else if(box&&box.parentNode){if(cards.parentNode!==box.parentNode)box.parentNode.insertBefore(cards,box)}
+ else if(!cards.parentNode)document.body.appendChild(cards);
  cards.innerHTML=ativos.map(function(div){
+  if(!div.tarefas)div.tarefas=[];
   var feitas=(div.tarefasFeitas||[]).filter(Boolean).length;
-  var pct=Math.round(feitas/div.tarefas.length*100);
+  var pct=div.tarefas.length?Math.round(feitas/div.tarefas.length*100):0;
   var dias=div.fim?Math.max(0,Math.ceil((new Date(div.fim)-new Date())/86400000)):10;
-  var porTarefa=Math.round((Number(div.recompensa)||0)/div.tarefas.length);
+  var porTarefa=div.tarefas.length?Math.round((Number(div.recompensa)||0)/div.tarefas.length):0;
   return '<div style="background:#0b1e3a;color:#fff;border-radius:16px;padding:16px;margin:12px 0;font-family:Arial">'
   +'<h3 style="margin:0 0 4px">Contrato '+div.tipo+' '+(div.contrato||'')+'</h3>'
-  +'<div style="color:#4ade80;font-weight:bold">'+(feitas===div.tarefas.length?'✅ CONCLUÍDO':'🟢 ATIVO')+' · faltam '+dias+' dia(s)</div>'
+  +'<div style="color:#4ade80;font-weight:bold">'+(div.tarefas.length&&feitas===div.tarefas.length?'✅ CONCLUÍDO':'🟢 ATIVO')+' · faltam '+dias+' dia(s)</div>'
   +'<div style="background:#1e3a5f;border-radius:99px;height:16px;margin:10px 0;overflow:hidden"><div style="background:#22c55e;height:100%;width:'+pct+'%"></div></div>'
-  +'<b>'+feitas+'/'+div.tarefas.length+' viagens · '+pct+'%</b>'
+  +'<b>'+feitas+'/'+div.tarefas.length+' viagens · '+pct+'%</b>'+(div.tarefas.length?'':'<div>Sem tarefas salvas neste contrato. Aceite um novo pra gerar as cargas.</div>')
   +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px">'
   +div.tarefas.map(function(tarefa,idx){
    var ok=div.tarefasFeitas&&div.tarefasFeitas[idx];
