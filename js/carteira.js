@@ -3,7 +3,7 @@
  if(window.__oxTrava)return;window.__oxTrava=1;
  var orig=Storage.prototype.setItem;
  Storage.prototype.setItem=function(k,v){
-  if(k==='oxDivisoesV1'&&!window.__oxLimparContrato){
+  if(k==='onixDivisoes'&&!window.__oxLimparContrato){
    try{
     var antigo=JSON.parse(localStorage.getItem(k)||'[]'),novo=JSON.parse(v);
     novo.forEach(function(div){
