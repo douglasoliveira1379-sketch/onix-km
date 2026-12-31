@@ -1,3 +1,23 @@
+
+(function(){
+ if(window.__oxTrava)return;window.__oxTrava=1;
+ var orig=Storage.prototype.setItem;
+ Storage.prototype.setItem=function(k,v){
+  if(k==='oxDivisoesV1'&&!window.__oxLimparContrato){
+   try{
+    var antigo=JSON.parse(localStorage.getItem(k)||'[]'),novo=JSON.parse(v);
+    novo.forEach(function(div){
+     var velho=antigo.filter(function(x){return x.tipo===div.tipo})[0];
+     if(velho&&velho.contrato&&velho.contrato!=='-'&&(!div.contrato||div.contrato==='-')){
+      ['contrato','tarefas','recompensa','inicio','fim','tarefasFeitas','km'].forEach(function(c){if(velho[c]!==undefined)div[c]=velho[c]});
+     }
+    });
+    v=JSON.stringify(novo);
+   }catch(e){}
+  }
+  return orig.call(this,k,v);
+ };
+})();
 ﻿(function(){
 function hist(){try{return JSON.parse(localStorage.getItem('oxHistorico')||'[]')}catch(e){return[]}}
 function divs(){try{return JSON.parse(localStorage.getItem('onixDivisoes')||'[]')}catch(e){return[]}}
@@ -75,9 +95,10 @@ function desenhar(){
 
  if(!document.getElementById('ox-estilo')){
   var st=document.createElement('style');st.id='ox-estilo';
-  st.textContent='table{width:100%!important;max-width:100%!important}td,th{white-space:normal!important;word-break:break-word}td button{margin:2px!important}';
+  st.textContent='.ox-minhas,.ox-minhas tbody{display:block!important;width:100%!important}.ox-minhas thead{display:none!important}.ox-minhas tr{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(10,25,60,.85);border:1px solid #2b6cb0;border-radius:12px;padding:12px;margin-bottom:10px}.ox-minhas td{display:block!important;border:none!important;white-space:normal!important}.ox-minhas td button{margin:2px!important}';
   document.head.appendChild(st);
  }
+ document.querySelectorAll('table').forEach(function(t){if(t.textContent.indexOf('Contratos')>-1&&t.textContent.indexOf('Agricultura')>-1)t.classList.add('ox-minhas')});
  var resetTs=Number(localStorage.getItem('oxResetTs')||0);
  if(!resetTs){resetTs=Date.now();localStorage.setItem('oxResetTs',resetTs);localStorage.removeItem('oxContratoBackup')}
  var dd=divs(),mudou=false;
@@ -85,7 +106,7 @@ function desenhar(){
  if(!localStorage.getItem('oxResetFeito')){
   localStorage.setItem('oxResetFeito','1');
   dd.forEach(function(div){if(div.tipo==='Agricultura'){div.contrato='-';div.tarefas=[];div.recompensa=0;delete div.fim;delete div.inicio;delete div.tarefasFeitas}});
-  salvarDivs(dd);location.reload();return;
+  window.__oxLimparContrato=1;salvarDivs(dd);location.reload();return;
  }
  if(mudou)salvarDivs(dd);
  var backups=[];try{backups=JSON.parse(localStorage.getItem('oxContratoBackup')||'[]')}catch(e){}
@@ -97,7 +118,7 @@ function desenhar(){
  localStorage.setItem('oxContratoBackup',JSON.stringify(backups));
  var restaurou=false;
  backups.forEach(function(b){
-  if(b.fim&&new Date(b.fim)<new Date())return;
+  
   var div=dd.filter(function(x){return x.tipo===b.tipo})[0];
   if(div&&div.contrato!==b.contrato){Object.assign(div,b);restaurou=true}
  });
