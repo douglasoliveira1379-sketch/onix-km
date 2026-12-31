@@ -461,7 +461,7 @@ pronto=true;sincronizar(local);return true}
 localStorage.setItem=function(k,v){orig.apply(this,arguments);
 if(k=='onixDivisoes'&&pronto){try{sincronizar(JSON.parse(v||'[]'))}catch(e){}}};
 var t=setInterval(async function(){if(await carregar())clearInterval(t)},1000);
-setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/carteira.js?v=12"></script></body>
+setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/carteira.js?v=13"></script></body>
 </html>
 
 
@@ -541,91 +541,6 @@ async function atualizarLicencas(){try{var r=await sb.from('licencas').select('n
 })();
 </script>
 <script>
-(function(){
-var TIPOS=[
-['Agricultura',5000,'🚜','https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600'],
-['Frutas',5000,'🍎','https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600'],
-['Combustíveis',15000,'⛽','https://images.unsplash.com/photo-1527018601619-a508a2be00cd?w=600'],
-['Risco Biológico',10000,'☣️','https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600'],
-['Madeira',8000,'🪵','https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600'],
-['Construção',12000,'🏗️','https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600'],
-['Eletrônicos',20000,'💻','https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600'],
-['Veículos',25000,'🚗','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600']];
-var CIDADES=['Berlin','Paris','Hamburg','München','Köln','Frankfurt','Stuttgart','Düsseldorf','Nürnberg','Hannover','Praha','Wien','Warszawa','Milano','Amsterdam','Bruxelles','Luxembourg','Zürich','Salzburg','Linz'];
-function segunda(){var d=new Date();var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-var SEMANA=segunda();
-var dados=JSON.parse(localStorage.getItem('onixDivisoes')||'[]');
-var vistos={},limpo=[];
-dados.forEach(function(d){if(!vistos[d.tipo]){vistos[d.tipo]=1;if(d.semana!==SEMANA&&(!d.fim||new Date(d.fim)<new Date())){d.contrato='-';d.recompensa=0;d.semana=SEMANA;}limpo.push(d);}});
-dados=limpo;
-function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
-salvar();
-function fmt(n){return (n||0).toLocaleString('pt-BR');}
-function info(tipo){for(var i=0;i<TIPOS.length;i++)if(TIPOS[i][0]===tipo)return TIPOS[i];return TIPOS[0];}
-function tem(tipo){return dados.some(function(d){return d.tipo===tipo;});}
-function sorteio(txt){var h=0;for(var i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>>>0;return function(){h=(h*1103515245+12345)>>>0;return h/4294967296;};}
-var t=document.createElement('div');
-t.style.cssText='display:none;position:fixed;inset:0;z-index:100001;overflow:auto;padding:25px;font-family:Arial;background:linear-gradient(rgba(5,10,30,.88),rgba(5,10,30,.94)),url(https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1600) center/cover fixed';
-document.body.appendChild(t);
-window.ox3Novo=function(i){
- if(tem(TIPOS[i][0])){alert('Você já tem a divisão '+TIPOS[i][0]);return;}
- if(!confirm('Comprar divisão '+TIPOS[i][0]+' por '+fmt(TIPOS[i][1])+' moedas?'))return;
- dados.push({tipo:TIPOS[i][0],contrato:'-',finalizados:0,funcionarios:0,lucro:0,data:new Date().toLocaleDateString('pt-BR'),semana:SEMANA});
- salvar();desenhar();
-};
-window.ox3Contratos=function(i){
- var box=document.getElementById('ox3Lista'+i);
- if(box.innerHTML){box.innerHTML='';return;}
- var rnd=sorteio(SEMANA+dados[i].tipo),h='<p style="font-size:18px;color:#f5b301">📅 Contratos da semana de '+SEMANA.split('-').reverse().join('/')+' (renova toda segunda)</p>';
- for(var j=0;j<5;j++){
-  var km=200+Math.floor(rnd()*1800),nome=dados[i].tipo+' #'+(1000+Math.floor(rnd()*9000)),rec=km*3;
-  h+='<div style="background:rgba(20,20,35,.95);border:1px solid #445;border-radius:12px;margin:10px 0;padding:16px;font-size:19px"><b style="cursor:pointer" onclick="var e=document.getElementById(\'ox3C'+i+'_'+j+'\');e.style.display=e.style.display==\'none\'?\'block\':\'none\'">▸ '+nome+' | '+fmt(km)+' km | 💰 '+fmt(rec)+' moedas</b>';
-  h+='<div id="ox3C'+i+'_'+j+'" style="display:none;margin-top:12px"><p><b>📋 Tarefas:</b></p>';
-  for(var k=0;k<3;k++)h+='<p>🚛 '+CIDADES[Math.floor(rnd()*CIDADES.length)]+' → '+CIDADES[Math.floor(rnd()*CIDADES.length)]+' ('+(100+Math.floor(rnd()*900))+' km)</p>';
-  h+='<p>⚠️ Perda se falhar: '+fmt(Math.floor(km*1.5))+' moedas</p><button onclick="ox3Aceitar('+i+',\''+nome+'\','+rec+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:17px;cursor:pointer">✅ Aceitar</button></div></div>';
- }
- box.innerHTML=h;
-};
-window.ox3Aceitar=function(i,nome,rec){dados[i].contrato=nome;dados[i].recompensa=rec;dados[i].semana=SEMANA;salvar();desenhar();alert('Contrato aceito: '+nome);};
-window.ox3Finalizar=function(i){dados[i].lucro+=dados[i].recompensa||0;dados[i].finalizados=(dados[i].finalizados||0)+1;dados[i].contrato='-';dados[i].recompensa=0;salvar();desenhar();};
-function desenhar(){
- var h='<div style="max-width:1150px;margin:auto;background:rgba(10,12,28,.92);color:#eee;border:1px solid #446;border-radius:16px;overflow:hidden;font-size:18px">';
- h+='<div style="background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)),url(https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1400) center/cover;padding:38px 25px"><button onclick="this.closest(\'div\').parentNode.parentNode.style.display=\'none\'" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:16px;cursor:pointer">Fechar</button><h1 style="margin:0;color:#fff;font-size:42px">🏢 Divisões</h1><p style="margin:8px 0 0;color:#dbeafe;font-size:20px">Compre uma vez, contratos novos toda segunda-feira</p></div>';
- h+='<div style="padding:24px"><h2>➕ Nova Divisão</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px">';
- TIPOS.forEach(function(x,i){
-  var ja=tem(x[0]);
-  h+='<div style="background:#181830;border:1px solid #445;border-radius:14px;overflow:hidden"><img src="'+x[3]+'" style="width:100%;height:145px;object-fit:cover"><div style="padding:16px"><b style="font-size:22px">'+x[2]+' '+x[0]+'</b><p style="color:#f5b301;font-size:20px">💰 '+fmt(x[1])+' moedas</p>';
-  h+=ja?'<button disabled style="width:100%;background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:13px;font-size:17px">✅ Já comprada</button>':'<button onclick="ox3Novo('+i+')" style="width:100%;background:#1565c0;color:#fff;border:0;border-radius:8px;padding:13px;font-size:17px;cursor:pointer">Comprar</button>';
-  h+='</div></div>';
- });
- h+='</div><h2 style="margin-top:34px">📊 Minhas Divisões</h2>';
- h+='<table style="width:100%;border-collapse:collapse;text-align:left;font-size:18px"><tr style="background:#1565c0;color:#fff"><th style="padding:14px">Divisão</th><th>Contrato atual</th><th>Finalizados</th><th>Funcionários</th><th>Lucro</th><th>Comprado em</th><th></th></tr>';
- if(!dados.length)h+='<tr><td colspan="7" style="padding:18px">Nenhuma divisão ainda, compre uma acima 👆</td></tr>';
- dados.forEach(function(d,i){
-  var inf=info(d.tipo);
-  h+='<tr style="border-bottom:1px solid #445"><td style="padding:12px"><img src="'+inf[3]+'" style="width:92px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle"> <b style="font-size:20px">'+inf[2]+' '+d.tipo+'</b></td><td>'+d.contrato+'</td><td>'+(d.finalizados||0)+'</td><td>'+(d.funcionarios||0)+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+((d.data||'')+'').slice(0,10)+'</td>';
-  h+='<td><button onclick="ox3Contratos('+i+')" style="background:#1565c0;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">📋 Contratos</button>';
-  if(d.contrato!=='-')h+=' <button onclick="ox3Finalizar('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">🏁 Finalizar</button>';
-  h+='</td></tr><tr><td colspan="7"><div id="ox3Lista'+i+'"></div></td></tr>';
- });
- h+='</table></div></div>';
- t.innerHTML=h;
-}
-desenhar();
-var tent=setInterval(function(){
- var itens=document.querySelectorAll('a,button,li,div,span');
- for(var i=0;i<itens.length;i++){
-  if(itens[i].textContent.includes('Divisões')&&itens[i].textContent.trim().length<30){
-   var alvo=itens[i].closest('a,button,li')||itens[i];
-   var novo=alvo.cloneNode(true);novo.removeAttribute('href');novo.style.cursor='pointer';
-   novo.onclick=function(e){e.preventDefault();desenhar();t.style.display='block';};
-   alvo.parentNode.replaceChild(novo,alvo);clearInterval(tent);return;
-  }
- }
-},500);
-setTimeout(function(){clearInterval(tent);},20000);
-})();
-</script><script>
 (function(){
 var TIPOS=[
 ['Agricultura',5000,'🚜','https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600'],
