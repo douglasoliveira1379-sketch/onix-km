@@ -410,7 +410,7 @@ pronto=true;sincronizar(local);return true}
 localStorage.setItem=function(k,v){orig.apply(this,arguments);
 if(k=='onixDivisoes'&&pronto){try{sincronizar(JSON.parse(v||'[]'))}catch(e){}}};
 var t=setInterval(async function(){if(await carregar())clearInterval(t)},1000);
-setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/carteira.js?v=14"></script></body>
+setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/carteira.js?v=15"></script></body>
 </html>
 
 
@@ -440,55 +440,6 @@ setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/car
 
 
 
-<script>
-(function(){
-var L=[['⭐ Licença Básica',500,'50.000'],['⭐⭐ Licença Regional',2000,'100.000'],['⭐⭐⭐ Licença Nacional',5000,'200.000'],['⭐⭐⭐⭐ Licença Pesada',10000,'400.000'],['⭐⭐⭐⭐⭐ Licença Especial',20000,'800.000']];
-window.comprarLicenca=async function(nivel,preco){
-try{
-if(typeof sb==='undefined'||!empDados.minha){alert('Crie sua empresa primeiro para comprar licenças.');return;}
-var lic=await sb.from('licencas').select('*').eq('dono_id',empUid);
-if(lic.error)throw lic.error;
-var minhas=lic.data||[];
-if(minhas.some(function(l){return l.nivel===nivel&&l.status==='ativa';})){alert('Você já tem essa licença.');return;}
-if(nivel>1&&!minhas.some(function(l){return l.nivel===nivel-1&&l.status==='ativa';})){alert('Compre a licença anterior primeiro.');return;}
-var vg=await sb.from('viagens').select('*').eq('user_id',empUid);
-if(vg.error)throw vg.error;
-var ganhas=(vg.data||[]).reduce(function(s,v){return s+Math.round(Number(v.km_rodado||0)*0.4+25+(Number(v.dano||0)==0?25:0));},0);
-var gastas=minhas.reduce(function(s,l){return s+(l.preco_pago||0);},0);
-var saldo=ganhas-gastas;
-if(saldo<preco){alert('Moedas insuficientes. Seu saldo é '+saldo.toLocaleString('pt-BR')+' e a licença custa '+preco.toLocaleString('pt-BR')+'.');return;}
-var ins=await sb.from('licencas').insert({empresa_id:empDados.minha.id,dono_id:empUid,nivel:nivel,preco_pago:preco});
-if(ins.error)throw ins.error;
-alert('Licença comprada com sucesso!');
-location.reload();
-}catch(e){alert('Erro ao comprar: '+(e.message||e));}
-};var t=document.createElement('div');
-t.style.cssText='display:none;position:fixed;inset:0;background:#0d1226;z-index:99999;overflow:auto;padding:30px';
-var h='<div style="max-width:800px;margin:auto;background:#141414;color:#fff;border:1px solid #333;border-radius:14px;padding:25px;font-family:Arial">';
-h+='<button id="fecharLic" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">Fechar</button><h2>Licenças de Contrato</h2>';
-L.forEach(function(l,i){
-h+='<div style="background:#1e1e1e;border:1px solid #333;border-radius:12px;padding:18px;margin:14px 0"><h3>'+l[0]+'</h3>';
-h+='<p>Preço: '+l[1].toLocaleString('pt-BR')+' moedas | Km máximo: '+l[2]+' km</p><p>Km rodado: 0 / '+l[2]+'</p>';
-h+='<div style="background:#333;height:10px;border-radius:6px"><div style="background:#f5b301;height:10px;width:0%"></div></div><br>';
-h+= i==0 ? '<button onclick="comprarLicenca(1,500)" style="background:#f5b301;border:0;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer">Comprar por 500</button>' : '<button disabled style="background:#444;color:#bbb;border:0;border-radius:8px;padding:10px 18px">Compre a licença anterior primeiro</button>';
-h+='</div>';});
-h+='<h3>Como funcionam as licenças?</h3><p>Para aceitar contratos, sua empresa precisa ter a licença daquele nível. As licenças são compradas em ordem, sem pular nenhuma. Quanto mais cara a licença, maiores os contratos que ela libera e mais quilômetros ela aguenta rodar.</p>';
-h+='<p>Cada licença tem um limite de quilômetros. Só conta o km dos contratos aceitos naquela licença, km rodado por fora não gasta nada. Quando atinge o limite, ela vence e não aceita contratos novos até ser renovada. A renovação custa 60% do preço de uma nova e zera o odômetro.</p>';
-h+='<h3>Como funciona a venda?</h3><p>Você pode vender sua licença de volta para o site por 40% do preço dela, ou anunciar no Mercado de Licenças e negociar com outra empresa pelo preço que combinarem, com taxa de 5% do site. No anúncio aparece quantos km a licença já rodou e quantos restam.</p>';
-h+='<p>Vender ou deixar vencer uma licença não cancela contratos em andamento, só impede aceitar contratos novos daquele nível.</p></div>';
-t.innerHTML=h;document.body.appendChild(t);
-document.getElementById('fecharLic').onclick=function(){t.style.display='none';};
-var itens=document.querySelectorAll('a,button,li,div,span');
-for(var i=0;i<itens.length;i++){
-if(itens[i].textContent.trim()==='Loja Onix'){
-var alvo=itens[i].closest('a,button,li')||itens[i];
-var novo=alvo.cloneNode(true);
-novo.textContent='Licenças';novo.removeAttribute('href');novo.style.cursor='pointer';
-Array.from(novo.attributes).forEach(function(a){if(a.name!=='class'&&a.name!=='style')novo.removeAttribute(a.name);});novo.querySelectorAll('*').forEach(function(el){Array.from(el.attributes).forEach(function(a){if(a.name!=='class'&&a.name!=='style')el.removeAttribute(a.name);});el.className=el.className.replace(/active|ativo|selecionado/g,'');});novo.className=novo.className.replace(/active|ativo|selecionado/g,'');novo.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();Array.from(alvo.parentNode.children).forEach(function(el){el.classList.remove('ativa','active');});novo.classList.add('ativa');t.style.display='block';atualizarLicencas();},true);
-alvo.parentNode.insertBefore(novo,alvo.nextSibling);alvo.parentNode.addEventListener('click',function(e){if(!novo.contains(e.target)){t.style.display='none';novo.classList.remove('ativa');}},true);return;}}
-async function atualizarLicencas(){try{var r=await sb.from('licencas').select('nivel').eq('dono_id',empUid).eq('status','ativa');var minhas=(r.data||[]).map(function(x){return x.nivel});var btns=t.querySelectorAll('button');L.forEach(function(l,i){var btn=btns[i+1];if(!btn)return;if(minhas.indexOf(i+1)>=0){btn.textContent='Adquirida';btn.disabled=true;btn.style.background='#27ae60';btn.style.color='#fff'}else if(i==0||minhas.indexOf(i)>=0){btn.textContent='Comprar';btn.disabled=false;btn.style.background='#f5b301';btn.style.color='#000';btn.onclick=function(){comprarLicenca(i+1,l[1])}}else{btn.textContent='Compre a licenca anterior primeiro';btn.disabled=true}})}catch(e){console.log(e)}}
-})();
-</script>
 <script>
 (function(){
 var TIPOS=[
