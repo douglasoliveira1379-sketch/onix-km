@@ -72,6 +72,12 @@ function atualizarTarefas(d){
 }
 function desenhar(){
 
+
+ if(!document.getElementById('ox-estilo')){
+  var st=document.createElement('style');st.id='ox-estilo';
+  st.textContent='table{width:100%!important;max-width:100%!important}td,th{white-space:normal!important;word-break:break-word}td button{margin:2px!important}';
+  document.head.appendChild(st);
+ }
  var resetTs=Number(localStorage.getItem('oxResetTs')||0);
  if(!resetTs){resetTs=Date.now();localStorage.setItem('oxResetTs',resetTs);localStorage.removeItem('oxContratoBackup')}
  var dd=divs(),mudou=false;
