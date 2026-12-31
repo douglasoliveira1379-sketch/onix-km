@@ -92,7 +92,7 @@ function desenhar(){
  var cards=document.getElementById('ox-contrato-cards');
  if(!ativos.length){if(cards)cards.remove();return}
  if(!cards){cards=document.createElement('div');cards.id='ox-contrato-cards'}
- var titulo=[].slice.call(document.querySelectorAll('h1,h2,h3,div')).filter(function(e){return e.children.length===0&&e.textContent.indexOf('Minhas Divis')>=0})[0];
+ var titulo=[].slice.call(document.querySelectorAll('h1,h2,h3,div')).filter(function(e){return e.children.length===0&&e.textContent.indexOf('Minhas Divis')>=0&&e.offsetParent!==null}).pop();
  if(titulo&&titulo.parentNode){if(cards.parentNode!==titulo.parentNode)titulo.parentNode.appendChild(cards)}
  else if(box&&box.parentNode){if(cards.parentNode!==box.parentNode)box.parentNode.insertBefore(cards,box)}
  else if(!cards.parentNode)document.body.appendChild(cards);
