@@ -461,7 +461,7 @@ pronto=true;sincronizar(local);return true}
 localStorage.setItem=function(k,v){orig.apply(this,arguments);
 if(k=='onixDivisoes'&&pronto){try{sincronizar(JSON.parse(v||'[]'))}catch(e){}}};
 var t=setInterval(async function(){if(await carregar())clearInterval(t)},1000);
-setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/carteira.js?v=3"></script></body>
+setTimeout(function(){clearInterval(t)},30000);})();</script><script src="js/carteira.js?v=4"></script></body>
 </html>
 
 
@@ -702,11 +702,11 @@ var TIPOS=[
 ['Eletrônicos',20000,'💻','https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600'],
 ['Veículos',25000,'🚗','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600']];
 var CIDADES=['Berlin','Paris','Hamburg','München','Köln','Frankfurt','Stuttgart','Düsseldorf','Nürnberg','Hannover','Praha','Wien','Warszawa','Milano','Amsterdam','Bruxelles','Luxembourg','Zürich','Salzburg','Linz'];
-function segunda(){var d=new Date();var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d.toISOString().slice(0,10);}
+function segunda(){var d=new Date();var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 var SEMANA=segunda();
 var dados=JSON.parse(localStorage.getItem('onixDivisoes')||'[]');
 var vistos={},limpo=[];
-dados.forEach(function(d){if(!vistos[d.tipo]){vistos[d.tipo]=1;if(d.semana!==SEMANA){d.contrato='-';d.recompensa=0;d.semana=SEMANA;}limpo.push(d);}});
+dados.forEach(function(d){if(!vistos[d.tipo]){vistos[d.tipo]=1;if(d.semana!==SEMANA&&(!d.fim||new Date(d.fim)<new Date())){d.contrato='-';d.recompensa=0;d.semana=SEMANA;}limpo.push(d);}});
 dados=limpo;
 function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
 salvar();
@@ -787,11 +787,11 @@ var TIPOS=[
 ['Eletrônicos',20000,'💻','https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600'],
 ['Veículos',25000,'🚗','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600']];
 var CIDADES=['Berlin','Paris','Hamburg','München','Köln','Frankfurt','Stuttgart','Düsseldorf','Nürnberg','Hannover','Praha','Wien','Warszawa','Milano','Amsterdam','Bruxelles','Luxembourg','Zürich','Salzburg','Linz'];
-function segunda(){var d=new Date();var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d.toISOString().slice(0,10);}
+function segunda(){var d=new Date();var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 var SEMANA=segunda(),cfgAberto=-1,contratosAtuais={};
 var dados=JSON.parse(localStorage.getItem('onixDivisoes')||'[]');
 var vistos={},limpo=[];
-dados.forEach(function(d){if(!vistos[d.tipo]){vistos[d.tipo]=1;if(d.semana!==SEMANA){d.contrato='-';d.recompensa=0;d.semana=SEMANA;}limpo.push(d);}});
+dados.forEach(function(d){if(!vistos[d.tipo]){vistos[d.tipo]=1;if(d.semana!==SEMANA&&(!d.fim||new Date(d.fim)<new Date())){d.contrato='-';d.recompensa=0;d.semana=SEMANA;}limpo.push(d);}});
 dados=limpo;
 function salvar(){localStorage.setItem('onixDivisoes',JSON.stringify(dados));}
 salvar();

@@ -36,7 +36,7 @@ if(aceitarOriginal)window.ox4Aceitar=function(i,j){
   salvarDivs(d);
   alert('Contrato ATIVO por 10 dias. Termina em '+d[i].fim.slice(0,10));
  }
- desenhar();
+ location.reload();
 };
 function atualizarTarefas(d){
  var mudou=false;
