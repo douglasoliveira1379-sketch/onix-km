@@ -54,7 +54,7 @@ function atualizarTarefas(d){
    viagens().forEach(function(t,vi){
     if(usadas[vi]||div.tarefasFeitas[idx])return;
     var depois=!div.inicio||!t.data_entrega||new Date(t.data_entrega)>=new Date(div.inicio);
-    if(depois&&norm(t.origem)===norm(partes[0])&&norm(t.destino)===norm(partes[1])){
+    if(depois&&norm(t.origem)===norm(partes[0])&&norm(t.destino)===norm(partes[1].replace(/\(.*$/,''))){
      div.tarefasFeitas[idx]=true;usadas[vi]=true;mudou=true;
     }
    });
