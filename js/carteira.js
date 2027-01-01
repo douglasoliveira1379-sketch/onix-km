@@ -1,20 +1,19 @@
-// carteira.js - versao corrigida (sem travar o site)
+// carteira.js v28 - moeda grande + idioma em Configuracoes
 (function () {
   if (window.__carteiraCarregada) return;
   window.__carteiraCarregada = true;
 
-  // ---------- estilo ----------
   var estilo = document.createElement('style');
   estilo.textContent =
-    '#badge-moedas{position:fixed;top:14px;right:170px;z-index:9999;' +
-    'background:#1c1c22;color:#ffd54a;border:1px solid #ffd54a55;' +
-    'border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;' +
-    'cursor:pointer;font-family:inherit;box-shadow:0 2px 10px rgba(0,0,0,.4)}' +
-    '#badge-moedas:hover{background:#26262f}' +
-    '@media(max-width:700px){#badge-moedas{right:120px;font-size:12px;padding:5px 10px}}';
+    '#badge-moedas{position:fixed;top:10px;right:24px;z-index:99999;' +
+    'background:linear-gradient(180deg,#2a2a33,#17171d);color:#ffd54a;' +
+    'border:2px solid #ffd54a;border-radius:999px;padding:10px 22px;' +
+    'font-weight:800;font-size:22px;cursor:pointer;font-family:inherit;' +
+    'box-shadow:0 4px 16px rgba(0,0,0,.5);letter-spacing:.5px}' +
+    '#badge-moedas:hover{transform:scale(1.04)}' +
+    '@media(max-width:700px){#badge-moedas{font-size:16px;padding:7px 14px;right:12px}}';
   document.head.appendChild(estilo);
 
-  // ---------- badge de moedas ----------
   var badge = document.createElement('button');
   badge.id = 'badge-moedas';
   badge.type = 'button';
@@ -32,63 +31,67 @@
     }
   });
 
-  // le o saldo que ja esta na tela (nao consulta o banco)
-  function lerSaldoDaTela() {
-    var direto = document.querySelector(
-      '[data-saldo], #saldo, .saldo, #moedas, .moedas, #saldo-moedas'
-    );
-    if (direto) {
-      var n = (direto.textContent || '').match(/[\d.,]+/);
-      if (n) return n[0];
-    }
-    var textos = document.querySelectorAll('div,span,p,td,strong,b');
-    for (var i = 0; i < textos.length; i++) {
-      var t = (textos[i].textContent || '').trim();
-      if (/^(saldo|moedas|coins)$/i.test(t)) {
-        var pai = textos[i].parentElement;
-        if (pai) {
-          var m = (pai.textContent || '').match(/[\d]{1,3}(?:[.,]\d{3})*(?:[.,]\d+)?/);
-          if (m) return m[0];
+  function lerSaldo() {
+    var todos = document.querySelectorAll('div,span,p,strong,b,h1,h2,h3');
+    for (var i = 0; i < todos.length; i++) {
+      if ((todos[i].textContent || '').trim() === 'Moedas') {
+        var el = todos[i];
+        for (var nivel = 0; nivel < 4 && el; nivel++) {
+          el = el.parentElement;
+          if (!el) break;
+          var nums = (el.textContent || '').match(/\d{1,3}(?:\.\d{3})+|\d+/g);
+          if (nums && nums.length) {
+            nums.sort(function (a, b) {
+              return parseFloat(b.replace(/\./g, '')) - parseFloat(a.replace(/\./g, ''));
+            });
+            return nums[0];
+          }
         }
       }
     }
     return null;
   }
 
-  var ultimoTexto = '';
-  function atualizarBadge() {
-    var saldo = lerSaldoDaTela();
-    var texto = '🪙 ' + (saldo || '0');
-    if (texto !== ultimoTexto) {
-      ultimoTexto = texto;
-      badge.textContent = texto;
-    }
+  var ultimo = '';
+  function atualizar() {
+    var texto = '🪙 ' + (lerSaldo() || '0');
+    if (texto !== ultimo) { ultimo = texto; badge.textContent = texto; }
   }
-  atualizarBadge();
-  setInterval(atualizarBadge, 3000);
+  atualizar();
+  setInterval(atualizar, 3000);
 
-  // ---------- idioma dentro de Configuracoes ----------
-  // NAO move o seletor original (era isso que travava).
-  // Esconde o do topo e cria uma copia dentro de Configuracoes.
-  function acharSeletorIdioma() {
-    var selects = document.querySelectorAll('select');
-    for (var i = 0; i < selects.length; i++) {
-      var txt = (selects[i].textContent || '').toUpperCase();
-      if (txt.indexOf('PT') !== -1 && txt.indexOf('EN') !== -1) return selects[i];
+  // ---- idioma: esconde o botao PT do topo ----
+  function acharBotaoPT() {
+    var els = document.querySelectorAll('button,a,div,span,select');
+    for (var i = 0; i < els.length; i++) {
+      var t = (els[i].textContent || '').trim().toUpperCase();
+      var r = els[i].getBoundingClientRect();
+      if ((t === 'PT' || t === '🇧🇷 PT' || t.indexOf('PT') === 0 && t.length <= 6) &&
+          r.top < 90 && r.left > window.innerWidth * 0.6) {
+        return els[i];
+      }
     }
     return null;
   }
 
-  var original = acharSeletorIdioma();
-  if (original) original.style.display = 'none';
+  var btnPT = null;
+  function esconderPT() {
+    if (!btnPT) btnPT = acharBotaoPT();
+    if (btnPT) {
+      var alvo = btnPT.closest('button,a') || btnPT;
+      alvo.style.display = 'none';
+    }
+  }
+  esconderPT();
+  setTimeout(esconderPT, 1000);
+  setTimeout(esconderPT, 3000);
 
+  // ---- idioma dentro de Configuracoes ----
   document.addEventListener('click', function () {
     setTimeout(function () {
+      esconderPT();
       if (document.getElementById('idioma-config')) return;
-      if (!original) original = acharSeletorIdioma();
-      if (!original) return;
-
-      var titulos = document.querySelectorAll('h1,h2,h3,div,span');
+      var titulos = document.querySelectorAll('h1,h2,h3');
       var destino = null;
       for (var i = 0; i < titulos.length; i++) {
         if ((titulos[i].textContent || '').trim() === 'Configurações' &&
@@ -101,25 +104,43 @@
 
       var caixa = document.createElement('div');
       caixa.id = 'idioma-config';
-      caixa.style.cssText = 'margin:16px 0;display:flex;align-items:center;gap:10px';
+      caixa.style.cssText = 'margin:18px 0;padding:16px;background:rgba(255,255,255,.04);' +
+        'border:1px solid rgba(255,255,255,.1);border-radius:12px;' +
+        'display:flex;align-items:center;gap:12px;flex-wrap:wrap';
 
-      var rotulo = document.createElement('label');
-      rotulo.textContent = 'Idioma / Language:';
-      rotulo.style.fontWeight = '600';
+      var rotulo = document.createElement('span');
+      rotulo.textContent = '🌐 Idioma / Language';
+      rotulo.style.cssText = 'font-weight:700;font-size:16px';
+      caixa.appendChild(rotulo);
 
-      var copia = document.createElement('select');
-      copia.innerHTML = original.innerHTML;
-      copia.value = original.value;
-      copia.style.cssText = 'padding:6px 10px;border-radius:8px';
-
-      copia.addEventListener('change', function () {
-        original.value = copia.value;
-        original.dispatchEvent(new Event('change', { bubbles: true }));
+      ['PT', 'EN'].forEach(function (sigla) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = sigla === 'PT' ? '🇧🇷 Português' : '🇺🇸 English';
+        b.style.cssText = 'padding:8px 16px;border-radius:999px;cursor:pointer;' +
+          'border:1px solid #ffd54a;background:transparent;color:inherit;font-weight:700';
+        b.addEventListener('click', function () {
+          if (btnPT) {
+            var alvo = btnPT.closest('button,a') || btnPT;
+            alvo.style.display = '';
+            alvo.click();
+            setTimeout(function () {
+              var opcoes = document.querySelectorAll('button,a,li,div,span');
+              for (var j = 0; j < opcoes.length; j++) {
+                var t = (opcoes[j].textContent || '').trim().toUpperCase();
+                if (t === sigla || t.indexOf(sigla) === 0 && t.length <= 12) {
+                  opcoes[j].click();
+                  break;
+                }
+              }
+              setTimeout(esconderPT, 500);
+            }, 300);
+          }
+        });
+        caixa.appendChild(b);
       });
 
-      caixa.appendChild(rotulo);
-      caixa.appendChild(copia);
       destino.appendChild(caixa);
-    }, 300);
+    }, 350);
   });
 })();
