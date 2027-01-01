@@ -44,7 +44,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
     <img src="img/logo-onix.jpg" alt="Onix KM" style="width:88px;height:88px;object-fit:cover;border-radius:12px">
     <div>
       
-      <small>DiÃ¡rio de bordo ETS2 &amp; ATS</small>
+      <small>Diário de bordo ETS2 &amp; ATS</small>
     </div>
   </div>
   <div class="topo-direita">
@@ -53,23 +53,23 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
   </div>
 </header>
 
-<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">MissÃµes</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><div class="grupo-aba">CLASSIFICAÃ‡ÃƒO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">ConfiguraÃ§Ãµes</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
+<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">Missões</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><div class="grupo-aba">CLASSIFICAÇÃO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">Configurações</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
 
 <main class="conteudo">
 
   <!-- ================= PAINEL ================= -->
   <section data-painel="painel">
     <div class="cabecalho">
-      <h1 id="saudacao">OlÃ¡, motorista!</h1>
+      <h1 id="saudacao">Olá, motorista!</h1>
       <p class="sub">Acompanhe suas entregas no Euro Truck Simulator 2 e no American Truck Simulator.</p>
     </div>
 
     <div class="cartoes">
       <article class="cartao kpi"><span class="rotulo">Entregas</span><b id="kpi-entregas">0</b><span class="nota">viagens registradas</span></article>
-      <article class="cartao kpi"><span class="rotulo">DistÃ¢ncia</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
-      <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bÃ´nus</span></article>
-      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veÃ­culos em operaÃ§Ã£o</span></article>
-      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na Ãºltima entrega</span></article>
+      <article class="cartao kpi"><span class="rotulo">Distância</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
+      <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bônus</span></article>
+      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veículos em operação</span></article>
+      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na última entrega</span></article>
     </div>
 
     <article class="cartao" id="viagem-ativa" hidden>
@@ -80,12 +80,12 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>DistÃ¢ncia por mÃªs</h2>
-        <span class="pilula">Ãºltimos 6 meses</span>
+        <h2>Distância por mês</h2>
+        <span class="pilula">últimos 6 meses</span>
       </div>
       <div id="grafico-meses" class="grafico"></div>
       <div class="mini-kpis">
-        <span>DistÃ¢ncia: <b id="gr-km">0 km</b></span>
+        <span>Distância: <b id="gr-km">0 km</b></span>
         <span>â€¢ Entregas: <b id="gr-entregas">0</b></span>
         <span>â€¢ ðŸ’° Moedas: <b id="gr-ganhos">0,00</b></span>
       </div>
@@ -108,7 +108,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>DistÃ¢ncia</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
+            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>Distância</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
           </thead>
           <tbody id="tabela-viagens"></tbody>
         </table>
@@ -123,8 +123,8 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>VeÃ­culos cadastrados</h2>
-        <button id="btn-add-veiculo" class="discreto" type="button">ï¼‹ Adicionar veÃ­culo</button>
+        <h2>Veículos cadastrados</h2>
+        <button id="btn-add-veiculo" class="discreto" type="button">＋ Adicionar veículo</button>
       </div>
 
       <form id="form-add-veiculo" class="grade-form" hidden>
@@ -140,23 +140,23 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
           <input id="veiculo-marca" type="text" required placeholder="Ex.: Scania R 2016">
         </div>
         <div>
-          <label for="veiculo-identificacao">IdentificaÃ§Ã£o / placa</label>
+          <label for="veiculo-identificacao">Identificação / placa</label>
           <input id="veiculo-identificacao" type="text" placeholder="Ex.: PR-001">
         </div>
         <div>
-          <label for="veiculo-odometro">OdÃ´metro (km)</label>
+          <label for="veiculo-odometro">Odômetro (km)</label>
           <input id="veiculo-odometro" type="number" min="0" step="1" placeholder="0">
         </div>
         <div>
-          <label for="veiculo-status">SituaÃ§Ã£o</label>
+          <label for="veiculo-status">Situação</label>
           <select id="veiculo-status">
-            <option value="Em operaÃ§Ã£o">Em operaÃ§Ã£o</option>
+            <option value="Em operação">Em operação</option>
             <option value="Na garagem">Na garagem</option>
-            <option value="ManutenÃ§Ã£o">ManutenÃ§Ã£o</option>
+            <option value="Manutenção">Manutenção</option>
           </select>
         </div>
         <div class="acoes-form">
-          <button class="principal" type="submit">Salvar veÃ­culo</button>
+          <button class="principal" type="submit">Salvar veículo</button>
         </div>
         <div class="acoes-form">
           <button id="btn-cancelar-veiculo" class="discreto" type="button">Cancelar</button>
@@ -166,12 +166,12 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>Jogo</th><th>VeÃ­culo</th><th>IdentificaÃ§Ã£o</th><th>OdÃ´metro</th><th>SituaÃ§Ã£o</th><th></th></tr>
+            <tr><th>Jogo</th><th>Veículo</th><th>Identificação</th><th>Odômetro</th><th>Situação</th><th></th></tr>
           </thead>
           <tbody id="tabela-frota"></tbody>
         </table>
       </div>
-      <p id="frota-vazio" class="vazio">Sua frota ainda estÃ¡ vazia.</p>
+      <p id="frota-vazio" class="vazio">Sua frota ainda está vazia.</p>
     </article>
   </section>
 
@@ -179,21 +179,21 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
   <section data-painel="ranking" hidden>
     <div class="cabecalho">
       <h1>Ranking</h1>
-      <p class="sub">DistÃ¢ncia total de cada motorista do OnixKM.</p>
+      <p class="sub">Distância total de cada motorista do OnixKM.</p>
     </div>
 
     <div class="cartoes">
-      <article class="cartao kpi"><span class="rotulo">Sua posiÃ§Ã£o</span><b id="rk-posicao">â€”</b><span class="nota">no ranking geral</span></article>
-      <article class="cartao kpi"><span class="rotulo">DivisÃ£o</span><b id="rk-divisao">Bronze</b><span class="nota">pela distÃ¢ncia</span></article>
-      <article class="cartao kpi"><span class="rotulo">DistÃ¢ncia</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
+      <article class="cartao kpi"><span class="rotulo">Sua posição</span><b id="rk-posicao">—</b><span class="nota">no ranking geral</span></article>
+      <article class="cartao kpi"><span class="rotulo">Divisão</span><b id="rk-divisao">Bronze</b><span class="nota">pela distância</span></article>
+      <article class="cartao kpi"><span class="rotulo">Distância</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
       <article class="cartao kpi"><span class="rotulo">Motoristas</span><b id="rk-total">0</b><span class="nota">no ranking</span></article>
     </div>
 
     <article class="cartao">
       <div class="barra-titulo">
-        <h2>ClassificaÃ§Ã£o</h2>
+        <h2>Classificação</h2>
         <select id="filtro-divisao" class="campo-curto">
-          <option value="todas">Todas as divisÃµes</option>
+          <option value="todas">Todas as divisões</option>
           <option value="Diamante">Diamante</option>
           <option value="Ouro">Ouro</option>
           <option value="Prata">Prata</option>
@@ -203,7 +203,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div class="tabela-rolagem">
         <table>
           <thead>
-            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>DivisÃ£o</th><th>Entregas</th><th>DistÃ¢ncia</th><th>ðŸ’° Moedas</th></tr>
+            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>Divisão</th><th>Entregas</th><th>Distância</th><th>💰 Moedas</th></tr>
           </thead>
           <tbody id="tabela-ranking"></tbody>
         </table>
@@ -216,23 +216,23 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
   <section data-painel="telemetria" hidden>
     <div class="cabecalho">
       <h1>Telemetria ao vivo</h1>
-      <p class="sub">Dados enviados pelo aplicativo local que lÃª o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
+      <p class="sub">Dados enviados pelo aplicativo local que lê o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
     </div>
 
     <div class="cartoes">
       <article class="cartao kpi"><span class="rotulo">Velocidade</span><b id="tel-velocidade">0 km/h</b><span class="nota">do jogo</span></article>
       <article class="cartao kpi"><span class="rotulo">RPM</span><b id="tel-rpm">0 rpm</b><span class="nota">motor</span></article>
-      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">â€”</b><span class="nota">cÃ¢mbio atual</span></article>
-      <article class="cartao kpi"><span class="rotulo">CombustÃ­vel</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
-      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhÃ£o</span></article>
-      <article class="cartao kpi"><span class="rotulo">PosiÃ§Ã£o</span><b id="tel-posicao">sem posiÃ§Ã£o</b><span class="nota">coordenadas</span></article>
+      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">—</b><span class="nota">câmbio atual</span></article>
+      <article class="cartao kpi"><span class="rotulo">Combustível</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
+      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhão</span></article>
+      <article class="cartao kpi"><span class="rotulo">Posição</span><b id="tel-posicao">sem posição</b><span class="nota">coordenadas</span></article>
     </div>
 
     <article class="cartao">
       <div class="barra-titulo"><h2>Amostras recentes</h2><span id="tel-hora" class="nota">aguardando</span></div>
       <div class="tabela-rolagem">
         <table>
-          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>CombustÃ­vel</th><th>Dano</th></tr></thead>
+          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>Combustível</th><th>Dano</th></tr></thead>
           <tbody id="tabela-telemetria"></tbody>
         </table>
       </div>
@@ -276,12 +276,12 @@ Como o ONIX KM é um programa novo e gratuito, o Chrome e o Windows ainda não c
           <button class="principal" type="submit">Salvar perfil</button>
         </div>
       </form>
-      <p class="dica">DivisÃ£o atual: <b id="perfil-divisao">Bronze</b></p>
+      <p class="dica">Divisão atual: <b id="perfil-divisao">Bronze</b></p>
     </article>
   </section>
 
 <section data-painel="config" hidden>
-  <div class="cabecalho"><h1>ConfiguraÃ§Ãµes</h1></div>
+  <div class="cabecalho"><h1>Configurações</h1></div>
   <article class="cartao">
     <form id="form-config" class="grade-form">
       <div>
@@ -295,9 +295,9 @@ Como o ONIX KM é um programa novo e gratuito, o Chrome e o Windows ainda não c
     </form>
     <p class="dica" id="config-status"></p>
   </article>
-</section><section class="painel" data-painel="missoes" hidden><h2>MissÃµes</h2><p>Em breve.</p></section>
+</section><section class="painel" data-painel="missoes" hidden><h2>Missões</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="loja" hidden><style>.loja-titulo{text-align:center;color:#f5d76e;font-size:34px;margin:6px 0 2px;text-shadow:0 0 18px rgba(212,175,55,.55)}.loja-sub{text-align:center;color:#cfd6e4;margin:0 0 20px}.loja-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}.loja-card{position:relative;background:linear-gradient(180deg,#141c33,#070b18);border:1px solid #d4af37;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 0 22px rgba(212,175,55,.18);transition:.25s}.loja-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(212,175,55,.38)}.loja-icone{width:118px;height:118px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:68px;background:radial-gradient(circle,#ffe9a8 0,#b8860b 42%,#2a1f05 72%);box-shadow:0 0 34px rgba(245,215,110,.65),inset 0 0 22px rgba(0,0,0,.45);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}.loja-card h3{color:#fff;margin:8px 0 6px;font-size:20px}.loja-desc{color:#aeb8cc;font-size:14px;min-height:38px;margin:0}.loja-preco{color:#f5d76e;font-size:28px;font-weight:bold;margin:12px 0}.loja-btn{width:100%;background:linear-gradient(180deg,#ffe9a8,#d4af37);color:#1a1405;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 16px rgba(212,175,55,.45)}.loja-btn:hover{filter:brightness(1.1)}.loja-selo{position:absolute;top:12px;right:-8px;background:#d4af37;color:#1a1405;font-size:12px;font-weight:bold;padding:5px 10px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.4)}.loja-icone img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}.loja-icone{width:175px;height:175px;background:radial-gradient(circle at 50% 35%,#fff3c4 0,#d4af37 34%,#6b4e08 62%,#120c02 78%);border:2px solid #f5d76e;box-shadow:0 0 42px rgba(245,215,110,.75),inset 0 -18px 28px rgba(0,0,0,.65)}.loja-icone img{width:152px;height:152px;filter:sepia(1) saturate(3.2) hue-rotate(2deg) brightness(1.18) contrast(1.12) drop-shadow(0 12px 14px rgba(0,0,0,.65))}.loja-card{background:linear-gradient(180deg,#1b2442,#05070f 70%);border:2px solid #d4af37}.loja-card h3{color:#ffe9a8;text-shadow:0 2px 10px rgba(212,175,55,.6)}.loja-icone{width:100%;height:195px;border-radius:14px;overflow:hidden;background:#000}.loja-icone img{width:100%;height:100%;object-fit:cover;filter:none}.loja-icone{height:225px}.loja-icone img{object-fit:contain}.loja-aviso{margin-top:22px;background:linear-gradient(90deg,#1a1405,#2a1f05,#1a1405);border:1px solid #d4af37;border-radius:14px;padding:18px;text-align:center;color:#ffe9a8;font-size:16px;box-shadow:0 0 20px rgba(212,175,55,.25)}</style><h2 class="loja-titulo">🛒 Loja Ônix</h2><p class="loja-sub">Itens de coleção para o seu perfil ou para o perfil da sua empresa.</p><div class="loja-grid"><div class="loja-card"><div class="loja-icone"><img src="https://builder.crownawards.com/StoreFront/ImageCompositionServlet?files=jsp/builderimages/BaseFiles/TRBESM.png,jsp/builderimages/Figurine/FITT03.png,jsp/builderimages/BaseColor/MA2X3BK1_TRBESM.png"></div><h3>Caminhão de Ouro</h3><p class="loja-desc">Um caminhão dourado brilhando na sua vitrine de apoio.</p><p class="loja-preco">R$ 4,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><div class="loja-icone"><img src="https://ootp.ai/wp-content/uploads/2024/08/crown_related_to_the_character_marcos.webp"></div><h3>Rei da Estrada</h3><p class="loja-desc">A coroa de quem manda nas estradas do ETS2 e do ATS.</p><p class="loja-preco">R$ 9,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><span class="loja-selo">⭐ MAIS TOP</span><div class="loja-icone"><img src="https://foto.wuestenigel.com/photos/preview/golden-trophy-on-black-background.webp"></div><h3>Lenda Ônix</h3><p class="loja-desc">O troféu máximo de quem apoia a ÔnixKM de verdade.</p><p class="loja-preco">R$ 14,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><div class="loja-icone"><img src="https://pngpix.com/images/file/golden-heart-vector-png-06132024-1jww3q6xv8spjc0o.jpg"></div><h3>Selo de Apoiador</h3><p class="loja-desc">Mostre todo mês que você ajuda a manter o site no ar.</p><p class="loja-preco">R$ 2,90</p><button class="loja-btn">◆ Comprar com Pix</button></div></div><p class="loja-aviso">💛 Esses valores serão usados para manter o site no ar e trazer melhorias para todos os motoristas. Obrigado pelo apoio!</p></section>
-<section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>DescriÃ§Ã£o</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasÃ£o</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
+<section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>Descrição</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasão</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
 <section class="painel" data-painel="suporte" hidden>
 <h2>Suporte</h2>
 <div style="position:relative;border-radius:16px;overflow:hidden;margin:16px 0;border:1px solid #2b3a55;">

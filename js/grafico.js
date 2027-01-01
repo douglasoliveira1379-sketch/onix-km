@@ -1,11 +1,11 @@
 ﻿// ============================================================
-// OnixKM - estatÃ­sticas e grÃ¡ficos do painel
+// OnixKM - estatísticas e gráficos do painel
 // ============================================================
 import { numero } from "./supabase.js?v=2";
 
 /**
- * Agrupa as viagens por mÃªs e devolve os Ãºltimos N meses,
- * jÃ¡ no formato que o grÃ¡fico usa.
+ * Agrupa as viagens por mês e devolve os últimos N meses,
+ * já no formato que o gráfico usa.
  */
 export function porMes(viagens, meses = 6) {
   const agora = new Date();
@@ -44,7 +44,7 @@ export function porMes(viagens, meses = 6) {
   return resultado;
 }
 
-/** Desenha as barras de distÃ¢ncia por mÃªs, em SVG, sem biblioteca externa. */
+/** Desenha as barras de distância por mês, em SVG, sem biblioteca externa. */
 export function desenharGrafico(viagens) {
   const caixa = document.getElementById("grafico-meses");
   if (!caixa) return;
@@ -85,7 +85,7 @@ export function desenharGrafico(viagens) {
 
   caixa.innerHTML =
     '<svg viewBox="0 0 ' + largura + " " + altura + '" width="100%" height="' + altura +
-    '" role="img" aria-label="DistÃ¢ncia percorrida por mÃªs">' +
+    '" role="img" aria-label="Distância percorrida por mês">' +
     '<line x1="16" y1="' + base + '" x2="' + (largura - 16) + '" y2="' + base +
     '" stroke="#2b3542" stroke-width="1"></line>' +
     barras +

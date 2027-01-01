@@ -10,7 +10,7 @@ document.addEventListener('click',e=>{
   const codigo=payloadPix(b.dataset.preco);
   const fundo=document.createElement('div');
   fundo.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:9999';
-  fundo.innerHTML='<div style="background:#fff;color:#000;padding:20px;border-radius:12px;text-align:center;max-width:320px"><h3>'+b.dataset.item+'</h3><p>R$ '+b.dataset.preco.replace('.',',')+'</p><img width="220" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(codigo)+'"><textarea readonly style="width:100%;height:60px">'+codigo+'</textarea><button id="copiarPix">Copiar cÃ³digo Pix</button> <button id="fecharPix">Fechar</button></div>';
+  fundo.innerHTML='<div style="background:#fff;color:#000;padding:20px;border-radius:12px;text-align:center;max-width:320px"><h3>'+b.dataset.item+'</h3><p>R$ '+b.dataset.preco.replace('.',',')+'</p><img width="220" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(codigo)+'"><textarea readonly style="width:100%;height:60px">'+codigo+'</textarea><button id="copiarPix">Copiar código Pix</button> <button id="fecharPix">Fechar</button></div>';
   document.body.appendChild(fundo);
   fundo.querySelector('#fecharPix').onclick=()=>fundo.remove();
   fundo.querySelector('#copiarPix').onclick=ev=>{navigator.clipboard.writeText(codigo);ev.target.textContent='Copiado!';};
