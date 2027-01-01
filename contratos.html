@@ -1,93 +1,65 @@
-﻿<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Onix KM - Contratos</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#071426;color:#fff;display:flex;min-height:100vh}
-.sidebar{width:220px;background:#0a1d38;padding:24px 16px;position:fixed;height:100vh}
-.logo{font-size:28px;font-weight:bold;margin-bottom:32px}
-.logo span{color:#f5b301}
-.menu a{display:block;color:#cbd5e1;text-decoration:none;padding:13px 14px;border-radius:10px;margin-bottom:6px}
-.menu a.ativo{background:#12325e;color:#fff}
-.main{margin-left:220px;padding:32px;width:calc(100% - 220px)}
-.sub{color:#94a3b8;margin:6px 0 24px}
-.card,.mini{background:#0d2242;border:1px solid #1e3a5f;border-radius:18px;padding:24px}
-.card{margin-bottom:28px}
-.topo{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.prazo{color:#fbbf24;font-weight:bold;margin-top:6px}
-.moedas{background:#3a2a05;color:#fbbf24;border:1px solid #f5b301;padding:10px 16px;border-radius:999px;font-weight:bold;height:fit-content}
-.carga{display:flex;align-items:center;gap:16px;background:#0a1d38;border-radius:14px;padding:14px;margin-bottom:12px}
-.carga img{width:86px;height:64px;object-fit:cover;border-radius:10px}
-.carga p,.mini p{color:#94a3b8;margin-top:4px;line-height:1.5}
-.progresso{margin-left:auto;text-align:right;font-weight:bold;min-width:110px}
-.barra{background:#1e3a5f;height:10px;border-radius:999px;overflow:hidden;margin-top:8px}
-.barra div{background:#22c55e;height:100%;width:50%}
-.geral{display:flex;justify-content:space-between}
-.ok{color:#22c55e}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:16px}
-.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
-.fotos img{width:100%;height:62px;object-fit:cover;border-radius:8px}
-.valor{color:#fbbf24!important;font-weight:bold;font-size:18px;margin:10px 0}
-button{width:100%;background:#f5b301;color:#111;border:0;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
-button:disabled{background:#22c55e;color:#fff}
-@media(max-width:760px){.sidebar{display:none}.main{margin:0;width:100%;padding:20px}}
-</style>
-</head>
-<body>
-<aside class="sidebar">
-<div class="logo">ONIX <span>KM</span></div>
-<nav class="menu">
-<a href="#">🏠 Início</a>
-<a href="#">🏆 Ranking</a>
-<a href="#">👛 Carteira</a>
-<a href="#" class="ativo">📄 Contratos</a>
-<a href="#">🚚 Viagens</a>
-</nav>
-</aside>
-<main class="main">
-<h1>Contratos</h1>
-<p class="sub">Complete as viagens dentro do prazo e ganhe moedas KM.</p>
-<section class="card">
-<div class="topo">
-<div><h2>Contrato Misto</h2><p class="prazo">⏰ Termina em 6 de janeiro às 23:59 · Faltam 5 dias</p></div>
-<div class="moedas">🪙 +3.500 KM ao finalizar</div>
-</div>
-<div class="carga"><img src="https://loremflickr.com/400/300/rice,sack"><div><h3>Arroz</h3><p>2 viagens de no mínimo 900 km</p></div><div class="progresso">1 de 2</div></div>
-<div class="carga"><img src="https://loremflickr.com/400/300/coffee,beans"><div><h3>Café</h3><p>2 viagens de no mínimo 900 km</p></div><div class="progresso">0 de 2</div></div>
-<div class="carga"><img src="https://loremflickr.com/400/300/sugar"><div><h3>Açúcar</h3><p>2 viagens de no mínimo 900 km</p></div><div class="progresso ok">2 de 2<br>✅ Concluído</div></div>
-<div class="geral"><span>Progresso geral: 3 de 6 viagens</span><strong>50%</strong></div>
-<div class="barra"><div></div></div>
-</section>
-<h2>Outros contratos mistos disponíveis</h2>
-<section class="grid">
-<article class="mini">
-<div class="fotos"><img src="https://loremflickr.com/300/200/soybean"><img src="https://loremflickr.com/300/200/corn"><img src="https://loremflickr.com/300/200/fertilizer"></div>
-<h3>Soja + Milho + Fertilizante</h3>
-<p>2 viagens de cada carga<br>Mínimo 900 km por viagem<br>Termina em 10 de janeiro</p>
-<p class="valor">🪙 +2.800 KM</p>
-<button onclick="aceitar(this)">Aceitar contrato</button>
-</article>
-<article class="mini">
-<div class="fotos"><img src="https://loremflickr.com/300/200/potato"><img src="https://loremflickr.com/300/200/onion"><img src="https://loremflickr.com/300/200/carrot"><img src="https://loremflickr.com/300/200/tomato"></div>
-<h3>Batata + Cebola + Cenoura + Tomate</h3>
-<p>2 viagens de cada carga<br>Mínimo 900 km por viagem<br>Termina em 12 de janeiro</p>
-<p class="valor">🪙 +4.200 KM</p>
-<button onclick="aceitar(this)">Aceitar contrato</button>
-</article>
-<article class="mini">
-<div class="fotos"><img src="https://loremflickr.com/300/200/milk"><img src="https://loremflickr.com/300/200/cheese"><img src="https://loremflickr.com/300/200/meat"></div>
-<h3>Leite + Queijo + Carne</h3>
-<p>2 viagens de cada carga<br>Mínimo 900 km por viagem<br>Termina em 8 de janeiro</p>
-<p class="valor">🪙 +3.100 KM</p>
-<button onclick="aceitar(this)">Aceitar contrato</button>
-</article>
-</section>
-</main>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contratos - Onix KM</title><style>
+*{margin:0;box-sizing:border-box;font-family:Arial}
+body{background:#0a1428;color:#fff;display:flex;min-height:100vh}
+.menu{width:230px;background:#0d1a33;padding:22px 16px}
+.logo{font-size:24px;font-weight:900}.logo span{color:#3b82f6}
+.menu h4{color:#64748b;font-size:11px;letter-spacing:2px;margin:20px 0 8px}
+.menu a{display:block;color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:9px}
+.menu a.ativo{background:#1d4ed8;color:#fff;font-weight:700}
+main{flex:1;padding:30px}h1{font-size:32px}.sub{color:#94a3b8;margin:6px 0 20px}
+.abas{display:flex;gap:10px;margin-bottom:20px}
+.aba{padding:11px 24px;border-radius:11px;border:1px solid #2a3a5f;background:#101c36;color:#cfe0ff;font-weight:700;cursor:pointer}
+.aba.ativa{background:#1d4ed8;color:#fff}
+.topo{display:flex;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.saldo{background:#101c36;border:1px solid #2a3a5f;border-radius:12px;padding:13px 20px;font-weight:700}
+.saldo span{color:#fbbf24}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{border-radius:18px;padding:20px;position:relative;border:2px solid}
+.bronze{background:linear-gradient(160deg,#3a2415,#17100b);border-color:#b45309}
+.prata{background:linear-gradient(160deg,#334155,#0f172a);border-color:#94a3b8}
+.ouro{background:linear-gradient(160deg,#451a03,#171006);border-color:#f59e0b}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:12px;margin:14px 0}
+.selo{position:absolute;top:16px;right:16px;background:#f59e0b;color:#000;font-size:11px;font-weight:900;padding:5px 11px;border-radius:20px}
+.preco{font-size:27px;font-weight:900;color:#fbbf24;margin:10px 0}
+.barra{background:#1e293b;border-radius:20px;height:13px;overflow:hidden;margin:8px 0}
+.barra div{height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;margin-top:14px;cursor:pointer}
+.ok{background:#16a34a;color:#fff}.lock{background:#334155;color:#94a3b8}
+@media(max-width:760px){.menu{display:none}}
+</style></head><body>
+<nav class="menu"><div class="logo">ONIX <span>KM</span></div>
+<h4>MOTORISTA</h4><a href="index.html">🏠 Painel</a><a href="#">🛣️ Viagens</a><a href="#">🎯 Missões</a><a href="#">👤 Perfil</a>
+<h4>EMPRESA</h4><a href="#">🚛 Frota</a><a href="#">⭐ ONIX OFICIAL</a><a href="#">🛒 Loja Onix</a><a class="ativo" href="contratos.html">📜 Contratos</a>
+<h4>CLASSIFICAÇÃO</h4><a href="#">🏆 Ranking</a><a href="#">📡 Telemetria</a>
+<h4>OUTRO</h4><a href="#">💰 Economia</a><a href="#">⬇️ Download</a><a href="#">⚙️ Configurações</a><a href="#">🆘 Suporte</a><a href="#">🛡️ Admin</a><a href="#">🚪 Sair</a></nav>
+<main><h1>📜 Contratos</h1><p class="sub">Compre sua licença e desbloqueie os contratos</p>
+<div class="abas"><button class="aba" onclick="alert('Compre uma licença primeiro!')">Meus Contratos</button>
+<button class="aba ativa">Loja de Licenças</button></div>
+<div class="topo"><div class="saldo">💰 Saldo: <span id="saldo"></span></div>
+<div class="saldo">🛣️ Total rodado: <span id="rodado"></span></div></div>
+<div class="grid" id="grid"></div></main>
 <script>
-function aceitar(b){b.textContent="✅ Contrato aceito";b.disabled=true;alert("Contrato aceito! Boa viagem 🚚");}
-</script>
-</body>
-</html>
+let saldoKM=18250,kmRodados=32450;
+const L=[
+{nome:'🥉 Licença Bronze',c:'bronze',preco:15000,km:10000,lib:'Contratos de 4 viagens',img:'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80'},
+{nome:'🥈 Licença Prata',c:'prata',preco:40000,km:50000,selo:'MAIS VENDIDA',lib:'Contratos mistos de 6 viagens',img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80'},
+{nome:'🥇 Licença Ouro',c:'ouro',preco:100000,km:150000,lib:'9 viagens + contratos relâmpago',img:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80'}];
+const f=n=>n.toLocaleString('pt-BR');
+function render(){
+saldo.textContent=f(saldoKM)+' KM';rodado.textContent=f(kmRodados)+' km';
+grid.innerHTML=L.map((l,i)=>{
+let falta=l.km-kmRodados,btn;
+if(falta>0)btn=`<button class="btn lock">🔒 Faltam ${f(falta)} km</button>`;
+else if(saldoKM<l.preco)btn=`<button class="btn lock">🔒 Faltam ${f(l.preco-saldoKM)} KM de saldo</button>`;
+else btn=`<button class="btn ok" onclick="comprar(${i})">Comprar licença</button>`;
+return `<div class="card ${l.c}">${l.selo?`<div class="selo">${l.selo}</div>`:''}
+<h3>${l.nome}</h3><img src="${l.img}"><p>${l.lib}</p>
+<div class="preco">🪙 ${f(l.preco)} KM</div>
+<small>${f(Math.min(kmRodados,l.km))} / ${f(l.km)} km rodados</small>
+<div class="barra"><div style="width:${Math.min(100,kmRodados/l.km*100)}%"></div></div>${btn}</div>`}).join('')}
+function comprar(i){let l=L[i];if(!confirm('Comprar '+l.nome+' por '+f(l.preco)+' KM?'))return;
+saldoKM-=l.preco;alert('🎉 '+l.nome+' ativa!');render()}
+render();
+</script></body></html>
