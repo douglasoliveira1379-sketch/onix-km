@@ -499,3 +499,4 @@ body:not(.pagina-auth){background:#0b1029 !important;background-image:none !impo
 .pix-box textarea{width:100%;height:70px;margin:12px 0}
 .pix-fechar{position:absolute;top:8px;right:12px;background:none;border:0;font-size:24px;cursor:pointer}
 .pix-copiar{background:#00a859;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:bold;cursor:pointer;width:100%}
+body:not(.pagina-auth) .conteudo{max-width:none!important;width:100%!important;margin:0!important;padding:20px!important}body:not(.pagina-auth) section[data-painel="contratos"]{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}body:not(.pagina-auth) section[data-painel="contratos"]~section[data-painel="contratos"]{display:none!important}body:not(.pagina-auth) section[data-painel="contratos"] iframe{width:100%!important;height:calc(100vh - 40px)!important;display:block!important;border:0!important}
