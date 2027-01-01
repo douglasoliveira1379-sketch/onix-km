@@ -1,4 +1,3 @@
-
 (function(){
  if(window.__oxTrava)return;window.__oxTrava=1;
  var orig=Storage.prototype.setItem;
@@ -18,7 +17,7 @@
   return orig.call(this,k,v);
  };
 })();
-﻿(function(){
+(function(){
 function hist(){try{return JSON.parse(localStorage.getItem('oxHistorico')||'[]')}catch(e){return[]}}
 function divs(){try{return JSON.parse(localStorage.getItem('onixDivisoes')||'[]')}catch(e){return[]}}
 function salvarDivs(d){localStorage.setItem('onixDivisoes',JSON.stringify(d))}
@@ -26,11 +25,22 @@ function norm(s){return (s||'').toString().toLowerCase().normalize('NFD').replac
 function moedas(t){return Math.round((Number(t.km_rodado)||0)*0.4+25+(Number(t.dano||0)===0?25:0))}
 function viagens(){try{return estado.viagens||[]}catch(e){return[]}}
 function ganhos(){return viagens().reduce(function(s,t){return s+moedas(t)},0)}
-function saldo(){return ganhos()-hist().reduce(function(s,h){return s+h.valor},0)}
+function saldo(){return ganhos()-hist().reduce(function(s,h){return s+h.valor},0)+(window.__oxExtratoDB||0)}
 function registrar(nome,valor){
  var h=hist();h.push({nome:nome,valor:valor,data:new Date().toISOString().slice(0,10)});
  localStorage.setItem('oxHistorico',JSON.stringify(h));desenhar();
 }
+async function carregarExtratoDB(){
+ try{
+  if(!window.sb)return;
+  var s=await sb.auth.getSession();
+  if(!s.data.session)return;
+  var r=await sb.from('motorista_extrato').select('*').eq('user_id',s.data.session.user.id).order('criado_em',{ascending:false});
+  window.__oxExtratoItens=r.data||[];
+  window.__oxExtratoDB=(r.data||[]).reduce(function(a,e){return a+Number(e.valor||0)},0);
+ }catch(e){}
+}
+setInterval(carregarExtratoDB,5000);carregarExtratoDB();
 function instalar(){if(window.__oxWrap||!window.ox4Novo||!window.ox4Aceitar)return;window.__oxWrap=true;
 var comprarOriginal=window.ox4Novo;
 if(comprarOriginal)window.ox4Novo=function(i){
@@ -91,8 +101,6 @@ function atualizarTarefas(d){
  return d;
 }
 function desenhar(){
-
-
  if(!document.getElementById('ox-estilo')){
   var st=document.createElement('style');st.id='ox-estilo';
   st.textContent='.ox-minhas,.ox-minhas tbody{display:block!important;width:100%!important}.ox-minhas thead{display:none!important}.ox-minhas tr{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(10,25,60,.85);border:1px solid #2b6cb0;border-radius:12px;padding:12px;margin-bottom:10px}.ox-minhas td{display:block!important;border:none!important;white-space:normal!important}.ox-minhas td button{margin:2px!important}';
@@ -118,7 +126,6 @@ function desenhar(){
  localStorage.setItem('oxContratoBackup',JSON.stringify(backups));
  var restaurou=false;
  backups.forEach(function(b){
-  
   var div=dd.filter(function(x){return x.tipo===b.tipo})[0];
   if(div&&div.contrato!==b.contrato){Object.assign(div,b);restaurou=true}
  });
@@ -134,6 +141,7 @@ function desenhar(){
  if(box){
   var itens=viagens().map(function(t){return{nome:'Viagem '+(t.origem||'')+' → '+(t.destino||'')+' ('+(t.carga||'')+')',valor:moedas(t),data:(t.data_entrega||'').slice(0,10)}})
    .concat(hist().map(function(h){return{nome:h.nome,valor:-h.valor,data:h.data}}))
+   .concat((window.__oxExtratoItens||[]).map(function(e){return{nome:e.descricao+(e.antes!=null?' (antes '+Number(e.antes).toLocaleString('pt-BR')+' → restou '+Number(e.depois).toLocaleString('pt-BR')+')':''),valor:e.valor,data:(e.criado_em||'').slice(0,10)}}))
    .sort(function(a,b){return String(b.data).localeCompare(String(a.data))});
   box.innerHTML='<b>Histórico</b>'+(itens.length?itens.map(function(i){
    return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #333"><span>'+i.nome+'<br><small>'+i.data+'</small></span><b style="color:'+(i.valor>=0?'#4ade80':'#f87171')+'">'+(i.valor>=0?'+':'')+i.valor.toLocaleString('pt-BR')+'</b></div>';
