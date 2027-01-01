@@ -3,7 +3,6 @@
 <title>Contratos - Onix KM</title><style>
 *{margin:0;box-sizing:border-box;font-family:Arial}
 body{background:#0a1428;color:#fff;min-height:100vh}
-.menu{display:none}
 main{width:100%;padding:40px 48px}
 h1{font-size:44px}.sub{color:#94a3b8;margin:8px 0 24px;font-size:19px}
 .abas{display:flex;gap:12px;margin-bottom:24px}
@@ -17,8 +16,7 @@ h1{font-size:44px}.sub{color:#94a3b8;margin:8px 0 24px;font-size:19px}
 .bronze{background:linear-gradient(160deg,#3a2415,#17100b);border-color:#b45309}
 .prata{background:linear-gradient(160deg,#334155,#0f172a);border-color:#94a3b8}
 .ouro{background:linear-gradient(160deg,#451a03,#171006);border-color:#f59e0b}
-.card h3{font-size:25px}
-.card p{font-size:18px;color:#e2e8f0}
+.card h3{font-size:25px}.card p{font-size:18px;color:#e2e8f0}
 .card img{width:100%;height:220px;object-fit:cover;border-radius:14px;margin:16px 0}
 .selo{position:absolute;top:18px;right:18px;background:#f59e0b;color:#000;font-size:12px;font-weight:900;padding:6px 12px;border-radius:20px}
 .preco{font-size:36px;font-weight:900;color:#fbbf24;margin:12px 0;white-space:nowrap}
@@ -27,34 +25,60 @@ h1{font-size:44px}.sub{color:#94a3b8;margin:8px 0 24px;font-size:19px}
 .barra div{height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
 .btn{width:100%;padding:17px;border:0;border-radius:12px;font-weight:900;margin-top:16px;cursor:pointer;font-size:17px}
 .ok{background:#16a34a;color:#fff}.lock{background:#334155;color:#94a3b8}
+.ativa-btn{background:#1d4ed8;color:#fff}
+.contrato{background:#101c36;border:1px solid #2a3a5f;border-radius:18px;padding:26px;margin-bottom:22px}
+.contrato h3{font-size:24px;margin-bottom:14px}
+.viagem{display:flex;justify-content:space-between;gap:14px;background:#0a1428;border:1px solid #22345c;border-radius:12px;padding:15px 18px;margin-bottom:10px;font-size:17px;flex-wrap:wrap}
+.viagem b{color:#fbbf24}
+.vazio{color:#94a3b8;font-size:19px;background:#101c36;border:1px dashed #2a3a5f;border-radius:16px;padding:34px;text-align:center}
 @media(max-width:900px){.grid{grid-template-columns:1fr}main{padding:24px}}
 </style></head><body>
 <main><h1>📜 Contratos</h1><p class="sub">Compre sua licença e desbloqueie os contratos</p>
-<div class="abas"><button class="aba" onclick="alert('Compre uma licença primeiro!')">Meus Contratos</button>
-<button class="aba ativa">Loja de Licenças</button></div>
+<div class="abas"><button class="aba" id="aba-meus" onclick="mostrar('meus')">Meus Contratos</button>
+<button class="aba ativa" id="aba-loja" onclick="mostrar('loja')">Loja de Licenças</button></div>
 <div class="topo"><div class="saldo">💰 Saldo: <span id="saldo"></span></div>
 <div class="saldo">🛣️ Total rodado: <span id="rodado"></span></div></div>
-<div class="grid" id="grid"></div></main>
+<div id="view-loja"><div class="grid" id="grid"></div></div>
+<div id="view-meus" hidden><div id="meus"></div></div></main>
 <script>
-let saldoKM=18250,kmRodados=32450;
+let kmRodados=32450;
+let salvo=JSON.parse(localStorage.getItem('onixContratos')||'null');
+let saldoKM=salvo?salvo.saldoKM:18250;
+let minhas=salvo?salvo.minhas:[];
 const L=[
-{nome:'🥉 Licença Bronze',c:'bronze',preco:15000,km:10000,lib:'Contratos de 4 viagens',img:'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80'},
-{nome:'🥈 Licença Prata',c:'prata',preco:40000,km:50000,selo:'MAIS VENDIDA',lib:'Contratos mistos de 6 viagens',img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80'},
-{nome:'🥇 Licença Ouro',c:'ouro',preco:100000,km:150000,lib:'9 viagens + contratos relâmpago',img:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80'}];
+{nome:'🥉 Licença Bronze',c:'bronze',preco:15000,km:10000,viagens:4,lib:'Contratos de 4 viagens',img:'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80'},
+{nome:'🥈 Licença Prata',c:'prata',preco:40000,km:50000,viagens:6,selo:'MAIS VENDIDA',lib:'Contratos mistos de 6 viagens',img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80'},
+{nome:'🥇 Licença Ouro',c:'ouro',preco:100000,km:150000,viagens:9,lib:'9 viagens + contratos relâmpago',img:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80'}];
+const ROTAS=[['Berlin','Hamburg',289],['Paris','Lyon',465],['München','Wien',434],['Praha','Berlin',349],['Milano','Zürich',279],['Amsterdam','Bruxelles',210],['Warszawa','Praha',555],['Frankfurt','Köln',193],['Salzburg','Linz',132]];
 const f=n=>n.toLocaleString('pt-BR');
+function salvar(){localStorage.setItem('onixContratos',JSON.stringify({saldoKM:saldoKM,minhas:minhas}))}
+function mostrar(v){
+document.getElementById('view-loja').hidden=v!=='loja';
+document.getElementById('view-meus').hidden=v!=='meus';
+document.getElementById('aba-loja').classList.toggle('ativa',v==='loja');
+document.getElementById('aba-meus').classList.toggle('ativa',v==='meus');
+render();
+}
 function render(){
 saldo.textContent=f(saldoKM)+' KM';rodado.textContent=f(kmRodados)+' km';
 grid.innerHTML=L.map((l,i)=>{
 let falta=l.km-kmRodados,btn;
-if(falta>0)btn=`<button class="btn lock">🔒 Faltam ${f(falta)} km</button>`;
+if(minhas.includes(i))btn='<button class="btn ativa-btn">✅ Licença ativa</button>';
+else if(falta>0)btn=`<button class="btn lock">🔒 Faltam ${f(falta)} km</button>`;
 else if(saldoKM<l.preco)btn=`<button class="btn lock">🔒 Faltam ${f(l.preco-saldoKM)} KM de saldo</button>`;
 else btn=`<button class="btn ok" onclick="comprar(${i})">Comprar licença</button>`;
 return `<div class="card ${l.c}">${l.selo?`<div class="selo">${l.selo}</div>`:''}
 <h3>${l.nome}</h3><img src="${l.img}"><p>${l.lib}</p>
 <div class="preco">🪙 ${f(l.preco)} KM</div>
 <small>${f(Math.min(kmRodados,l.km))} / ${f(l.km)} km rodados</small>
-<div class="barra"><div style="width:${Math.min(100,kmRodados/l.km*100)}%"></div></div>${btn}</div>`}).join('')}
+<div class="barra"><div style="width:${Math.min(100,kmRodados/l.km*100)}%"></div></div>${btn}</div>`}).join('');
+if(!minhas.length){meus.innerHTML='<div class="vazio">Você ainda não tem licença. Compre uma na Loja de Licenças 👆</div>';return;}
+meus.innerHTML=minhas.map(i=>{let l=L[i];
+let viagens=ROTAS.slice(0,l.viagens).map((r,j)=>
+`<div class="viagem"><span>🚛 Viagem ${j+1}: ${r[0]} → ${r[1]}</span><span>${r[2]} km</span><b>🪙 ${f(r[2]*3)} KM</b></div>`).join('');
+return `<div class="contrato"><h3>${l.nome} <span style="color:#4ade80">✅ ativa</span></h3>${viagens}</div>`}).join('');
+}
 function comprar(i){let l=L[i];if(!confirm('Comprar '+l.nome+' por '+f(l.preco)+' KM?'))return;
-saldoKM-=l.preco;alert('🎉 '+l.nome+' ativa!');render()}
+saldoKM-=l.preco;minhas.push(i);salvar();alert('🎉 '+l.nome+' ativa! Veja em Meus Contratos.');mostrar('meus');}
 render();
 </script></body></html>
