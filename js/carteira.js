@@ -27,7 +27,7 @@ function viagens(){try{return estado.viagens||[]}catch(e){return[]}}
 function ganhos(){return viagens().reduce(function(s,t){return s+moedas(t)},0)}
 function saldo(){return ganhos()-hist().reduce(function(s,h){return s+h.valor},0)+(window.__oxExtratoDB||0)}
 function registrar(nome,valor){
- var h=hist();h.push({nome:nome,valor:valor,data:new Date().toISOString().slice(0,10)});
+ var h=hist();h.push({nome:nome,valor:valor,data:new Date().toISOString().substring(0,10)});
  localStorage.setItem('oxHistorico',JSON.stringify(h));desenhar();
 }
 async function carregarExtratoDB(){
@@ -89,7 +89,7 @@ if(aceitarOriginal)window.ox4Aceitar=function(i,j){
   d[i].fim=new Date(ini.getTime()+10*86400000).toISOString();
   d[i].status='ativo';d[i].tarefasFeitas=[];d[i].bonusPago=false;
   salvarDivs(d);
-  alert('Contrato ATIVO por 10 dias. Termina em '+d[i].fim.slice(0,10));
+  alert('Contrato ATIVO por 10 dias. Termina em '+d[i].fim.substring(0,10));
  }
  location.reload();
 };
@@ -178,13 +178,11 @@ function desenhar(){
   el.parentNode.parentNode.appendChild(box);
  }
  if(box){
-    var itens=viagens().map(function(t){return{nome:'Viagem '+(t.origem||'')+' → '+(t.destino||''),valor:moedas(t),data:(t.data_entrega||'').slice(0,10)}});
-  itens=itens.concat(hist().map(function(h){return{nome:h.nome,valor:-h.valor,data:h.data}}));
-  itens=itens.concat((window.__oxExtratoItens||[]).map(function(e){return{nome:e.descricao,valor:e.valor,data:(e.criado_em||'').slice(0,10)}}));
-  itens.sort(function(a,b){return String(b.data).localeCompare(String(a.data))});
-  box.innerHTML='<b>Histórico</b>'+(itens.length?itens.map(function(i){
-   return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #333"><span>'+i.nome+'<br><small>'+i.data+'</small></span><b style="color:'+(i.valor>=0?'#4ade80':'#f87171')+'">'+(i.valor>=0?'+':'')+i.valor.toLocaleString('pt-BR')+'</b></div>';
-  }).join(''):'<div>Nada ainda</div>');
+  var linhas=[];
+  viagens().forEach(function(t){linhas.push('Viagem '+(t.origem||'')+' → '+(t.destino||'')+' : +'+moedas(t).toLocaleString('pt-BR'))});
+  hist().forEach(function(h){linhas.push(h.nome+' : -'+h.valor.toLocaleString('pt-BR'))});
+  (window.__oxExtratoItens||[]).forEach(function(e){linhas.push(e.descricao+' : '+(e.valor>=0?'+':'')+Number(e.valor).toLocaleString('pt-BR'))});
+  box.innerHTML='<b>Histórico</b>'+(linhas.length?linhas.map(function(l){return '<div style="padding:6px 0;border-bottom:1px solid #333">'+l+'</div>'}).join(''):'<div>Nada ainda</div>');
  }
  var d=atualizarTarefas(divs());
  var ativos=d.filter(function(div){return div.contrato&&div.contrato!=='-'});
