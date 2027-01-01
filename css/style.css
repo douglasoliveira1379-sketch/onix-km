@@ -359,23 +359,23 @@ body:not(.pagina-auth) input,body:not(.pagina-auth) select,body:not(.pagina-auth
 /* GRUPOS */
 body:not(.pagina-auth) .grupo-aba{color:#7f8fc9;font-size:11px;font-weight:700;letter-spacing:.14em;margin:16px 10px 4px}
 body:not(.pagina-auth) .grupo-aba:first-child{margin-top:2px}
-body:not(.pagina-auth) .aba[data-aba="painel"]::before{content:"📊"}
-body:not(.pagina-auth) .aba[data-aba="viagens"]::before{content:""}
-body:not(.pagina-auth) .aba[data-aba="missoes"]::before{content:"🎯"}
-body:not(.pagina-auth) .aba[data-aba="perfil"]::before{content:"👤"}
-body:not(.pagina-auth) .aba[data-aba="frota"]::before{content:"🚚"}
-body:not(.pagina-auth) .aba[data-aba="empresa"]::before{content:""}
-body:not(.pagina-auth) .aba[data-aba="loja"]::before{content:"🛒"}
-body:not(.pagina-auth) .aba[data-aba="ranking"]::before{content:""}
-body:not(.pagina-auth) .aba[data-aba="telemetria"]::before{content:"📡"}
-body:not(.pagina-auth) .aba[data-aba="download"]::before{content:"â¬‡ï¸"}
-body:not(.pagina-auth) .aba[data-aba="config"]::before{content:"âš™ï¸"}
-body:not(.pagina-auth) .aba[data-aba="suporte"]::before{content:"🎧"}
-body:not(.pagina-auth) .aba[data-aba="admin"]::before{content:""}
+body:not(.pagina-auth) .aba[data-aba="painel"]::before{content:"\1F4CA "}
+body:not(.pagina-auth) .aba[data-aba="viagens"]::before{content:"\1F9ED "}
+body:not(.pagina-auth) .aba[data-aba="missoes"]::before{content:"\1F3AF "}
+body:not(.pagina-auth) .aba[data-aba="perfil"]::before{content:"\1F464 "}
+body:not(.pagina-auth) .aba[data-aba="frota"]::before{content:"\1F69A "}
+body:not(.pagina-auth) .aba[data-aba="empresa"]::before{content:"\1F3E2 "}
+body:not(.pagina-auth) .aba[data-aba="loja"]::before{content:"\1F6D2 "}
+body:not(.pagina-auth) .aba[data-aba="ranking"]::before{content:"\1F3C6 "}
+body:not(.pagina-auth) .aba[data-aba="telemetria"]::before{content:"\1F4E1 "}
+body:not(.pagina-auth) .aba[data-aba="download"]::before{content:"\2B07\FE0F "}
+body:not(.pagina-auth) .aba[data-aba="config"]::before{content:"\2699\FE0F "}
+body:not(.pagina-auth) .aba[data-aba="suporte"]::before{content:"\1F3A7 "}
+body:not(.pagina-auth) .aba[data-aba="admin"]::before{content:"\1F6E1\FE0F "}
 
 /* GRUPOS ICONES */
 body:not(.pagina-auth) .aba[data-aba="painel"]::before{content:"\1F4CA "}
-body:not(.pagina-auth) .aba[data-aba="viagens"]::before{content:"\1F6E3\FE0F "}
+body:not(.pagina-auth) .aba[data-aba="viagens"]::before{content:"\1F9ED "}
 body:not(.pagina-auth) .aba[data-aba="missoes"]::before{content:"\1F3AF "}
 body:not(.pagina-auth) .aba[data-aba="perfil"]::before{content:"\1F464 "}
 body:not(.pagina-auth) .aba[data-aba="frota"]::before{content:"\1F69A "}
@@ -405,7 +405,7 @@ body:not(.pagina-auth) .moeda-icone{display:inline-flex;align-items:center;justi
 
 /* ECONOMIA */
 body:not(.pagina-auth) .aba-economia{color:#ffd54f!important;font-weight:700}
-body:not(.pagina-auth) .aba[data-aba="economia"]::before{content:"O";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe082,#ffb300 70%);color:#7a5200;font-size:11px;font-weight:900;box-shadow:inset 0 0 0 2px rgba(122,82,0,.35)}
+body:not(.pagina-auth) .aba[data-aba="economia"]::before{content:"\1F4B0 ";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe082,#ffb300 70%);color:#7a5200;font-size:11px;font-weight:900;box-shadow:inset 0 0 0 2px rgba(122,82,0,.35)}
 body:not(.pagina-auth) .selo-novo{margin-left:auto;background:#ffc107;color:#4a3200;font-size:9px;font-weight:900;border-radius:999px;padding:2px 7px;letter-spacing:.06em}
 body:not(.pagina-auth) .eco-topo{display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,rgba(255,193,7,.14),rgba(255,152,0,.05));border:1px solid rgba(255,193,7,.35);border-radius:18px;padding:26px;margin:14px 0 18px}
 body:not(.pagina-auth) .moeda-grande{display:flex;align-items:center;justify-content:center;width:104px;height:104px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff3c4,#ffd54f 45%,#ffb300 78%,#e08e00);color:#8a5a00;font-size:46px;font-weight:900;box-shadow:inset 0 0 0 6px rgba(138,90,0,.35),inset 0 0 0 12px rgba(255,255,255,.18),0 10px 28px rgba(255,179,0,.35)}
@@ -500,3 +500,5 @@ body:not(.pagina-auth){background:#0b1029 !important;background-image:none !impo
 .pix-fechar{position:absolute;top:8px;right:12px;background:none;border:0;font-size:24px;cursor:pointer}
 .pix-copiar{background:#00a859;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:bold;cursor:pointer;width:100%}
 body:not(.pagina-auth) .conteudo{max-width:none!important;width:100%!important;margin:0!important;padding:20px!important}body:not(.pagina-auth) section[data-painel="contratos"]{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}body:not(.pagina-auth) section[data-painel="contratos"]~section[data-painel="contratos"]{display:none!important}body:not(.pagina-auth) section[data-painel="contratos"] iframe{width:100%!important;height:calc(100vh - 40px)!important;display:block!important;border:0!important}
+body:not(.pagina-auth) .aba[data-aba="contratos"]::before{content:"\1F4C4 " !important}
+body:not(.pagina-auth) .aba[data-aba="economia"]::before{content:"\1F4B0 " !important}
