@@ -178,10 +178,10 @@ function desenhar(){
   el.parentNode.parentNode.appendChild(box);
  }
  if(box){
-  var itens=viagens().map(function(t){return{nome:'Viagem '+(t.origem||'')+' → '+(t.destino||'')+' ('+(t.carga||'')+')',valor:moedas(t),data:(t.data_entrega||'').slice(0,[STRIPPED]
-   .concat(hist().map(function(h){return{nome:h.nome,valor:-h.valor,data:h.data}}))
-   .concat((window.__oxExtratoItens||[]).map(function(e){return{nome:e.descricao+(e.antes!=null?' (antes '+Number(e.antes).toLocaleString('pt-BR')+' → restou '+Number(e.depois).toLocaleString('pt-BR')+')':''),valor:e.valor,data:(e.criado_em||'').slice(0,[STRIPPED]
-   .sort(function(a,b){return String(b.data).localeCompare(String(a.data))});
+    var itens=viagens().map(function(t){return{nome:'Viagem '+(t.origem||'')+' → '+(t.destino||''),valor:moedas(t),data:(t.data_entrega||'').slice(0,10)}});
+  itens=itens.concat(hist().map(function(h){return{nome:h.nome,valor:-h.valor,data:h.data}}));
+  itens=itens.concat((window.__oxExtratoItens||[]).map(function(e){return{nome:e.descricao,valor:e.valor,data:(e.criado_em||'').slice(0,10)}}));
+  itens.sort(function(a,b){return String(b.data).localeCompare(String(a.data))});
   box.innerHTML='<b>Histórico</b>'+(itens.length?itens.map(function(i){
    return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #333"><span>'+i.nome+'<br><small>'+i.data+'</small></span><b style="color:'+(i.valor>=0?'#4ade80':'#f87171')+'">'+(i.valor>=0?'+':'')+i.valor.toLocaleString('pt-BR')+'</b></div>';
   }).join(''):'<div>Nada ainda</div>');
