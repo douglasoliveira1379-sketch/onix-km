@@ -84,7 +84,7 @@ h1{font-size:34px;margin-bottom:6px}
 </main>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>const DIVISOES=[{id:'bronze',nome:'🥉 Bronze',preco:5000,km:10000,img:'img/licenca-bronze.png',desc:'📄 Contratos regionais de carga seca. Ideal pra começar na empresa.'},
+<script>const sb=supabase.createClient('https://pejpszvytdngytammsxj.supabase.co','sb_publishable_rcx13oaijoSEAuWKrnJrXg_mRia_gHQ');const DIVISOES=[{id:'bronze',nome:'🥉 Bronze',preco:5000,km:10000,img:'img/licenca-bronze.png',desc:'📄 Contratos regionais de carga seca. Ideal pra começar na empresa.'},
 {id:'prata',nome:'🥈 Prata',preco:15000,km:50000,img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80',desc:'Rotas internacionais e cargas refrigeradas.'},
 {id:'ouro',nome:'🥇 Ouro',preco:40000,km:150000,img:'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800&q=80',desc:'Cargas de alto valor e rotas longas pela Europa.'},
 {id:'platina',nome:'💎 Platina',preco:80000,km:300000,img:'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80',desc:'Contratos internacionais pela Europa toda.'},
