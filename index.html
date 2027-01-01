@@ -242,26 +242,25 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
  <!-- ================= PERFIL ================= -->
  <section data-painel="download" hidden>
- <div class="cartao">
-  <h2>Baixar o OnixKM</h2>
-  <p>Programa de telemetria para ETS2 e ATS. Baixe, extraia o ZIP e siga os passos.</p>
-  <p><a class="botao" href="downloads/OnixKM.zip" download style="display:inline-block;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:18px">Baixar OnixKM.zip (11 MB)</a><p style="color:#16a34a;font-weight:bold;margin-top:10px">🔄 Atualizado em 01/01/2027 - agora com aviso de voz ao carregar e entregar, ETS2 e ATS</p>
-<div style="background:#fff3cd;border:1px solid #ffecb5;color:#664d03;padding:14px 16px;border-radius:10px;margin:16px 0;font-size:15px;line-height:1.5;text-align:left;">
-<strong>⚠️ Aviso do navegador é normal, pode baixar sem medo!</strong><br>
-Como o ONIX KM é um programa novo e gratuito, o Chrome e o Windows ainda não conhecem ele, por isso podem mostrar um aviso de segurança. Isso <strong>não quer dizer que tem vírus</strong>.<br><br>
+<div class="cartao">
+<h2>Baixar o OnixKM</h2>
+<p>Programa de telemetria para ETS2 e ATS. Baixe o instalador e siga os passos, ele faz tudo sozinho.</p>
+<p><a class="botao" href="downloads/Instalar_OnixTelemetria.exe" download style="display:inline-block;padding:14px 28px;border-radius:999px;background:#2563eb;color:#fff;font-weight:bold;text-decoration:none">Baixar instalador</a></p>
+<div style="background:#fff3cd;border:1px solid #ffecb5;color:#664d03;padding:14px 16px;border-radius:10px;margin:16px 0">
+<strong>Aviso do navegador é normal, pode baixar sem medo!</strong><br>
+Como o ONIX KM é um programa novo e gratuito, o Chrome e o Windows ainda não conhecem ele, por isso podem mostrar um aviso de segurança.<br>
 <strong>Se o Chrome bloquear o download:</strong> clique na setinha ao lado do arquivo baixado e depois em <strong>"Manter"</strong>.<br>
-<strong>Se o Windows mostrar a tela azul ao abrir:</strong> clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar mesmo assim"</strong>.
-</div></p>
-  <ol>
-<li>Extraia o ZIP.</li>
-<li>Copie <b>scs-telemetry.dll</b> para a pasta <b>bin\win_x64\plugins</b> de <b>cada jogo</b> que for usar, ETS2 e ATS (crie a pasta plugins se não existir).</li>
-<li>Abra o <b>OnixTelemetria.exe</b>, digite seu código da aba Perfil e clique em Conectar. Se o Windows avisar, clique em Mais informações e Executar assim mesmo.</li>
+<strong>Se o Windows mostrar a tela azul ao abrir:</strong> clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar assim mesmo"</strong>.
+</div>
+<ol>
+<li>Baixe e abra o <b>Instalar_OnixTelemetria.exe</b>.</li>
+<li>Siga o instalador até o fim. Ele já instala o programa e o plugin nos jogos, não precisa copiar nada na mão.</li>
+<li>Abra o <b>OnixTelemetria</b>, digite seu código da aba Perfil e clique em Conectar.</li>
 <li>Deixe o programa aberto e abra o jogo. Se ele perguntar se permite o SDK, aceite.</li>
-<li>Pronto: ao engatar a carga uma voz avisa <b>Caminhão carregado</b>, e ao entregar avisa <b>Carga entregue</b>. Não feche o programa durante a viagem!</li>
-  </ol>
- </div>
-</section>
-<section data-painel="perfil" hidden>
+<li>Pronto: ao engatar a carga uma voz avisa <b>Caminhão carregado</b>, e ao entregar avisa <b>Carga entregue</b>. Não feche o programa enquanto joga.</li>
+</ol>
+</div>
+</section>section data-painel="perfil" hidden>
   <div class="cabecalho"><h1>Perfil do motorista</h1></div>
   <article class="cartao">
    <form id="form-perfil" class="grade-form">
@@ -528,7 +527,6 @@ var tent=setInterval(function(){
 setTimeout(function(){clearInterval(tent);},20000);
 })();
 </script>
-
 
 
 
