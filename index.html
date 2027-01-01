@@ -40,261 +40,261 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 <body>
 
 <header class="topo">
-  <div class="marca">
-    <img src="img/logo-onix.jpg" alt="Onix KM" style="width:88px;height:88px;object-fit:cover;border-radius:12px">
-    <div>
-      
-      <small>Diário de bordo ETS2 &amp; ATS</small>
-    </div>
+ <div class="marca">
+  <img src="img/logo-onix.jpg" alt="Onix KM" style="width:88px;height:88px;object-fit:cover;border-radius:12px">
+  <div>
+   
+   <small>Diário de bordo ETS2 &amp; ATS</small>
   </div>
-  <div class="topo-direita">
-    <span class="pilula"><span class="ponto"></span><span id="email-motorista">-</span></span>
-    
-  </div>
+ </div>
+ <div class="topo-direita">
+  <span class="pilula"><span class="ponto"></span><span id="email-motorista">-</span></span>
+  
+ </div>
 </header>
 
 <nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">Missões</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><button class="aba" data-aba="contratos">📄 Contratos</button><div class="grupo-aba">CLASSIFICAÇÃO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">Configurações</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
 
 <main class="conteudo">
 
-  <!-- ================= PAINEL ================= -->
-  <section data-painel="painel">
-    <div class="cabecalho">
-      <h1 id="saudacao">Olá, motorista!</h1>
-      <p class="sub">Acompanhe suas entregas no Euro Truck Simulator 2 e no American Truck Simulator.</p>
+ <!-- ================= PAINEL ================= -->
+ <section data-painel="painel">
+  <div class="cabecalho">
+   <h1 id="saudacao">Olá, motorista!</h1>
+   <p class="sub">Acompanhe suas entregas no Euro Truck Simulator 2 e no American Truck Simulator.</p>
+  </div>
+
+  <div class="cartoes">
+   <article class="cartao kpi"><span class="rotulo">Entregas</span><b id="kpi-entregas">0</b><span class="nota">viagens registradas</span></article>
+   <article class="cartao kpi"><span class="rotulo">Distância</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
+   <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bônus</span></article>
+   <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veículos em operação</span></article>
+   <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na última entrega</span></article>
+  </div>
+
+  <article class="cartao" id="viagem-ativa" hidden>
+   <div class="barra-titulo"><h2>Viagem ativa</h2><span class="pilula"><span class="ponto"></span>ao vivo</span></div>
+   <div id="viagem-ativa-texto" class="ativo-texto"></div>
+   <div class="progresso"><div id="viagem-ativa-barra" class="progresso-barra"></div></div>
+  </article>
+
+  <article class="cartao">
+   <div class="barra-titulo">
+    <h2>Distância por mês</h2>
+    <span class="pilula">últimos 6 meses</span>
+   </div>
+   <div id="grafico-meses" class="grafico"></div>
+   <div class="mini-kpis">
+    <span>Distância: <b id="gr-km">0 km</b></span>
+    <span>• Entregas: <b id="gr-entregas">0</b></span>
+    <span>• 💰 Moedas: <b id="gr-ganhos">0,00</b></span>
+   </div>
+  </article>
+
+ </section>
+
+ <!-- ================= VIAGENS ================= -->
+ <section data-painel="viagens" hidden>
+  <div class="cabecalho"><h1>Histórico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">💰</span><span class="cv-titulo">Moedas no mês</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">📊</span><span class="cv-titulo">Média por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo"></span><span class="cv-titulo">Viagens no mês</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
+  <article class="cartao">
+   <div class="barra-titulo">
+    <h2>Entregas registradas</h2>
+    <select id="filtro-jogo" class="campo-curto">
+     <option value="todos">Todos os jogos</option>
+     <option value="ETS2">ETS2</option>
+     <option value="ATS">ATS</option>
+    </select>
+   </div>
+   <div class="tabela-rolagem">
+    <table>
+     <thead>
+      <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>Distância</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
+     </thead>
+     <tbody id="tabela-viagens"></tbody>
+    </table>
+   </div>
+   <p id="viagens-vazio" class="vazio">Nenhuma viagem registrada ainda.</p>
+  </article>
+ </section>
+
+ <!-- ================= FROTA ================= -->
+ <section data-painel="frota" hidden>
+  <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">-</p></div>
+
+  <article class="cartao">
+   <div class="barra-titulo">
+    <h2>Veículos cadastrados</h2>
+    <button id="btn-add-veiculo" class="discreto" type="button">＋ Adicionar veículo</button>
+   </div>
+
+   <form id="form-add-veiculo" class="grade-form" hidden>
+    <div>
+     <label for="veiculo-jogo">Jogo</label>
+     <select id="veiculo-jogo">
+      <option value="ETS2">ETS2</option>
+      <option value="ATS">ATS</option>
+     </select>
     </div>
-
-    <div class="cartoes">
-      <article class="cartao kpi"><span class="rotulo">Entregas</span><b id="kpi-entregas">0</b><span class="nota">viagens registradas</span></article>
-      <article class="cartao kpi"><span class="rotulo">Distância</span><b id="kpi-km">0 km</b><span class="nota">total percorrido</span></article>
-      <article class="cartao kpi"><span class="rotulo">Moedas</span><b id="kpi-euro">0</b><span class="nota">0,4 por km + bônus</span></article>
-      <article class="cartao kpi"><span class="rotulo">Frota ativa</span><b id="kpi-frota">0 de 0</b><span class="nota">veículos em operação</span></article>
-      <article class="cartao kpi"><span class="rotulo">Maior dano</span><b id="kpi-dano">0,0 %</b><span class="nota">na última entrega</span></article>
+    <div>
+     <label for="veiculo-marca">Marca e modelo</label>
+     <input id="veiculo-marca" type="text" required placeholder="Ex.: Scania R 2016">
     </div>
-
-    <article class="cartao" id="viagem-ativa" hidden>
-      <div class="barra-titulo"><h2>Viagem ativa</h2><span class="pilula"><span class="ponto"></span>ao vivo</span></div>
-      <div id="viagem-ativa-texto" class="ativo-texto"></div>
-      <div class="progresso"><div id="viagem-ativa-barra" class="progresso-barra"></div></div>
-    </article>
-
-    <article class="cartao">
-      <div class="barra-titulo">
-        <h2>Distância por mês</h2>
-        <span class="pilula">últimos 6 meses</span>
-      </div>
-      <div id="grafico-meses" class="grafico"></div>
-      <div class="mini-kpis">
-        <span>Distância: <b id="gr-km">0 km</b></span>
-        <span>• Entregas: <b id="gr-entregas">0</b></span>
-        <span>• 💰 Moedas: <b id="gr-ganhos">0,00</b></span>
-      </div>
-    </article>
-
-  </section>
-
-  <!-- ================= VIAGENS ================= -->
-  <section data-painel="viagens" hidden>
-    <div class="cabecalho"><h1>Histórico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">💰</span><span class="cv-titulo">Moedas no mês</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">📊</span><span class="cv-titulo">Média por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo">ðŸ›£ï¸</span><span class="cv-titulo">Viagens no mês</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
-    <article class="cartao">
-      <div class="barra-titulo">
-        <h2>Entregas registradas</h2>
-        <select id="filtro-jogo" class="campo-curto">
-          <option value="todos">Todos os jogos</option>
-          <option value="ETS2">ETS2</option>
-          <option value="ATS">ATS</option>
-        </select>
-      </div>
-      <div class="tabela-rolagem">
-        <table>
-          <thead>
-            <tr><th>Jogo</th><th>Rota</th><th>Carga</th><th>Distância</th><th>Pagamento</th><th>Moedas</th><th>Data</th><th></th></tr>
-          </thead>
-          <tbody id="tabela-viagens"></tbody>
-        </table>
-      </div>
-      <p id="viagens-vazio" class="vazio">Nenhuma viagem registrada ainda.</p>
-    </article>
-  </section>
-
-  <!-- ================= FROTA ================= -->
-  <section data-painel="frota" hidden>
-    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">-</p></div>
-
-    <article class="cartao">
-      <div class="barra-titulo">
-        <h2>Veículos cadastrados</h2>
-        <button id="btn-add-veiculo" class="discreto" type="button">＋ Adicionar veículo</button>
-      </div>
-
-      <form id="form-add-veiculo" class="grade-form" hidden>
-        <div>
-          <label for="veiculo-jogo">Jogo</label>
-          <select id="veiculo-jogo">
-            <option value="ETS2">ETS2</option>
-            <option value="ATS">ATS</option>
-          </select>
-        </div>
-        <div>
-          <label for="veiculo-marca">Marca e modelo</label>
-          <input id="veiculo-marca" type="text" required placeholder="Ex.: Scania R 2016">
-        </div>
-        <div>
-          <label for="veiculo-identificacao">Identificação / placa</label>
-          <input id="veiculo-identificacao" type="text" placeholder="Ex.: PR-001">
-        </div>
-        <div>
-          <label for="veiculo-odometro">Odômetro (km)</label>
-          <input id="veiculo-odometro" type="number" min="0" step="1" placeholder="0">
-        </div>
-        <div>
-          <label for="veiculo-status">Situação</label>
-          <select id="veiculo-status">
-            <option value="Em operação">Em operação</option>
-            <option value="Na garagem">Na garagem</option>
-            <option value="Manutenção">Manutenção</option>
-          </select>
-        </div>
-        <div class="acoes-form">
-          <button class="principal" type="submit">Salvar veículo</button>
-        </div>
-        <div class="acoes-form">
-          <button id="btn-cancelar-veiculo" class="discreto" type="button">Cancelar</button>
-        </div>
-      </form>
-
-      <div class="tabela-rolagem">
-        <table>
-          <thead>
-            <tr><th>Jogo</th><th>Veículo</th><th>Identificação</th><th>Odômetro</th><th>Situação</th><th></th></tr>
-          </thead>
-          <tbody id="tabela-frota"></tbody>
-        </table>
-      </div>
-      <p id="frota-vazio" class="vazio">Sua frota ainda está vazia.</p>
-    </article>
-  </section>
-
-  <!-- ================= RANKING ================= -->
-  <section data-painel="ranking" hidden>
-    <div class="cabecalho">
-      <h1>Ranking</h1>
-      <p class="sub">Distância total de cada motorista do OnixKM.</p>
+    <div>
+     <label for="veiculo-identificacao">Identificação / placa</label>
+     <input id="veiculo-identificacao" type="text" placeholder="Ex.: PR-001">
     </div>
-
-    <div class="cartoes">
-      <article class="cartao kpi"><span class="rotulo">Sua posição</span><b id="rk-posicao">—</b><span class="nota">no ranking geral</span></article>
-      <article class="cartao kpi"><span class="rotulo">Divisão</span><b id="rk-divisao">Bronze</b><span class="nota">pela distância</span></article>
-      <article class="cartao kpi"><span class="rotulo">Distância</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
-      <article class="cartao kpi"><span class="rotulo">Motoristas</span><b id="rk-total">0</b><span class="nota">no ranking</span></article>
+    <div>
+     <label for="veiculo-odometro">Odômetro (km)</label>
+     <input id="veiculo-odometro" type="number" min="0" step="1" placeholder="0">
     </div>
-
-    <article class="cartao">
-      <div class="barra-titulo">
-        <h2>Classificação</h2>
-        <select id="filtro-divisao" class="campo-curto">
-          <option value="todas">Todas as divisões</option>
-          <option value="Diamante">Diamante</option>
-          <option value="Ouro">Ouro</option>
-          <option value="Prata">Prata</option>
-          <option value="Bronze">Bronze</option>
-        </select>
-      </div>
-      <div class="tabela-rolagem">
-        <table>
-          <thead>
-            <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>Divisão</th><th>Entregas</th><th>Distância</th><th>💰 Moedas</th></tr>
-          </thead>
-          <tbody id="tabela-ranking"></tbody>
-        </table>
-      </div>
-      <p id="ranking-vazio" class="vazio">Nenhum motorista no ranking ainda.</p>
-    </article>
-  </section>
-
-  <!-- ================= TELEMETRIA ================= -->
-  <section data-painel="telemetria" hidden>
-    <div class="cabecalho">
-      <h1>Telemetria ao vivo</h1>
-      <p class="sub">Dados enviados pelo aplicativo local que lê o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
+    <div>
+     <label for="veiculo-status">Situação</label>
+     <select id="veiculo-status">
+      <option value="Em operação">Em operação</option>
+      <option value="Na garagem">Na garagem</option>
+      <option value="Manutenção">Manutenção</option>
+     </select>
     </div>
-
-    <div class="cartoes">
-      <article class="cartao kpi"><span class="rotulo">Velocidade</span><b id="tel-velocidade">0 km/h</b><span class="nota">do jogo</span></article>
-      <article class="cartao kpi"><span class="rotulo">RPM</span><b id="tel-rpm">0 rpm</b><span class="nota">motor</span></article>
-      <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">—</b><span class="nota">câmbio atual</span></article>
-      <article class="cartao kpi"><span class="rotulo">Combustível</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
-      <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhão</span></article>
-      <article class="cartao kpi"><span class="rotulo">Posição</span><b id="tel-posicao">sem posição</b><span class="nota">coordenadas</span></article>
+    <div class="acoes-form">
+     <button class="principal" type="submit">Salvar veículo</button>
     </div>
+    <div class="acoes-form">
+     <button id="btn-cancelar-veiculo" class="discreto" type="button">Cancelar</button>
+    </div>
+   </form>
 
-    <article class="cartao">
-      <div class="barra-titulo"><h2>Amostras recentes</h2><span id="tel-hora" class="nota">aguardando</span></div>
-      <div class="tabela-rolagem">
-        <table>
-          <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>Combustível</th><th>Dano</th></tr></thead>
-          <tbody id="tabela-telemetria"></tbody>
-        </table>
-      </div>
-      <p id="telemetria-vazio" class="vazio">Nenhuma leitura recebida ainda.</p>
-    </article>
-  </section>
+   <div class="tabela-rolagem">
+    <table>
+     <thead>
+      <tr><th>Jogo</th><th>Veículo</th><th>Identificação</th><th>Odômetro</th><th>Situação</th><th></th></tr>
+     </thead>
+     <tbody id="tabela-frota"></tbody>
+    </table>
+   </div>
+   <p id="frota-vazio" class="vazio">Sua frota ainda está vazia.</p>
+  </article>
+ </section>
 
-  <!-- ================= PERFIL ================= -->
-  <section data-painel="download" hidden>
-  <div class="cartao">
-    <h2>Baixar o OnixKM</h2>
-    <p>Programa de telemetria para ETS2 e ATS. Baixe, extraia o ZIP e siga os passos.</p>
-    <p><a class="botao" href="downloads/OnixKM.zip" download style="display:inline-block;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:18px">Baixar OnixKM.zip (11 MB)</a>
+ <!-- ================= RANKING ================= -->
+ <section data-painel="ranking" hidden>
+  <div class="cabecalho">
+   <h1>Ranking</h1>
+   <p class="sub">Distância total de cada motorista do OnixKM.</p>
+  </div>
+
+  <div class="cartoes">
+   <article class="cartao kpi"><span class="rotulo">Sua posição</span><b id="rk-posicao">—</b><span class="nota">no ranking geral</span></article>
+   <article class="cartao kpi"><span class="rotulo">Divisão</span><b id="rk-divisao">Bronze</b><span class="nota">pela distância</span></article>
+   <article class="cartao kpi"><span class="rotulo">Distância</span><b id="rk-distancia">0 km</b><span class="nota">soma das suas viagens</span></article>
+   <article class="cartao kpi"><span class="rotulo">Motoristas</span><b id="rk-total">0</b><span class="nota">no ranking</span></article>
+  </div>
+
+  <article class="cartao">
+   <div class="barra-titulo">
+    <h2>Classificação</h2>
+    <select id="filtro-divisao" class="campo-curto">
+     <option value="todas">Todas as divisões</option>
+     <option value="Diamante">Diamante</option>
+     <option value="Ouro">Ouro</option>
+     <option value="Prata">Prata</option>
+     <option value="Bronze">Bronze</option>
+    </select>
+   </div>
+   <div class="tabela-rolagem">
+    <table>
+     <thead>
+      <tr><th>#</th><th>Motorista</th><th>Empresa</th><th>Divisão</th><th>Entregas</th><th>Distância</th><th>💰 Moedas</th></tr>
+     </thead>
+     <tbody id="tabela-ranking"></tbody>
+    </table>
+   </div>
+   <p id="ranking-vazio" class="vazio">Nenhum motorista no ranking ainda.</p>
+  </article>
+ </section>
+
+ <!-- ================= TELEMETRIA ================= -->
+ <section data-painel="telemetria" hidden>
+  <div class="cabecalho">
+   <h1>Telemetria ao vivo</h1>
+   <p class="sub">Dados enviados pelo aplicativo local que lê o jogo. Sem o aplicativo aberto, estes campos ficam parados.</p>
+  </div>
+
+  <div class="cartoes">
+   <article class="cartao kpi"><span class="rotulo">Velocidade</span><b id="tel-velocidade">0 km/h</b><span class="nota">do jogo</span></article>
+   <article class="cartao kpi"><span class="rotulo">RPM</span><b id="tel-rpm">0 rpm</b><span class="nota">motor</span></article>
+   <article class="cartao kpi"><span class="rotulo">Marcha</span><b id="tel-marcha">—</b><span class="nota">câmbio atual</span></article>
+   <article class="cartao kpi"><span class="rotulo">Combustível</span><b id="tel-combustivel">0 %</b><span class="nota">no tanque</span></article>
+   <article class="cartao kpi"><span class="rotulo">Dano</span><b id="tel-dano">0 %</b><span class="nota">no caminhão</span></article>
+   <article class="cartao kpi"><span class="rotulo">Posição</span><b id="tel-posicao">sem posição</b><span class="nota">coordenadas</span></article>
+  </div>
+
+  <article class="cartao">
+   <div class="barra-titulo"><h2>Amostras recentes</h2><span id="tel-hora" class="nota">aguardando</span></div>
+   <div class="tabela-rolagem">
+    <table>
+     <thead><tr><th>Hora</th><th>Velocidade</th><th>RPM</th><th>Marcha</th><th>Combustível</th><th>Dano</th></tr></thead>
+     <tbody id="tabela-telemetria"></tbody>
+    </table>
+   </div>
+   <p id="telemetria-vazio" class="vazio">Nenhuma leitura recebida ainda.</p>
+  </article>
+ </section>
+
+ <!-- ================= PERFIL ================= -->
+ <section data-painel="download" hidden>
+ <div class="cartao">
+  <h2>Baixar o OnixKM</h2>
+  <p>Programa de telemetria para ETS2 e ATS. Baixe, extraia o ZIP e siga os passos.</p>
+  <p><a class="botao" href="downloads/OnixKM.zip" download style="display:inline-block;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:18px">Baixar OnixKM.zip (11 MB)</a>
 <div style="background:#fff3cd;border:1px solid #ffecb5;color:#664d03;padding:14px 16px;border-radius:10px;margin:16px 0;font-size:15px;line-height:1.5;text-align:left;">
 <strong>⚠️ Aviso do navegador é normal, pode baixar sem medo!</strong><br>
 Como o ONIX KM é um programa novo e gratuito, o Chrome e o Windows ainda não conhecem ele, por isso podem mostrar um aviso de segurança. Isso <strong>não quer dizer que tem vírus</strong>.<br><br>
 <strong>Se o Chrome bloquear o download:</strong> clique na setinha ao lado do arquivo baixado e depois em <strong>"Manter"</strong>.<br>
 <strong>Se o Windows mostrar a tela azul ao abrir:</strong> clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar mesmo assim"</strong>.
 </div></p>
-    <ol>
-      <li>Extraia o ZIP.</li>
-      <li>Copie <b>scs-telemetry.dll</b> para a pasta <b>bin\win_x64\plugins</b> do jogo (crie a pasta plugins se nao existir).</li>
-      <li>Abra o jogo.</li>
-      <li>Abra o <b>OnixTelemetria.exe</b>, digite seu codigo da aba Perfil e clique em Conectar.</li>
-    </ol>
-  </div>
+  <ol>
+   <li>Extraia o ZIP.</li>
+   <li>Copie <b>scs-telemetry.dll</b> para a pasta <b>bin\win_x64\plugins</b> do jogo (crie a pasta plugins se nao existir).</li>
+   <li>Abra o jogo.</li>
+   <li>Abra o <b>OnixTelemetria.exe</b>, digite seu codigo da aba Perfil e clique em Conectar.</li>
+  </ol>
+ </div>
 </section>
 <section data-painel="perfil" hidden>
-    <div class="cabecalho"><h1>Perfil do motorista</h1></div>
-    <article class="cartao">
-      <form id="form-perfil" class="grade-form">
-        <div>
-          <label for="perfil-nome">Nome exibido</label>
-          <input id="perfil-nome" type="text" required>
-        </div>
-        <div>
-          <label for="perfil-empresa">Empresa</label>
-          <input id="perfil-empresa" type="text">
-        </div>
-        <div class="acoes-form">
-          <button class="principal" type="submit">Salvar perfil</button>
-        </div>
-      </form>
-      <p class="dica">Divisão atual: <b id="perfil-divisao">Bronze</b></p>
-    </article>
-  </section>
+  <div class="cabecalho"><h1>Perfil do motorista</h1></div>
+  <article class="cartao">
+   <form id="form-perfil" class="grade-form">
+    <div>
+     <label for="perfil-nome">Nome exibido</label>
+     <input id="perfil-nome" type="text" required>
+    </div>
+    <div>
+     <label for="perfil-empresa">Empresa</label>
+     <input id="perfil-empresa" type="text">
+    </div>
+    <div class="acoes-form">
+     <button class="principal" type="submit">Salvar perfil</button>
+    </div>
+   </form>
+   <p class="dica">Divisão atual: <b id="perfil-divisao">Bronze</b></p>
+  </article>
+ </section>
 
 <section data-painel="config" hidden>
-  <div class="cabecalho"><h1>Configurações</h1></div>
-  <article class="cartao">
-    <form id="form-config" class="grade-form">
-      <div>
-        <label for="discord-webhook">Webhook do Discord</label>
-        <input id="discord-webhook" type="url" placeholder="https://discord.com/api/webhooks/...">
-      </div>
-      <div class="acoes-form">
-        <button class="principal" type="submit">Salvar</button>
-        <button id="testar-discord" type="button">Testar</button>
-      </div>
-    </form>
-    <p class="dica" id="config-status"></p>
-  </article>
+ <div class="cabecalho"><h1>Configurações</h1></div>
+ <article class="cartao">
+  <form id="form-config" class="grade-form">
+   <div>
+    <label for="discord-webhook">Webhook do Discord</label>
+    <input id="discord-webhook" type="url" placeholder="https://discord.com/api/webhooks/...">
+   </div>
+   <div class="acoes-form">
+    <button class="principal" type="submit">Salvar</button>
+    <button id="testar-discord" type="button">Testar</button>
+   </div>
+  </form>
+  <p class="dica" id="config-status"></p>
+ </article>
 </section><section class="painel" data-painel="missoes" hidden><h2>Missões</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="loja" hidden><style>.loja-titulo{text-align:center;color:#f5d76e;font-size:34px;margin:6px 0 2px;text-shadow:0 0 18px rgba(212,175,55,.55)}.loja-sub{text-align:center;color:#cfd6e4;margin:0 0 20px}.loja-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}.loja-card{position:relative;background:linear-gradient(180deg,#141c33,#070b18);border:1px solid #d4af37;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 0 22px rgba(212,175,55,.18);transition:.25s}.loja-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(212,175,55,.38)}.loja-icone{width:118px;height:118px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:68px;background:radial-gradient(circle,#ffe9a8 0,#b8860b 42%,#2a1f05 72%);box-shadow:0 0 34px rgba(245,215,110,.65),inset 0 0 22px rgba(0,0,0,.45);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}.loja-card h3{color:#fff;margin:8px 0 6px;font-size:20px}.loja-desc{color:#aeb8cc;font-size:14px;min-height:38px;margin:0}.loja-preco{color:#f5d76e;font-size:28px;font-weight:bold;margin:12px 0}.loja-btn{width:100%;background:linear-gradient(180deg,#ffe9a8,#d4af37);color:#1a1405;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 16px rgba(212,175,55,.45)}.loja-btn:hover{filter:brightness(1.1)}.loja-selo{position:absolute;top:12px;right:-8px;background:#d4af37;color:#1a1405;font-size:12px;font-weight:bold;padding:5px 10px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.4)}.loja-icone img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}.loja-icone{width:175px;height:175px;background:radial-gradient(circle at 50% 35%,#fff3c4 0,#d4af37 34%,#6b4e08 62%,#120c02 78%);border:2px solid #f5d76e;box-shadow:0 0 42px rgba(245,215,110,.75),inset 0 -18px 28px rgba(0,0,0,.65)}.loja-icone img{width:152px;height:152px;filter:sepia(1) saturate(3.2) hue-rotate(2deg) brightness(1.18) contrast(1.12) drop-shadow(0 12px 14px rgba(0,0,0,.65))}.loja-card{background:linear-gradient(180deg,#1b2442,#05070f 70%);border:2px solid #d4af37}.loja-card h3{color:#ffe9a8;text-shadow:0 2px 10px rgba(212,175,55,.6)}.loja-icone{width:100%;height:195px;border-radius:14px;overflow:hidden;background:#000}.loja-icone img{width:100%;height:100%;object-fit:cover;filter:none}.loja-icone{height:225px}.loja-icone img{object-fit:contain}.loja-aviso{margin-top:22px;background:linear-gradient(90deg,#1a1405,#2a1f05,#1a1405);border:1px solid #d4af37;border-radius:14px;padding:18px;text-align:center;color:#ffe9a8;font-size:16px;box-shadow:0 0 20px rgba(212,175,55,.25)}</style><h2 class="loja-titulo">🛒 Loja Ônix</h2><p class="loja-sub">Itens de coleção para o seu perfil ou para o perfil da sua empresa.</p><div class="loja-grid"><div class="loja-card"><div class="loja-icone"><img src="https://builder.crownawards.com/StoreFront/ImageCompositionServlet?files=jsp/builderimages/BaseFiles/TRBESM.png,jsp/builderimages/Figurine/FITT03.png,jsp/builderimages/BaseColor/MA2X3BK1_TRBESM.png"></div><h3>Caminhão de Ouro</h3><p class="loja-desc">Um caminhão dourado brilhando na sua vitrine de apoio.</p><p class="loja-preco">R$ 4,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><div class="loja-icone"><img src="https://ootp.ai/wp-content/uploads/2024/08/crown_related_to_the_character_marcos.webp"></div><h3>Rei da Estrada</h3><p class="loja-desc">A coroa de quem manda nas estradas do ETS2 e do ATS.</p><p class="loja-preco">R$ 9,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><span class="loja-selo">⭐ MAIS TOP</span><div class="loja-icone"><img src="https://foto.wuestenigel.com/photos/preview/golden-trophy-on-black-background.webp"></div><h3>Lenda Ônix</h3><p class="loja-desc">O troféu máximo de quem apoia a ÔnixKM de verdade.</p><p class="loja-preco">R$ 14,90</p><button class="loja-btn">◆ Comprar com Pix</button></div><div class="loja-card"><div class="loja-icone"><img src="https://pngpix.com/images/file/golden-heart-vector-png-06132024-1jww3q6xv8spjc0o.jpg"></div><h3>Selo de Apoiador</h3><p class="loja-desc">Mostre todo mês que você ajuda a manter o site no ar.</p><p class="loja-preco">R$ 2,90</p><button class="loja-btn">◆ Comprar com Pix</button></div></div><p class="loja-aviso">💛 Esses valores serão usados para manter o site no ar e trazer melhorias para todos os motoristas. Obrigado pelo apoio!</p></section>
 <section class="painel" data-painel="empresa" hidden><div class="cabecalho"><h1 id="empresa-titulo">Criar empresa</h1></div><div id="empresa-minha" class="card" hidden></div><div id="empresa-criar" class="card"><h2>Abrir minha empresa</h2><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="Ex: Onix Transportes"><label>Descrição</label><input id="emp-desc" type="text" placeholder="Ex: Cargas para todo o Brasil"><label>Cor do brasão</label><input id="emp-cor" type="color" value="#2ecc71"><button id="emp-criar-btn" class="emp-btn">Criar empresa</button><p id="emp-msg"></p></div><div class="card"><h2>Empresas no site</h2><div id="empresa-lista">Carregando...</div></div></section>
@@ -302,18 +302,18 @@ Como o ONIX KM é um programa novo e gratuito, o Chrome e o Windows ainda não c
 <section class="painel" data-painel="suporte" hidden>
 <h2>Suporte</h2>
 <div style="position:relative;border-radius:16px;overflow:hidden;margin:16px 0;border:1px solid #2b3a55;">
-  <img src="img/fundo-login.jpg" alt="ONIX KM" style="width:100%;height:280px;object-fit:cover;display:block;filter:brightness(.55);">
-  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;">
-    <img src="img/logo-onix.jpg" alt="Logo ONIX KM" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #5865F2;margin-bottom:12px;">
-    <div style="font-size:30px;font-weight:800;color:#fff;letter-spacing:1px;">DISCORD OFICIAL</div>
-    <div style="font-size:17px;color:#dbe4ff;margin:6px 0 18px;">ONIX KM &bull; Comunidade e suporte</div>
-    <a href="https://discord.gg/DU5rNu7pUj" target="_blank" rel="noopener" style="background:#5865F2 !important;color:#fff !important;text-decoration:none;font-weight:700;font-size:17px;padding:13px 28px;border-radius:10px;">Entrar no Discord</a>
-  </div>
+ <img src="img/fundo-login.jpg" alt="ONIX KM" style="width:100%;height:280px;object-fit:cover;display:block;filter:brightness(.55);">
+ <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;">
+  <img src="img/logo-onix.jpg" alt="Logo ONIX KM" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #5865F2;margin-bottom:12px;">
+  <div style="font-size:30px;font-weight:800;color:#fff;letter-spacing:1px;">DISCORD OFICIAL</div>
+  <div style="font-size:17px;color:#dbe4ff;margin:6px 0 18px;">ONIX KM &bull; Comunidade e suporte</div>
+  <a href="https://discord.gg/DU5rNu7pUj" target="_blank" rel="noopener" style="background:#5865F2 !important;color:#fff !important;text-decoration:none;font-weight:700;font-size:17px;padding:13px 28px;border-radius:10px;">Entrar no Discord</a>
+ </div>
 </div>
 <div style="background:#1b2740;border:1px solid #2b3a55;border-left:5px solid #5865F2;color:#e8eefc;padding:16px 18px;border-radius:12px;line-height:1.6;">
-  <strong style="font-size:17px;">📢 Comunicado de suporte</strong><br>
-  O suporte oficial da <strong>ONIX KM</strong> atende <strong>apenas aos domingos</strong>, pelo nosso Discord oficial.<br>
-  Durante a semana, deixe sua dúvida no canal de suporte do Discord que ela será respondida no domingo. Agradecemos a compreensão! 🙏
+ <strong style="font-size:17px;">📢 Comunicado de suporte</strong><br>
+ O suporte oficial da <strong>ONIX KM</strong> atende <strong>apenas aos domingos</strong>, pelo nosso Discord oficial.<br>
+ Durante a semana, deixe sua dúvida no canal de suporte do Discord que ela será respondida no domingo. Agradecemos a compreensão! 🙏
 </div></section>
 <section class="painel" data-painel="admin" hidden><h2>Admin</h2><p>Em breve.</p></section>
 <section class="painel" data-painel="economia" hidden>
@@ -327,13 +327,13 @@ Como o ONIX KM é um programa novo e gratuito, o Chrome e o Windows ainda não c
 </main>
 
 
-  </div>
+ </div>
 </div><footer class="rodape"><div id="estatisticas-rodape" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;text-align:center;margin-bottom:12px"></div>OnixKM</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 
-  import "./js/dashboard.js?v=8";
+ import "./js/dashboard.js?v=8";
 </script>
 <script type="module" src="js/estatisticas.js"></script><script src="js/empresa.js?v=5"></script><script src=js/empresa-perfil.js?v=13></script><script src="js/empresa-abas.js?v=26"></script>
 <script src="js/podio-animado.js?v=2"></script><script type="module" src="js/perfil-novo.js?v=3"></script><script id="onix-i18n">
@@ -360,26 +360,26 @@ var dic = {
 var inv = {}; for (var k in dic) inv[dic[k]] = k;
 var lang = localStorage.getItem("onix-lang") || ((navigator.language||"pt").toLowerCase().indexOf("pt")===0 ? "pt" : "en");
 function traduzir(no){
-  var mapa = lang==="en" ? dic : inv;
-  var walker = document.createTreeWalker(no, NodeFilter.SHOW_TEXT);
-  var n; while(n = walker.nextNode()){
-    var t = n.nodeValue.trim();
-    if(mapa[t]) n.nodeValue = n.nodeValue.replace(t, mapa[t]);
-  }
-  no.querySelectorAll && no.querySelectorAll("[placeholder]").forEach(function(el){
-    var p = el.getAttribute("placeholder").trim();
-    if(mapa[p]) el.setAttribute("placeholder", mapa[p]);
-  });
+ var mapa = lang==="en" ? dic : inv;
+ var walker = document.createTreeWalker(no, NodeFilter.SHOW_TEXT);
+ var n; while(n = walker.nextNode()){
+  var t = n.nodeValue.trim();
+  if(mapa[t]) n.nodeValue = n.nodeValue.replace(t, mapa[t]);
+ }
+ no.querySelectorAll && no.querySelectorAll("[placeholder]").forEach(function(el){
+  var p = el.getAttribute("placeholder").trim();
+  if(mapa[p]) el.setAttribute("placeholder", mapa[p]);
+ });
 }
 var btn = document.createElement("div");
 btn.style.cssText = "position:fixed;top:12px;right:12px;z-index:99999;background:#131c2e;border:2px solid #5865F2;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.55);overflow:hidden;font-family:sans-serif;";
 btn.innerHTML = '<button id="onix-pt" style="border:0;padding:8px 14px;cursor:pointer;font-weight:800;font-size:15px;"><img src="https://flagcdn.com/w80/br.png" alt="PT" style="width:22px;height:16px;object-fit:cover;vertical-align:-3px;border-radius:3px;border:1px solid #7a8699;margin-right:5px;">PT</button><button id="onix-en" style="border:0;padding:8px 14px;cursor:pointer;font-weight:800;font-size:15px;"><img src="https://flagcdn.com/w80/us.png" alt="EN" style="width:22px;height:16px;object-fit:cover;vertical-align:-3px;border-radius:3px;border:1px solid #7a8699;margin-right:5px;">EN</button>';
 document.body.appendChild(btn);
 function pintar(){
-  document.getElementById("onix-pt").style.background = lang==="pt" ? "#5865F2" : "transparent";
-  document.getElementById("onix-pt").style.color = "#fff";
-  document.getElementById("onix-en").style.background = lang==="en" ? "#5865F2" : "transparent";
-  document.getElementById("onix-en").style.color = "#fff";
+ document.getElementById("onix-pt").style.background = lang==="pt" ? "#5865F2" : "transparent";
+ document.getElementById("onix-pt").style.color = "#fff";
+ document.getElementById("onix-en").style.background = lang==="en" ? "#5865F2" : "transparent";
+ document.getElementById("onix-en").style.color = "#fff";
 }
 function aplicar(){ document.documentElement.lang = lang==="en" ? "en" : "pt-BR"; traduzir(document.body); pintar(); }
 document.getElementById("onix-pt").onclick = function(){ if(lang!=="pt"){ lang="pt"; localStorage.setItem("onix-lang",lang); aplicar(); } };
@@ -465,60 +465,18 @@ salvar();
 function fmt(n){return (n||0).toLocaleString('pt-BR');}
 function info(tipo){for(var i=0;i<TIPOS.length;i++)if(TIPOS[i][0]===tipo)return TIPOS[i];return TIPOS[0];}
 function tem(tipo){return dados.some(function(d){return d.tipo===tipo;});}
-function sorteio(txt){var h=0;for(var i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>>>0;return function(){h=(h*1103515245+12345)>>>0;return h/4294967296;};}
-function enviarDiscord(i,titulo,descricao){
- var url=dados[i].discord;
- if(!url)return;
- fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Ônix KM - Divisões',embeds:[{title:titulo,description:descricao,color:2201331,footer:{text:'Divisão '+dados[i].tipo+' • Ônix KM'},timestamp:new Date().toISOString()}]})})
- .then(function(r){if(!r.ok)alert('Discord recusou o envio. Confira a URL do webhook.');})
- .catch(function(){alert('Não consegui enviar pro Discord. Confira a URL.');});
-}
-var t=document.createElement('div');
-t.style.cssText='display:none;position:fixed;inset:0;z-index:100002;overflow:auto;padding:25px;font-family:Arial;background:linear-gradient(rgba(5,10,30,.88),rgba(5,10,30,.94)),url(https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1600) center/cover fixed';
-document.body.appendChild(t);
-window.ox4Novo=function(i){
- if(tem(TIPOS[i][0])){alert('Você já tem a divisão '+TIPOS[i][0]);return;}
- if(!confirm('Comprar divisão '+TIPOS[i][0]+' por '+fmt(TIPOS[i][1])+' moedas?'))return;
- dados.push({tipo:TIPOS[i][0],contrato:'-',finalizados:0,funcionarios:0,lucro:0,data:new Date().toLocaleDateString('pt-BR'),semana:SEMANA,discord:''});
- salvar();desenhar();
-};
-window.ox4Config=function(i){cfgAberto=(cfgAberto===i?-1:i);desenhar();};
-window.ox4SalvarDiscord=function(i){
- var url=document.getElementById('ox4Url'+i).value.trim();
- if(url&&url.indexOf('https://discord.com/api/webhooks/')!==0&&url.indexOf('https://discordapp.com/api/webhooks/')!==0){alert('URL inválida. Ela tem que começar com https://discord.com/api/webhooks/');return;}
- dados[i].discord=url;salvar();alert(url?'Webhook salvo para '+dados[i].tipo+' ✅':'Webhook removido.');
- desenhar();
-};
-window.ox4TestarDiscord=function(i){
- if(!dados[i].discord){alert('Salve a URL primeiro.');return;}
- enviarDiscord(i,'✅ Teste de conexão','A divisão **'+dados[i].tipo+'** está conectada ao Discord!\nAs informações das viagens vão aparecer aqui.');
- alert('Mensagem de teste enviada, olha lá no Discord 👀');
-};
-window.ox4Contratos=function(i){
+function sorteio(txt){var h=0;for(var i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>📄 Contratos=function(i){
  var box=document.getElementById('ox4Lista'+i);
  if(box.innerHTML){box.innerHTML='';return;}
- var rnd=sorteio(SEMANA+dados[i].tipo),h='<p style="font-size:18px;color:#f5b301">📅 Contratos da semana de '+SEMANA.split('-').reverse().join('/')+' (renova toda segunda)</p>';
+ var rnd=sorteio(SEMANA+dados[i].tipo),h='<p style="font-size:18px;color:#f5b301">📄 Contratos da semana de '+SEMANA.split('-').reverse().join('/')+' (renova toda segunda)</p>';
  contratosAtuais[i]=[];
  for(var j=0;j<5;j++){
-  var km=200+Math.floor(rnd()*1800),nome=dados[i].tipo+' #'+(1000+Math.floor(rnd()*9000)),rec=km*3,tarefas=[];
-  for(var k=0;k<3;k++)tarefas.push(CIDADES[Math.floor(rnd()*CIDADES.length)]+' → '+CIDADES[Math.floor(rnd()*CIDADES.length)]+' ('+(100+Math.floor(rnd()*900))+' km)');
-  contratosAtuais[i].push({nome:nome,km:km,rec:rec,tarefas:tarefas});
-  h+='<div style="background:rgba(20,20,35,.95);border:1px solid #445;border-radius:12px;margin:10px 0;padding:16px;font-size:19px"><b style="cursor:pointer" onclick="var e=document.getElementById(\'ox4C'+i+'_'+j+'\');e.style.display=e.style.display==\'none\'?\'block\':\'none\'">▸ '+nome+' | '+fmt(km)+' km | 💰 '+fmt(rec)+' moedas</b>';
-  h+='<div id="ox4C'+i+'_'+j+'" style="display:none;margin-top:12px"><p><b>📋 Tarefas:</b></p>'+tarefas.map(function(x){return '<p>🚛 '+x+'</p>';}).join('');
-  h+='<p>⚠️ Perda se falhar: '+fmt(Math.floor(km*1.5))+' moedas</p><button onclick="ox4Aceitar('+i+','+j+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:17px;cursor:pointer">✅ Aceitar</button></div></div>';
- }
- box.innerHTML=h;
-};
-window.ox4Aceitar=function(i,j){
- var c=contratosAtuais[i][j];
- dados[i].contrato=c.nome;dados[i].recompensa=c.rec;dados[i].km=c.km;dados[i].tarefas=c.tarefas;dados[i].semana=SEMANA;salvar();
- enviarDiscord(i,'🚛 Novo contrato aceito: '+c.nome,'**Divisão:** '+dados[i].tipo+'\n**Distância:** '+fmt(c.km)+' km\n**Recompensa:** '+fmt(c.rec)+' moedas\n\n**📋 Tarefas:**\n'+c.tarefas.map(function(x){return '🚛 '+x;}).join('\n'));
- desenhar();alert('Contrato aceito: '+c.nome);
-};
-window.ox4Finalizar=function(i){
- var nome=dados[i].contrato,rec=dados[i].recompensa||0;
- dados[i].lucro=(dados[i].lucro||0)+rec;dados[i].finalizados=(dados[i].finalizados||0)+1;dados[i].contrato='-';dados[i].recompensa=0;salvar();
- enviarDiscord(i,'🏁 Contrato finalizado: '+nome,'**Divisão:** '+dados[i].tipo+'\n**Recompensa recebida:** '+fmt(rec)+' moedas\n**Lucro total da divisão:** '+fmt(dados[i].lucro)+' moedas\n**Contratos finalizados:** '+dados[i].finalizados);
+ var km=200+Math.floor(rnd()*1800),nome=dados[i].tipo+' #'+(1000+Math.floor(rnd()*9000)),rec=km*3,tarefas=[];
+ for(var k=0;k<3;k++)tarefas.push(CIDADES[Math.floor(rnd()*CIDADES.length)]+' → '+CIDADES[Math.floor(rnd()*CIDADES.length)]+' ('+(100+Math.floor(rnd()*900))+' km)');
+ contratosAtuais[i].push({nome:nome,km:km,rec:rec,tarefas:tarefas});
+ h+='<div style="background:rgba(20,20,35,.95);border:1px solid #445;border-radius:12px;margin:10px 0;padding:16px;font-size:19px"><b style="cursor:pointer" onclick="var e=document.getElementById(\'ox4C'+i+'_'+j+'\');e.style.display=e.style.display==\'none\'?\'block\':\'none\'">▸ '+nome+' | '+fmt(km)+' km | 💰 '+fmt(rec)+' moedas</b>';
+ h+='<div id="ox4C'+i+'_'+j+'" style="display:none;margin-top:12px"><p><b>📋 Tarefas:</b></p>'+tarefas.map(function(x){return '<p>🚛 '+x+'</p>';}).join('');
+ h+='<p>⚠️ Perda se falhar: '+fmt(Math.floor(km*1.5))+' moedas</p><button onclick="ox4Aceitar('+i+','+j+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:17px;cursor:pointer">✅ Aceitar</button></div></div>📄 Contratos finalizados:** '+dados[i].finalizados);
  desenhar();
 };
 function desenhar(){
@@ -526,30 +484,30 @@ function desenhar(){
  h+='<div style="background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)),url(https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1400) center/cover;padding:38px 25px"><button onclick="this.closest(\'div\').parentNode.parentNode.style.display=\'none\'" style="float:right;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:16px;cursor:pointer">Fechar</button><h1 style="margin:0;color:#fff;font-size:42px">🏢 Divisões</h1><p style="margin:8px 0 0;color:#dbeafe;font-size:20px">Compre uma vez, contratos novos toda segunda-feira</p></div>';
  h+='<div style="padding:24px"><h2>➕ Nova Divisão</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px">';
  TIPOS.forEach(function(x,i){
-  var ja=tem(x[0]);
-  h+='<div style="background:#181830;border:1px solid #445;border-radius:14px;overflow:hidden"><img src="'+x[3]+'" style="width:100%;height:145px;object-fit:cover"><div style="padding:16px"><b style="font-size:22px">'+x[2]+' '+x[0]+'</b><p style="color:#f5b301;font-size:20px">💰 '+fmt(x[1])+' moedas</p>';
-  h+=ja?'<button disabled style="width:100%;background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:13px;font-size:17px">✅ Já comprada</button>':'<button onclick="ox4Novo('+i+')" style="width:100%;background:#1565c0;color:#fff;border:0;border-radius:8px;padding:13px;font-size:17px;cursor:pointer">Comprar</button>';
-  h+='</div></div>';
+ var ja=tem(x[0]);
+ h+='<div style="background:#181830;border:1px solid #445;border-radius:14px;overflow:hidden"><img src="'+x[3]+'" style="width:100%;height:145px;object-fit:cover"><div style="padding:16px"><b style="font-size:22px">'+x[2]+' '+x[0]+'</b><p style="color:#f5b301;font-size:20px">💰 '+fmt(x[1])+' moedas</p>';
+ h+=ja?'<button disabled style="width:100%;background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:13px;font-size:17px">✅ Já comprada</button>':'<button onclick="ox4Novo('+i+')" style="width:100%;background:#1565c0;color:#fff;border:0;border-radius:8px;padding:13px;font-size:17px;cursor:pointer">Comprar</button>';
+ h+='</div></div>';
  });
  h+='</div><h2 style="margin-top:34px">📊 Minhas Divisões</h2>';
  h+='<table style="width:100%;border-collapse:collapse;text-align:left;font-size:18px"><tr style="background:#1565c0;color:#fff"><th style="padding:14px">Divisão</th><th>Contrato atual</th><th>Finalizados</th><th>Funcionários</th><th>Lucro</th><th>Comprado em</th><th></th></tr>';
  if(!dados.length)h+='<tr><td colspan="7" style="padding:18px">Nenhuma divisão ainda, compre uma acima 👆</td></tr>';
  dados.forEach(function(d,i){
-  var inf=info(d.tipo);
-  h+='<tr style="border-bottom:1px solid #445"><td style="padding:12px"><img src="'+inf[3]+'" style="width:92px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle"> <b style="font-size:20px">'+inf[2]+' '+d.tipo+'</b>'+(d.discord?' <span title="Discord conectado">💬</span>':'')+'</td><td>'+d.contrato+'</td><td>'+(d.finalizados||0)+'</td><td>'+(d.funcionarios||0)+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+((d.data||'')+'').slice(0,10)+'</td>';
-  h+='<td style="white-space:nowrap"><button onclick="ox4Contratos('+i+')" style="background:#1565c0;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">📋 Contratos</button> ';
-  h+='<button title="Configurar Discord" onclick="ox4Config('+i+')" style="background:#5865F2;color:#fff;border:0;border-radius:8px;padding:11px 14px;font-size:17px;cursor:pointer">⚙️</button>';
-  if(d.contrato!=='-')h+=' <button onclick="ox4Finalizar('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">🏁 Finalizar</button>';
-  h+='</td></tr>';
-  if(cfgAberto===i){
-   h+='<tr><td colspan="7"><div style="background:#1b1e3a;border:1px solid #5865F2;border-radius:12px;padding:18px;margin:10px 0"><b style="font-size:20px">⚙️ Configurações da divisão '+d.tipo+'</b>';
-   h+='<p style="color:#c7cdf5">Cole a URL do webhook do Discord. As informações das viagens dessa divisão serão enviadas para esse canal.</p>';
-   h+='<input id="ox4Url'+i+'" type="text" placeholder="https://discord.com/api/webhooks/..." value="'+(d.discord||'').replace(/"/g,'')+'" style="width:100%;box-sizing:border-box;padding:13px;border-radius:8px;border:1px solid #556;background:#10122a;color:#fff;font-size:16px">';
-   h+='<div style="margin-top:12px"><button onclick="ox4SalvarDiscord('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer">💾 Salvar</button> ';
-   h+='<button onclick="ox4TestarDiscord('+i+')" style="background:#5865F2;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer">💬 Enviar teste</button></div>';
-   h+='<p style="color:#f5b301;font-size:15px">⚠️ Não compartilhe essa URL com ninguém, quem tem ela consegue postar no seu canal.</p></div></td></tr>';
-  }
-  h+='<tr><td colspan="7"><div id="ox4Lista'+i+'"></div></td></tr>';
+ var inf=info(d.tipo);
+ h+='<tr style="border-bottom:1px solid #445"><td style="padding:12px"><img src="'+inf[3]+'" style="width:92px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle"> <b style="font-size:20px">'+inf[2]+' '+d.tipo+'</b>'+(d.discord?' <span title="Discord conectado">💬</span>':'')+'</td><td>'+d.contrato+'</td><td>'+(d.finalizados||0)+'</td><td>'+(d.funcionarios||0)+'</td><td style="color:#7CFC00">'+fmt(d.lucro)+' moedas</td><td>'+((d.data||'')+'').slice(0,10)+'</td>';
+ h+='<td style="white-space:nowrap"><button onclick="ox4Contratos('+i+')" style="background:#1565c0;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">📄 Contratos</button> ';
+ h+='<button title="Configurar Discord" onclick="ox4Config('+i+')" style="background:#5865F2;color:#fff;border:0;border-radius:8px;padding:11px 14px;font-size:17px;cursor:pointer">⚙️</button>';
+ if(d.contrato!=='-')h+=' <button onclick="ox4Finalizar('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;cursor:pointer">🏁 Finalizar</button>';
+ h+='</td></tr>';
+ if(cfgAberto===i){
+  h+='<tr><td colspan="7"><div style="background:#1b1e3a;border:1px solid #5865F2;border-radius:12px;padding:18px;margin:10px 0"><b style="font-size:20px">⚙️ Configurações da divisão '+d.tipo+'</b>';
+  h+='<p style="color:#c7cdf5">Cole a URL do webhook do Discord. As informações das viagens dessa divisão serão enviadas para esse canal.</p>';
+  h+='<input id="ox4Url'+i+'" type="text" placeholder="https://discord.com/api/webhooks/..." value="'+(d.discord||'').replace(/"/g,'')+'" style="width:100%;box-sizing:border-box;padding:13px;border-radius:8px;border:1px solid #556;background:#10122a;color:#fff;font-size:16px">';
+  h+='<div style="margin-top:12px"><button onclick="ox4SalvarDiscord('+i+')" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer">💾 Salvar</button> ';
+  h+='<button onclick="ox4TestarDiscord('+i+')" style="background:#5865F2;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer">💬 Enviar teste</button></div>';
+  h+='<p style="color:#f5b301;font-size:15px">⚠️ Não compartilhe essa URL com ninguém, quem tem ela consegue postar no seu canal.</p></div></td></tr>';
+ }
+ h+='<tr><td colspan="7"><div id="ox4Lista'+i+'"></div></td></tr>';
  });
  h+='</table></div></div>';
  t.innerHTML=h;
@@ -558,12 +516,12 @@ desenhar();
 var tent=setInterval(function(){
  var itens=document.querySelectorAll('a,button,li,div,span');
  for(var i=0;i<itens.length;i++){
-  if(itens[i].textContent.includes('Divisões')&&itens[i].textContent.trim().length<30){
-   var alvo=itens[i].closest('a,button,li')||itens[i];
-   var novo=alvo.cloneNode(true);novo.removeAttribute('href');novo.style.cursor='pointer';
-   novo.onclick=function(e){e.preventDefault();desenhar();t.style.display='block';};
-   alvo.parentNode.replaceChild(novo,alvo);clearInterval(tent);return;
-  }
+ if(itens[i].textContent.includes('Divisões')&&itens[i].textContent.trim().length<30){
+  var alvo=itens[i].closest('a,button,li')||itens[i];
+  var novo=alvo.cloneNode(true);novo.removeAttribute('href');novo.style.cursor='pointer';
+  novo.onclick=function(e){e.preventDefault();desenhar();t.style.display='block';};
+  alvo.parentNode.replaceChild(novo,alvo);clearInterval(tent);return;
+ }
  }
 },500);
 setTimeout(function(){clearInterval(tent);},20000);

@@ -11,52 +11,52 @@
 
 <main class="auth-caixa">
 
-  <div class="abas" role="tablist">
-    <button class="aba ativa" data-aba="entrar" type="button">Entrar</button>
-    <button class="aba" data-aba="criar" type="button">Criar conta</button>
+ <div class="abas" role="tablist">
+  <button class="aba ativa" data-aba="entrar" type="button">Entrar</button>
+  <button class="aba" data-aba="criar" type="button">Criar conta</button>
+ </div>
+
+ <!-- ENTRAR -->
+ <section id="painel-entrar" class="painel">
+  <div id="bloco-entrar">
+   <form id="form-login" autocomplete="on">
+    <label for="entrar-email">E-mail</label>
+    <input id="entrar-email" type="email" required autocomplete="email" placeholder="seu@email.com">
+
+    <label for="entrar-senha">Senha</label>
+    <input id="entrar-senha" type="password" required autocomplete="current-password" placeholder="sua senha">
+
+    <button class="principal" type="submit">Entrar</button>
+    <p class="centro"><a href="#" id="link-esqueci">Esqueci minha senha</a></p>
+   </form>
   </div>
 
-  <!-- ENTRAR -->
-  <section id="painel-entrar" class="painel">
-    <div id="bloco-entrar">
-      <form id="form-login" autocomplete="on">
-        <label for="entrar-email">E-mail</label>
-        <input id="entrar-email" type="email" required autocomplete="email" placeholder="seu@email.com">
+  <form id="form-nova-senha" hidden>
+   <label for="nova-senha">Nova senha</label>
+   <input id="nova-senha" type="password" required minlength="8" placeholder="mínimo de 8 caracteres">
+   <button class="principal" type="submit">Salvar nova senha</button>
+  </form>
+ </section>
 
-        <label for="entrar-senha">Senha</label>
-        <input id="entrar-senha" type="password" required autocomplete="current-password" placeholder="sua senha">
+ <!-- CRIAR CONTA -->
+ <section id="painel-criar" class="painel" hidden>
+  <form id="form-cadastro">
+   <label for="cadastro-nome">Nome do motorista</label>
+   <input id="cadastro-nome" type="text" required placeholder="Como você aparece no ranking">
 
-        <button class="principal" type="submit">Entrar</button>
-        <p class="centro"><a href="#" id="link-esqueci">Esqueci minha senha</a></p>
-      </form>
-    </div>
+   <label for="cadastro-empresa">Empresa (opcional)</label>
+   <input id="cadastro-empresa" type="text" placeholder="Ex.: Grupo Prime">
 
-    <form id="form-nova-senha" hidden>
-      <label for="nova-senha">Nova senha</label>
-      <input id="nova-senha" type="password" required minlength="8" placeholder="mínimo de 8 caracteres">
-      <button class="principal" type="submit">Salvar nova senha</button>
-    </form>
-  </section>
+   <label for="cadastro-email">E-mail</label>
+   <input id="cadastro-email" type="email" required autocomplete="email" placeholder="seu@email.com">
 
-  <!-- CRIAR CONTA -->
-  <section id="painel-criar" class="painel" hidden>
-    <form id="form-cadastro">
-      <label for="cadastro-nome">Nome do motorista</label>
-      <input id="cadastro-nome" type="text" required placeholder="Como você aparece no ranking">
+   <label for="cadastro-senha">Senha</label>
+   <input id="cadastro-senha" type="password" required minlength="8" placeholder="mínimo de 8 caracteres">
 
-      <label for="cadastro-empresa">Empresa (opcional)</label>
-      <input id="cadastro-empresa" type="text" placeholder="Ex.: Grupo Prime">
-
-      <label for="cadastro-email">E-mail</label>
-      <input id="cadastro-email" type="email" required autocomplete="email" placeholder="seu@email.com">
-
-      <label for="cadastro-senha">Senha</label>
-      <input id="cadastro-senha" type="password" required minlength="8" placeholder="mínimo de 8 caracteres">
-
-      <button class="principal" type="submit">Criar conta</button>
-      <p class="dica">Qualquer motorista pode se cadastrar. Você receberá um e-mail para confirmar a conta.</p>
-    </form>
-  </section>
+   <button class="principal" type="submit">Criar conta</button>
+   <p class="dica">Qualquer motorista pode se cadastrar. Você receberá um e-mail para confirmar a conta.</p>
+  </form>
+ </section>
 </main>
 
 <footer class="rodape">OnixKM · projeto independente para ETS2 e ATS</footer>
@@ -64,8 +64,8 @@
 <!-- Biblioteca do Supabase (carrega uma única vez) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
-  import { ligarTelaLogin } from "./js/auth.js";
-  ligarTelaLogin();
+ import { ligarTelaLogin } from "./js/auth.js";
+ ligarTelaLogin();
 </script>
 <p class="credito">PROJETO CRIADO POR <strong>DOUGLAS OLIVEIRA</strong></p><p class="credito">PROJETO CRIADO POR <strong>DOUGLAS OLIVEIRA</strong></p><div class="contadores-login">
 <div class="contador"><b data-alvo="1284530">0</b><span>KM RODADOS</span></div>
@@ -77,8 +77,8 @@
 import { sb } from "./js/supabase.js";
 var els=document.querySelectorAll('.contador b');
 function anima(el,alvo){var ini=null;function passo(t){if(!ini)ini=t;var p=Math.min((t-ini)/1800,1);
-  el.textContent=Math.floor(alvo*p).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(passo);}
-  requestAnimationFrame(passo);}
+ el.textContent=Math.floor(alvo*p).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(passo);}
+ requestAnimationFrame(passo);}
 var ranking=await sb.from('ranking').select('empresa,km_total,entregas');
 var km=0,viagens=0,empresas=new Set(),dados=ranking.data||[];
 dados.forEach(function(r){km+=+r.km_total||0;viagens+=+r.entregas||0;if(r.empresa)empresas.add(r.empresa);});
@@ -112,26 +112,26 @@ var dic = {
 var inv = {}; for (var k in dic) inv[dic[k]] = k;
 var lang = localStorage.getItem("onix-lang") || ((navigator.language||"pt").toLowerCase().indexOf("pt")===0 ? "pt" : "en");
 function traduzir(no){
-  var mapa = lang==="en" ? dic : inv;
-  var walker = document.createTreeWalker(no, NodeFilter.SHOW_TEXT);
-  var n; while(n = walker.nextNode()){
-    var t = n.nodeValue.trim();
-    if(mapa[t]) n.nodeValue = n.nodeValue.replace(t, mapa[t]);
-  }
-  no.querySelectorAll && no.querySelectorAll("[placeholder]").forEach(function(el){
-    var p = el.getAttribute("placeholder").trim();
-    if(mapa[p]) el.setAttribute("placeholder", mapa[p]);
-  });
+ var mapa = lang==="en" ? dic : inv;
+ var walker = document.createTreeWalker(no, NodeFilter.SHOW_TEXT);
+ var n; while(n = walker.nextNode()){
+  var t = n.nodeValue.trim();
+  if(mapa[t]) n.nodeValue = n.nodeValue.replace(t, mapa[t]);
+ }
+ no.querySelectorAll && no.querySelectorAll("[placeholder]").forEach(function(el){
+  var p = el.getAttribute("placeholder").trim();
+  if(mapa[p]) el.setAttribute("placeholder", mapa[p]);
+ });
 }
 var btn = document.createElement("div");
 btn.style.cssText = "position:fixed;top:12px;right:12px;z-index:99999;background:#131c2e;border:2px solid #5865F2;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.55);overflow:hidden;font-family:sans-serif;";
 btn.innerHTML = '<button id="onix-pt" style="border:0;padding:8px 14px;cursor:pointer;font-weight:800;font-size:15px;"><img src="https://flagcdn.com/w80/br.png" alt="PT" style="width:22px;height:16px;object-fit:cover;vertical-align:-3px;border-radius:3px;border:1px solid #7a8699;margin-right:5px;">PT</button><button id="onix-en" style="border:0;padding:8px 14px;cursor:pointer;font-weight:800;font-size:15px;"><img src="https://flagcdn.com/w80/us.png" alt="EN" style="width:22px;height:16px;object-fit:cover;vertical-align:-3px;border-radius:3px;border:1px solid #7a8699;margin-right:5px;">EN</button>';
 document.body.appendChild(btn);
 function pintar(){
-  document.getElementById("onix-pt").style.background = lang==="pt" ? "#5865F2" : "transparent";
-  document.getElementById("onix-pt").style.color = "#fff";
-  document.getElementById("onix-en").style.background = lang==="en" ? "#5865F2" : "transparent";
-  document.getElementById("onix-en").style.color = "#fff";
+ document.getElementById("onix-pt").style.background = lang==="pt" ? "#5865F2" : "transparent";
+ document.getElementById("onix-pt").style.color = "#fff";
+ document.getElementById("onix-en").style.background = lang==="en" ? "#5865F2" : "transparent";
+ document.getElementById("onix-en").style.color = "#fff";
 }
 function aplicar(){ document.documentElement.lang = lang==="en" ? "en" : "pt-BR"; traduzir(document.body); pintar(); }
 document.getElementById("onix-pt").onclick = function(){ if(lang!=="pt"){ lang="pt"; localStorage.setItem("onix-lang",lang); aplicar(); } };

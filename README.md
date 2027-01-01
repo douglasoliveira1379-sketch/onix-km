@@ -6,15 +6,15 @@ Painel de telemetria para **Euro Truck Simulator 2** e **American Truck Simulato
 
 ```
 onix-km/
-├── index.html          painel do motorista
-├── login.html          entrar, criar conta e recuperar senha
-├── css/style.css       visual do site
-├── js/supabase.js      conexão com o Supabase e utilidades
-├── js/auth.js          cadastro, login e sessão
-├── js/dashboard.js     viagens, frota e estatísticas
-├── js/telemetry.js     dados ao vivo do jogo
-├── CNAME               onixkm.com.br
-└── supabase/database.sql   estrutura do banco (já executado)
+├── index.html     painel do motorista
+├── login.html     entrar, criar conta e recuperar senha
+├── css/style.css    visual do site
+├── js/supabase.js   conexão com o Supabase e utilidades
+├── js/auth.js     cadastro, login e sessão
+├── js/dashboard.js   viagens, frota e estatísticas
+├── js/telemetry.js   dados ao vivo do jogo
+├── CNAME        onixkm.com.br
+└── supabase/database.sql  estrutura do banco (já executado)
 ```
 
 ## Publicar no GitHub Pages

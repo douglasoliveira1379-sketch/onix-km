@@ -25,19 +25,19 @@ function logoDe(x,cls){ const u=x.logo_url||x.logo||x.brasao_url||x.avatar_url||
 function filtrar(){ const d=R.dados; const perfis={}; d.perfis.forEach(p=>perfis[p.id]=p);
  const emps={}; d.empresas.forEach(e=>emps[e.id]=e);
  let vs=d.viagens.filter(v=>{ const dt=new Date(v.created_at||v.data||v.criado_em||0);
-   if(R.periodo==="mensal"&&(dt.getMonth()!==R.mes.getMonth()||dt.getFullYear()!==R.mes.getFullYear()))return false;
-   if(R.periodo==="anual"&&dt.getFullYear()!==R.mes.getFullYear())return false;
-   if(R.jogo!=="todos"&&!String(v.jogo||"").toUpperCase().includes(R.jogo))return false;
-   const p=perfis[v.user_id]; if(R.divisao!=="todas"&&(!p||p.divisao!==R.divisao))return false;
-   return true; });
+  if(R.periodo==="mensal"&&(dt.getMonth()!==R.mes.getMonth()||dt.getFullYear()!==R.mes.getFullYear()))return false;
+  if(R.periodo==="anual"&&dt.getFullYear()!==R.mes.getFullYear())return false;
+  if(R.jogo!=="todos"&&!String(v.jogo||"").toUpperCase().includes(R.jogo))return false;
+  const p=perfis[v.user_id]; if(R.divisao!=="todas"&&(!p||p.divisao!==R.divisao))return false;
+  return true; });
  const mapa={};
  vs.forEach(v=>{ const p=perfis[v.user_id]; if(!p)return;
-   let chave,item;
-   if(R.aba==="empresas"){ if(!p.empresa_id||!emps[p.empresa_id])return; chave=p.empresa_id;
-     item=mapa[chave]||(mapa[chave]={...emps[p.empresa_id],entregas:0,km:0,pag:0,sub:""}); }
-   else{ chave=v.user_id; const emp=p.empresa_id&&emps[p.empresa_id]?emps[p.empresa_id].nome:(p.empresa||"Sem empresa");
-     item=mapa[chave]||(mapa[chave]={nome:p.nome||"Motorista",logo_url:p.avatar_url||p.foto_url,entregas:0,km:0,pag:0,sub:emp+" · "+(p.divisao||"")}); }
-   item.entregas++; item.km+=Number(v.km_rodado)||0; item.pag+=Number(v.pagamento)||0; });
+  let chave,item;
+  if(R.aba==="empresas"){ if(!p.empresa_id||!emps[p.empresa_id])return; chave=p.empresa_id;
+   item=mapa[chave]||(mapa[chave]={...emps[p.empresa_id],entregas:0,km:0,pag:0,sub:""}); }
+  else{ chave=v.user_id; const emp=p.empresa_id&&emps[p.empresa_id]?emps[p.empresa_id].nome:(p.empresa||"Sem empresa");
+   item=mapa[chave]||(mapa[chave]={nome:p.nome||"Motorista",logo_url:p.avatar_url||p.foto_url,entregas:0,km:0,pag:0,sub:emp+" · "+(p.divisao||"")}); }
+  item.entregas++; item.km+=Number(v.km_rodado)||0; item.pag+=Number(v.pagamento)||0; });
  return Object.values(mapa).sort((a,b)=>b.km-a.km); }
 function desenhar(){ const alvo=document.getElementById("rk-raiz"); if(!alvo)return;
  const divisoes=[...new Set(R.dados.perfis.map(p=>p.divisao).filter(Boolean))];
@@ -55,10 +55,10 @@ function desenhar(){ const alvo=document.getElementById("rk-raiz"); if(!alvo)ret
  <span>${R.periodo==="mensal"?MESES[R.mes.getMonth()]+" ":""}${R.mes.getFullYear()}</span>
  <button class="rk-btn" onclick="rkMes(1)">▶</button></div>
  ${lista.length?`<div class="rk-podio">${ordem.map((x,i)=>`
-   <div class="rk-card ${classes[i]}"><div class="rk-pos">${medalhas[i]}</div>${logoDe(x,"rk-logo")}
-   <div class="rk-nome">${esc(x.nome)}</div>${x.sub?`<div class="rk-sub">${esc(x.sub)}</div>`:""}
-   <div class="rk-km">${fmt(x.km)} km</div><div class="rk-sub">${x.entregas} entrega(s) · € ${fmt(x.pag)}</div>
-   <div class="rk-base">${posicoes[i]}</div></div>`).join("")}</div>
+  <div class="rk-card ${classes[i]}"><div class="rk-pos">${medalhas[i]}</div>${logoDe(x,"rk-logo")}
+  <div class="rk-nome">${esc(x.nome)}</div>${x.sub?`<div class="rk-sub">${esc(x.sub)}</div>`:""}
+  <div class="rk-km">${fmt(x.km)} km</div><div class="rk-sub">${x.entregas} entrega(s) · € ${fmt(x.pag)}</div>
+  <div class="rk-base">${posicoes[i]}</div></div>`).join("")}</div>
  <table class="rk-tab"><tr><th>#</th><th>${R.aba==="empresas"?"Empresa":"Motorista"}</th><th>Entregas</th><th>Distância</th><th>Moedas</th></tr>
  ${lista.map((x,i)=>`<tr><td>${i+1}º</td><td>${logoDe(x,"rk-mini")}${esc(x.nome)}${x.sub?` <span class="rk-sub">${esc(x.sub)}</span>`:""}</td>
  <td>${x.entregas}</td><td>${fmt(x.km)} km</td><td>€ ${fmt(x.pag)}</td></tr>`).join("")}</table>`
@@ -70,6 +70,6 @@ export async function carregarRanking(){ css();
  if(!sec)return;
  if(!document.getElementById("rk-raiz")){ const h=sec.querySelector("h1,h2"); sec.innerHTML=(h?h.outerHTML:"<h2>Classificação</h2>")+'<div id="rk-raiz">Carregando...</div>'; }
  const [v,p,e]=await Promise.all([supabase.from("viagens").select("*"),
-   supabase.from("perfis").select("*"),supabase.from("empresas").select("*")]);
+  supabase.from("perfis").select("*"),supabase.from("empresas").select("*")]);
  R.dados={viagens:v.data||[],perfis:p.data||[],empresas:e.data||[]};
  desenhar(); }

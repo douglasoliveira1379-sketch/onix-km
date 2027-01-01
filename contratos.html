@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contratos</title>
+<title>📄 Contratos</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
 body{background:#0a1428;color:#fff;overflow-x:hidden}
@@ -64,7 +64,7 @@ h1{font-size:34px;margin-bottom:6px}
 </head>
 <body>
 <main>
-<h1>📋 Contratos</h1>
+<h1>📄 Contratos</h1>
 <p class="sub">Compre sua divisão com suas moedas e desbloqueie contratos melhores. Na ⚙️ de cada divisão você liga o canal do Discord dela pra todos os motoristas.</p>
 <div class="saldo">
 <div><small>💰 Seu saldo</small><b id="saldo">Carregando...</b></div>
@@ -73,7 +73,7 @@ h1{font-size:34px;margin-bottom:6px}
 </div>
 <div class="abas">
 <button id="abaLoja" class="ativa" onclick="mostrar('loja')">🏪 Loja de Divisões</button>
-<button id="abaMeus" onclick="mostrar('meus')">📦 Meus Contratos</button>
+<button id="abaMeus" onclick="mostrar('meus')">📄 Contratos</button>
 </div>
 <section id="loja"><div class="grid" id="grid"></div></section>
 <section id="meus" style="display:none"></section>
@@ -84,10 +84,7 @@ h1{font-size:34px;margin-bottom:6px}
 </main>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const sb=supabase.createClient('https://pejpszvytdngytammsxj.supabase.co','sb_publishable_rcx13oaijoSEAuWKrnJrXg_mRia_gHQ');
-const DIVISOES=[
-{id:'bronze',nome:'🥉 Bronze',preco:5000,km:10000,img:'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80',desc:'Contratos regionais de carga seca. Ideal pra começar na empresa.'},
+<script>📄 Contratos regionais de carga seca. Ideal pra começar na empresa.'},
 {id:'prata',nome:'🥈 Prata',preco:15000,km:50000,img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80',desc:'Rotas internacionais e cargas refrigeradas.'},
 {id:'ouro',nome:'🥇 Ouro',preco:40000,km:150000,img:'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800&q=80',desc:'Cargas de alto valor e rotas longas pela Europa.'},
 {id:'platina',nome:'💎 Platina',preco:80000,km:300000,img:'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80',desc:'Contratos internacionais pela Europa toda.'},
@@ -261,7 +258,7 @@ meus.innerHTML='<div class="banner"><h2>Você ainda não tem divisão</h2><p>Com
 }else{
 const maior=DIVISOES.filter(d=>minhas.includes(d.id)).pop();
 const lista=CONTRATOS.filter(c=>minhas.includes(c.div));
-meus.innerHTML='<div class="banner"><h2>'+maior.nome+': sua pra sempre</h2><p>Contratos liberados pra suas divisões. Concluir paga moedas, cancelar gera multa.</p><div class="info"><div><small>Divisões</small><b>'+minhas.length+'</b></div><div><small>Contratos disponíveis</small><b>'+lista.length+'</b></div><div><small>Saldo</small><b>'+fmt(saldo)+' moedas</b></div></div></div>'
+meus.innerHTML='<div class="banner"><h2>'+maior.nome+': sua pra sempre</h2><p>📄 Contratos liberados pra suas divisões. Concluir paga moedas, cancelar gera multa.</p><div class="info"><div><small>Divisões</small><b>'+minhas.length+'</b></div><div><small>📄 Contratos disponíveis</small><b>'+lista.length+'</b></div><div><small>Saldo</small><b>'+fmt(saldo)+' moedas</b></div></div></div>'
 +lista.map(c=>{
 let botoes;
 if(andamento===c.id)botoes='<button class="btn" onclick="concluir('+c.id+')">✅ Concluir contrato</button><br><button class="btn cancelar" onclick="cancelar('+c.id+')">❌ Cancelar (multa '+fmt(c.multa)+')</button>';
