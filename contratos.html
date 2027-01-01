@@ -17,13 +17,18 @@ h1{font-size:34px;margin-bottom:6px}
 .saldo small{color:#9db4d8;display:block;margin-bottom:4px}
 .saldo b{font-size:26px;color:#f5b301}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.card{background:#0e1e3d;border:1px solid #1d3866;border-radius:16px;overflow:hidden}
+.card{background:#0e1e3d;border:1px solid #1d3866;border-radius:16px;overflow:hidden;position:relative}
 .card img{width:100%;height:170px;object-fit:cover;display:block}
+.engrenagem{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:rgba(10,20,40,.85);color:#fff;font-size:20px;cursor:pointer;border:1px solid #24457c}
+.engrenagem:hover{background:#f5b301;color:#111}
+.engrenagem.ligada{border-color:#37d67a;box-shadow:0 0 0 2px #37d67a inset}
 .card .corpo{padding:18px}
 .card h3{font-size:20px;margin-bottom:6px}
 .card p{color:#9db4d8;font-size:14px;line-height:1.5;margin-bottom:12px}
 .preco{font-size:22px;font-weight:bold;color:#f5b301;margin-bottom:4px}
 .req{color:#9db4d8;font-size:13px;margin-bottom:14px}
+.discord{color:#9db4d8;font-size:13px;margin-bottom:14px}
+.discord.on{color:#37d67a}
 .barra{background:#13294f;border-radius:99px;height:10px;overflow:hidden;margin-bottom:14px}
 .barra i{display:block;height:100%;background:#f5b301;border-radius:99px}
 .btn{width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;background:#f5b301;color:#111}
@@ -60,7 +65,7 @@ h1{font-size:34px;margin-bottom:6px}
 <body>
 <main>
 <h1>📋 Contratos</h1>
-<p class="sub">Compre sua divisão com suas moedas e desbloqueie contratos melhores.</p>
+<p class="sub">Compre sua divisão com suas moedas e desbloqueie contratos melhores. Na ⚙️ de cada divisão você liga o canal do Discord dela.</p>
 <div class="saldo">
 <div><small>💰 Seu saldo</small><b id="saldo"></b></div>
 <div><small>🛣️ Km rodados</small><b id="km"></b></div>
@@ -80,24 +85,25 @@ h1{font-size:34px;margin-bottom:6px}
 <script>
 const DIVISOES=[
 {id:'bronze',nome:'🥉 Bronze',preco:5000,km:10000,img:'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80',desc:'Contratos regionais de carga seca. Ideal pra começar na empresa.'},
-{id:'prata',nome:'🥈 Prata',preco:15000,km:50000,img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80',desc:'Rotas interestaduais e cargas refrigeradas.'},
-{id:'ouro',nome:'🥇 Ouro',preco:40000,km:150000,img:'https://images.unsplash.com/photo-1586191582056-b7f0d5a5b6a5?w=800&q=80',desc:'Cargas de alto valor e rotas longas pelo Brasil.'},
-{id:'platina',nome:'💎 Platina',preco:80000,km:300000,img:'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80',desc:'Contratos internacionais pro Mercosul.'},
+{id:'prata',nome:'🥈 Prata',preco:15000,km:50000,img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80',desc:'Rotas internacionais e cargas refrigeradas.'},
+{id:'ouro',nome:'🥇 Ouro',preco:40000,km:150000,img:'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800&q=80',desc:'Cargas de alto valor e rotas longas pela Europa.'},
+{id:'platina',nome:'💎 Platina',preco:80000,km:300000,img:'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80',desc:'Contratos internacionais pela Europa toda.'},
 {id:'diamante',nome:'💠 Diamante',preco:150000,km:500000,img:'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=800&q=80',desc:'Cargas especiais, escolta e prazos expressos.'},
 {id:'lenda',nome:'👑 Lenda',preco:250000,km:750000,img:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',desc:'Os contratos mais bem pagos da empresa.'},
 {id:'onix',nome:'🖤 Ônix Supremo',preco:500000,km:1000000,img:'https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?w=800&q=80',desc:'Divisão máxima. Só pros maiores nomes da estrada.'}
 ];
 const CONTRATOS=[
-{id:1,div:'bronze',titulo:'Carga Seca Regional',de:'São Paulo/SP',para:'Campinas/SP',dist:98,pag:850,multa:170,prazo:'2 dias',img:DIVISOES[0].img},
-{id:2,div:'bronze',titulo:'Entrega Expressa',de:'Guarulhos/SP',para:'Santos/SP',dist:85,pag:720,multa:144,prazo:'1 dia',img:DIVISOES[0].img},
-{id:3,div:'prata',titulo:'Refrigerado Interestadual',de:'São Paulo/SP',para:'Curitiba/PR',dist:408,pag:2400,multa:480,prazo:'3 dias',img:DIVISOES[1].img},
-{id:4,div:'ouro',titulo:'Eletrônicos Alto Valor',de:'Manaus/AM',para:'São Paulo/SP',dist:3970,pag:12500,multa:2500,prazo:'7 dias',img:DIVISOES[2].img}
+{id:1,div:'bronze',titulo:'Carga Seca Regional',de:'Berlin',para:'Hamburg',dist:289,pag:850,multa:170,prazo:'2 dias',img:DIVISOES[0].img},
+{id:2,div:'bronze',titulo:'Entrega Expressa',de:'München',para:'Stuttgart',dist:230,pag:720,multa:144,prazo:'1 dia',img:DIVISOES[0].img},
+{id:3,div:'prata',titulo:'Refrigerado Internacional',de:'Paris',para:'Bruxelles',dist:320,pag:2400,multa:480,prazo:'3 dias',img:DIVISOES[1].img},
+{id:4,div:'ouro',titulo:'Eletrônicos Alto Valor',de:'Madrid',para:'Roma',dist:1950,pag:8500,multa:1700,prazo:'7 dias',img:DIVISOES[2].img}
 ];
 let saldo=+localStorage.getItem('vtc_saldo')||11619;
 let kmRodados=+localStorage.getItem('vtc_km')||23234;
 let minhas=JSON.parse(localStorage.getItem('vtc_licencas')||'[]');
 let andamento=+localStorage.getItem('vtc_andamento')||0;
 let extrato=JSON.parse(localStorage.getItem('vtc_extrato')||'[]');
+let webhooks=JSON.parse(localStorage.getItem('vtc_webhooks')||'{}');
 const fmt=n=>n.toLocaleString('pt-BR');
 function salvar(){
 localStorage.setItem('vtc_saldo',saldo);
@@ -105,9 +111,10 @@ localStorage.setItem('vtc_km',kmRodados);
 localStorage.setItem('vtc_licencas',JSON.stringify(minhas));
 localStorage.setItem('vtc_andamento',andamento);
 localStorage.setItem('vtc_extrato',JSON.stringify(extrato));
+localStorage.setItem('vtc_webhooks',JSON.stringify(webhooks));
 }
-function registrar(desc,valor){
-extrato.unshift({desc:desc,valor:valor,data:new Date().toLocaleString('pt-BR')});
+function registrar(desc,valor,antes){
+extrato.unshift({desc:desc,valor:valor,antes:antes,depois:antes+valor,data:new Date().toLocaleString('pt-BR')});
 extrato=extrato.slice(0,100);
 }
 function toast(msg){
@@ -121,6 +128,31 @@ document.getElementById('meus').style.display=qual==='meus'?'block':'none';
 document.getElementById('abaLoja').classList.toggle('ativa',qual==='loja');
 document.getElementById('abaMeus').classList.toggle('ativa',qual==='meus');
 }
+function configurarDiscord(id){
+const d=DIVISOES.find(x=>x.id===id);
+const atual=webhooks[id]||'';
+const url=prompt('Cole a URL do webhook do canal do Discord da divisão '+d.nome+':\n(No Discord: canal → engrenagem → Integrações → Webhooks → Novo webhook → Copiar URL)\nDeixe vazio e confirme pra desligar.',atual);
+if(url===null)return;
+if(!url.trim()){
+delete webhooks[id];
+salvar();render();
+return toast('🔌 Discord da '+d.nome+' desligado.');
+}
+if(!url.trim().startsWith('https://discord.com/api/webhooks/'))return toast('⚠️ Essa URL não parece um webhook do Discord.');
+webhooks[id]=url.trim();
+salvar();render();
+enviarDiscord(id,'✅ Canal ligado! As viagens da divisão **'+d.nome+'** vão aparecer aqui. 🚚');
+toast('✅ Discord da '+d.nome+' ligado! Mandei uma mensagem de teste no canal.');
+}
+function enviarDiscord(divId,texto){
+const url=webhooks[divId];
+if(!url)return;
+fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:texto})}).catch(()=>{});
+}
+function msgContrato(c,extra){
+const d=DIVISOES.find(x=>x.id===c.div);
+return extra+'\n**'+c.titulo+'** ('+d.nome+')\n🗺️ '+c.de+' → '+c.para+'\n📏 '+fmt(c.dist)+' km • ⏰ Prazo: '+c.prazo+'\n💰 Pagamento: '+fmt(c.pag)+' moedas • ⚠️ Multa: '+fmt(c.multa)+' moedas';
+}
 function comprar(id){
 const d=DIVISOES.find(x=>x.id===id);
 if(minhas.includes(id))return;
@@ -128,13 +160,16 @@ if(kmRodados<d.km)return toast('🔒 Faltam '+fmt(d.km-kmRodados)+' km rodados p
 if(saldo<d.preco)return toast('💰 Faltam '+fmt(d.preco-saldo)+' moedas pra comprar a '+d.nome);
 saldo-=d.preco;
 minhas.push(id);
-registrar('🏪 Compra da divisão '+d.nome,-d.preco);
+registrar('🏪 Compra da divisão '+d.nome,-d.preco,saldo+d.preco);
 salvar();render();
+enviarDiscord(id,'🏪 Um motorista comprou a divisão **'+d.nome+'** por '+fmt(d.preco)+' moedas!');
 toast('🎉 Divisão '+d.nome+' comprada! Ela é sua pra sempre.');
 }
 function iniciar(id){
 if(andamento)return toast('⚠️ Você já tem um contrato em andamento. Conclua ou cancele ele primeiro.');
+const c=CONTRATOS.find(x=>x.id===id);
 andamento=id;salvar();render();
+enviarDiscord(c.div,msgContrato(c,'🚚 **Viagem iniciada!**'));
 toast('🚚 Contrato iniciado! Boa viagem!');
 }
 function concluir(id){
@@ -142,8 +177,9 @@ const c=CONTRATOS.find(x=>x.id===id);
 saldo+=c.pag;
 kmRodados+=c.dist;
 andamento=0;
-registrar('✅ Contrato concluído: '+c.titulo+' ('+c.de+' → '+c.para+')',c.pag);
+registrar('✅ Contrato concluído: '+c.titulo+' ('+c.de+' → '+c.para+')',c.pag,saldo-c.pag);
 salvar();render();
+enviarDiscord(c.div,msgContrato(c,'✅ **Viagem concluída!** +'+fmt(c.pag)+' moedas'));
 toast('✅ Contrato concluído! +'+fmt(c.pag)+' moedas e +'+fmt(c.dist)+' km rodados.');
 }
 function cancelar(id){
@@ -151,8 +187,9 @@ const c=CONTRATOS.find(x=>x.id===id);
 if(!confirm('Cancelar esse contrato gera multa de '+fmt(c.multa)+' moedas. Tem certeza?'))return;
 saldo-=c.multa;
 andamento=0;
-registrar('⚠️ Multa por cancelar: '+c.titulo+' ('+c.de+' → '+c.para+')',-c.multa);
+registrar('⚠️ Multa por cancelar: '+c.titulo+' ('+c.de+' → '+c.para+')',-c.multa,saldo+c.multa);
 salvar();render();
+enviarDiscord(c.div,msgContrato(c,'❌ **Viagem cancelada!** Multa de '+fmt(c.multa)+' moedas'));
 toast('⚠️ Contrato cancelado. Multa de '+fmt(c.multa)+' moedas.');
 }
 function render(){
@@ -162,12 +199,13 @@ document.getElementById('grid').innerHTML=DIVISOES.map(d=>{
 const tem=minhas.includes(d.id);
 const desbloqueada=kmRodados>=d.km;
 const pct=Math.min(100,Math.round(kmRodados/d.km*100));
+const ligado=!!webhooks[d.id];
 let botao;
 if(tem)botao='<button class="btn tem" disabled>✅ Sua pra sempre</button>';
 else if(!desbloqueada)botao='<button class="btn" disabled>🔒 Faltam '+fmt(d.km-kmRodados)+' km</button>';
 else if(saldo<d.preco)botao='<button class="btn" disabled>💰 Faltam '+fmt(d.preco-saldo)+' moedas</button>';
 else botao='<button class="btn" onclick="comprar(\''+d.id+'\')">Comprar por '+fmt(d.preco)+' moedas</button>';
-return '<article class="card"><img src="'+d.img+'" alt=""><div class="corpo"><h3>'+d.nome+'</h3><p>'+d.desc+'</p><div class="preco">'+fmt(d.preco)+' moedas</div><div class="req">Desbloqueia com '+fmt(d.km)+' km rodados ('+fmt(kmRodados)+' / '+fmt(d.km)+')</div><div class="barra"><i style="width:'+pct+'%"></i></div>'+botao+'</div></article>';
+return '<article class="card"><img src="'+d.img+'" alt=""><button class="engrenagem'+(ligado?' ligada':'')+'" title="Configurar Discord da divisão" onclick="configurarDiscord(\''+d.id+'\')">⚙️</button><div class="corpo"><h3>'+d.nome+'</h3><p>'+d.desc+'</p><div class="preco">'+fmt(d.preco)+' moedas</div><div class="req">Desbloqueia com '+fmt(d.km)+' km rodados ('+fmt(kmRodados)+' / '+fmt(d.km)+')</div><div class="barra"><i style="width:'+pct+'%"></i></div><div class="discord'+(ligado?' on':'')+'">'+(ligado?'🟢 Discord ligado':'⚪ Discord não ligado (clique na ⚙️)')+'</div>'+botao+'</div></article>';
 }).join('');
 const meus=document.getElementById('meus');
 if(!minhas.length){
@@ -183,7 +221,7 @@ else botoes='<button class="btn" onclick="iniciar('+c.id+')">▶️ Iniciar viag
 return '<article class="viagem"><img src="'+c.img+'" alt=""><div><h3>'+c.titulo+'</h3><div class="rota">'+c.de+' → '+c.para+'</div><div class="detalhes">📏 '+fmt(c.dist)+' km &nbsp; ⏰ Prazo: '+c.prazo+'<br>⚠️ Multa por cancelar: '+fmt(c.multa)+' moedas</div></div><div class="lado"><div class="pag">+'+fmt(c.pag)+' moedas</div>'+botoes+'</div></article>';
 }).join('');
 }
-document.getElementById('extrato').innerHTML=extrato.length?extrato.map(e=>'<div class="linha"><div>'+e.desc+'<small>'+e.data+'</small></div><div class="'+(e.valor>=0?'pos':'neg')+'">'+(e.valor>=0?'+':'')+fmt(e.valor)+' moedas</div></div>').join(''):'<p class="vazio">Nenhuma movimentação ainda. Compre uma divisão ou conclua um contrato.</p>';
+document.getElementById('extrato').innerHTML=extrato.length?extrato.map(e=>'<div class="linha"><div>'+e.desc+'<small>'+e.data+(e.antes!=null?' • Antes: '+fmt(e.antes)+' moedas → Restou: '+fmt(e.depois)+' moedas':'')+'</small></div><div class="'+(e.valor>=0?'pos':'neg')+'">'+(e.valor>=0?'+':'')+fmt(e.valor)+' moedas</div></div>').join(''):'<p class="vazio">Nenhuma movimentação ainda. Compre uma divisão ou conclua um contrato.</p>';
 }
 render();
 </script>
