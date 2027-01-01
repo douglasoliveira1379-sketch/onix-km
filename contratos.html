@@ -2,8 +2,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contratos - Onix KM</title><style>
 *{margin:0;box-sizing:border-box;font-family:Arial}
-body{background:#0a1428;color:#fff;min-height:100vh}
-main{width:100%;padding:40px 48px}
+body{background:#0a1428;color:#fff;min-height:100vh;overflow-x:hidden}
+main{width:100%;padding:40px}
 h1{font-size:44px}.sub{color:#94a3b8;margin:8px 0 24px;font-size:19px}
 .abas{display:flex;gap:12px;margin-bottom:24px}
 .aba{padding:14px 30px;border-radius:12px;border:1px solid #2a3a5f;background:#101c36;color:#cfe0ff;font-weight:700;cursor:pointer;font-size:17px}
@@ -12,31 +12,42 @@ h1{font-size:44px}.sub{color:#94a3b8;margin:8px 0 24px;font-size:19px}
 .saldo{background:#101c36;border:1px solid #2a3a5f;border-radius:12px;padding:15px 24px;font-weight:700;font-size:18px}
 .saldo span{color:#fbbf24}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.card{border-radius:20px;padding:26px;position:relative;border:2px solid}
+.card{border-radius:20px;padding:26px;position:relative;border:2px solid;background:#101c36}
 .bronze{background:linear-gradient(160deg,#3a2415,#17100b);border-color:#b45309}
 .prata{background:linear-gradient(160deg,#334155,#0f172a);border-color:#94a3b8}
 .ouro{background:linear-gradient(160deg,#451a03,#171006);border-color:#f59e0b}
+.platina{background:linear-gradient(160deg,#164e63,#082f3a);border-color:#22d3ee}
+.diamante{background:linear-gradient(160deg,#1e3a8a,#0a1430);border-color:#60a5fa}
+.lenda{background:linear-gradient(160deg,#4c1d95,#170a30);border-color:#a78bfa}
+.onix{background:linear-gradient(160deg,#262626,#000);border-color:#fbbf24}
 .card h3{font-size:25px}.card p{font-size:18px;color:#e2e8f0}
 .card img{width:100%;height:220px;object-fit:cover;border-radius:14px;margin:16px 0}
 .selo{position:absolute;top:18px;right:18px;background:#f59e0b;color:#000;font-size:12px;font-weight:900;padding:6px 12px;border-radius:20px}
-.preco{font-size:36px;font-weight:900;color:#fbbf24;margin:12px 0;white-space:nowrap}
+.preco{font-size:34px;font-weight:900;color:#fbbf24;margin:12px 0;white-space:nowrap}
 .card small{font-size:15px;color:#cbd5e1}
 .barra{background:#1e293b;border-radius:20px;height:15px;overflow:hidden;margin:10px 0}
 .barra div{height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
 .btn{width:100%;padding:17px;border:0;border-radius:12px;font-weight:900;margin-top:16px;cursor:pointer;font-size:17px}
 .ok{background:#16a34a;color:#fff}.lock{background:#334155;color:#94a3b8}
 .ativa-btn{background:#1d4ed8;color:#fff}
-.banner{border-radius:20px;padding:28px;margin-bottom:26px;border:2px solid #b45309;background:linear-gradient(120deg,#3a2415,#17100b)}
+.banner{border-radius:20px;padding:28px;margin:34px 0 26px;border:2px solid #b45309;background:linear-gradient(120deg,#3a2415,#17100b)}
+.banner:first-child{margin-top:0}
 .banner.prata{border-color:#94a3b8;background:linear-gradient(120deg,#334155,#0f172a)}
 .banner.ouro{border-color:#f59e0b;background:linear-gradient(120deg,#451a03,#171006)}
+.banner.platina{border-color:#22d3ee;background:linear-gradient(120deg,#164e63,#082f3a)}
+.banner.diamante{border-color:#60a5fa;background:linear-gradient(120deg,#1e3a8a,#0a1430)}
+.banner.lenda{border-color:#a78bfa;background:linear-gradient(120deg,#4c1d95,#170a30)}
+.banner.onix{border-color:#fbbf24;background:linear-gradient(120deg,#262626,#000)}
 .banner h2{font-size:32px}
 .banner .info{display:flex;gap:34px;flex-wrap:wrap;margin-top:14px;font-size:18px;color:#e2e8f0}
 .banner .info b{color:#fbbf24}
-.viagem-card{display:flex;gap:24px;background:#101c36;border:1px solid #2a3a5f;border-radius:18px;padding:22px;margin-bottom:20px;align-items:center}
+.banner .info .urgente{color:#f87171}
+.viagem-card{display:flex;gap:24px;background:#101c36;border:1px solid #2a3a5f;border-radius:18px;padding:22px;margin-bottom:20px;align-items:center;width:100%}
 .viagem-card img{width:300px;height:170px;object-fit:cover;border-radius:14px;flex:none}
 .viagem-card .rota{font-size:28px;font-weight:900;margin-bottom:10px}
 .viagem-card .detalhes{color:#cbd5e1;font-size:17px;line-height:1.7}
 .viagem-card .recompensa{color:#fbbf24;font-weight:900;font-size:22px}
+.viagem-card .multa{color:#f87171;font-weight:700}
 .viagem-card .lado{margin-left:auto;text-align:center;flex:none}
 .status{font-weight:900;font-size:17px;padding:12px 22px;border-radius:12px;white-space:nowrap}
 .st-ok{background:#14532d;color:#4ade80}
@@ -45,7 +56,7 @@ h1{font-size:44px}.sub{color:#94a3b8;margin:8px 0 24px;font-size:19px}
 .vazio{color:#94a3b8;font-size:19px;background:#101c36;border:1px dashed #2a3a5f;border-radius:16px;padding:34px;text-align:center}
 @media(max-width:900px){.grid{grid-template-columns:1fr}main{padding:24px}.viagem-card{flex-direction:column;align-items:flex-start}.viagem-card img{width:100%}.viagem-card .lado{margin-left:0}}
 </style></head><body>
-<main><h1>📜 Contratos</h1><p class="sub">Compre sua licença e desbloqueie os contratos</p>
+<main><h1>📜 Contratos</h1><p class="sub">Compre sua divisão uma vez, ela é sua pra sempre. Contratos novos a cada 8 dias!</p>
 <div class="abas"><button class="aba" id="aba-meus" onclick="mostrar('meus')">Meus Contratos</button>
 <button class="aba ativa" id="aba-loja" onclick="mostrar('loja')">Loja de Licenças</button></div>
 <div class="topo"><div class="saldo">💰 Saldo: <span id="saldo"></span></div>
@@ -54,26 +65,61 @@ h1{font-size:44px}.sub{color:#94a3b8;margin:8px 0 24px;font-size:19px}
 <div id="view-meus" hidden><div id="meus"></div></div></main>
 <script>
 let kmRodados=32450;
+const PRAZO_DIAS=8;
 let salvo=JSON.parse(localStorage.getItem('onixContratos')||'null');
 let saldoKM=salvo?salvo.saldoKM:18250;
 let minhas=salvo?salvo.minhas:[];
 let feitas=salvo&&salvo.feitas?salvo.feitas:{};
+let inicio=salvo&&salvo.inicio?salvo.inicio:{};
+let ciclo=salvo&&salvo.ciclo?salvo.ciclo:{};
+const IMGS=['photo-1519003722824-194d4455a60c','photo-1601584115197-04ecc0da31d7','photo-1586528116311-ad8dd3c8310d','photo-1469854523086-cc02fe5d8800','photo-1487754180451-c456f719a1fc','photo-1494412574643-ff11b0a5c1c3','photo-1501700493788-fa1a4fc9fe62'];
+const img=n=>'https://images.unsplash.com/'+IMGS[n%IMGS.length]+'?w=800&q=80';
 const L=[
-{nome:'🥉 Licença Bronze',c:'bronze',preco:15000,km:10000,viagens:4,lib:'Contratos de 4 viagens',img:'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80'},
-{nome:'🥈 Licença Prata',c:'prata',preco:40000,km:50000,viagens:6,selo:'MAIS VENDIDA',lib:'Contratos mistos de 6 viagens',img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80'},
-{nome:'🥇 Licença Ouro',c:'ouro',preco:100000,km:150000,viagens:9,lib:'9 viagens + contratos relâmpago',img:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80'}];
-const ROTAS=[
-['Berlin','Hamburg',289,'Eletrônicos','https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80'],
-['Paris','Lyon',465,'Móveis','https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80'],
-['München','Wien',434,'Peças de carro','https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80'],
-['Praha','Berlin',349,'Alimentos','https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'],
-['Milano','Zürich',279,'Roupas','https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800&q=80'],
-['Amsterdam','Bruxelles',210,'Flores','https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=800&q=80'],
-['Warszawa','Praha',555,'Combustível','https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?w=800&q=80'],
-['Frankfurt','Köln',193,'Correio','https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800&q=80'],
-['Salzburg','Linz',132,'Madeira','https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=800&q=80']];
+{nome:'🥉 Licença Bronze',c:'bronze',preco:15000,km:10000,viagens:4,lib:'Contratos de 4 viagens'},
+{nome:'🥈 Licença Prata',c:'prata',preco:40000,km:50000,viagens:6,selo:'MAIS VENDIDA',lib:'Contratos mistos de 6 viagens'},
+{nome:'🥇 Licença Ouro',c:'ouro',preco:100000,km:150000,viagens:9,lib:'9 viagens + contratos relâmpago'},
+{nome:'💎 Licença Platina',c:'platina',preco:200000,km:300000,viagens:12,lib:'12 viagens por ciclo'},
+{nome:'💠 Licença Diamante',c:'diamante',preco:350000,km:500000,viagens:15,lib:'15 viagens + cargas raras'},
+{nome:'👑 Licença Lenda',c:'lenda',preco:600000,km:750000,viagens:18,lib:'18 viagens + contratos relâmpago'},
+{nome:'🖤 Licença Ônix Supremo',c:'onix',preco:1000000,km:1000000,viagens:24,selo:'MAIS TOP',lib:'24 viagens + tudo liberado'}];
+const CIDADES=['Berlin','Hamburg','Paris','Lyon','München','Wien','Praha','Milano','Zürich','Amsterdam','Bruxelles','Warszawa','Frankfurt','Köln','Salzburg','Linz','Stuttgart','Hannover','Nürnberg','Düsseldorf'];
+const CARGAS=['Eletrônicos','Móveis','Peças de carro','Alimentos','Roupas','Flores','Combustível','Correio','Madeira','Tratores','Bebidas','Aço'];
 const f=n=>n.toLocaleString('pt-BR');
-function salvar(){localStorage.setItem('onixContratos',JSON.stringify({saldoKM:saldoKM,minhas:minhas,feitas:feitas}))}
+function salvar(){localStorage.setItem('onixContratos',JSON.stringify({saldoKM:saldoKM,minhas:minhas,feitas:feitas,inicio:inicio,ciclo:ciclo}))}
+function viagensDe(i){
+let s=(i+1)*7919+(ciclo[i]||0)*104729;
+function rnd(){s=(s*1103515245+12345)%2147483648;return s/2147483648}
+let lista=[];
+for(let j=0;j<L[i].viagens;j++){
+let a=Math.floor(rnd()*CIDADES.length),b=Math.floor(rnd()*CIDADES.length);
+if(b===a)b=(b+1)%CIDADES.length;
+lista.push({de:CIDADES[a],para:CIDADES[b],km:150+Math.floor(rnd()*700),carga:CARGAS[Math.floor(rnd()*CARGAS.length)],img:img(j+i)});
+}
+return lista;
+}
+function prazo(i){
+if(!inicio[i]){inicio[i]=Date.now();salvar();}
+let fim=new Date(inicio[i]+PRAZO_DIAS*24*60*60*1000);
+let dias=Math.ceil((fim-Date.now())/(24*60*60*1000));
+return {fim:fim,dias:dias};
+}
+function verificarCiclos(){
+let mudou=false;
+minhas.forEach(i=>{
+let p=prazo(i);
+while(p.dias<0){
+let qtd=feitas[i]||0;
+if(qtd<L[i].viagens){
+let multa=viagensDe(i).slice(qtd).reduce((s,r)=>s+Math.floor(r.km*3/2),0);
+saldoKM-=multa;
+alert('⏰ O ciclo da '+L[i].nome+' venceu! Multa de '+f(multa)+' KM pelas viagens não concluídas. Contratos novos já liberados!');
+}
+feitas[i]=0;ciclo[i]=(ciclo[i]||0)+1;inicio[i]+=PRAZO_DIAS*24*60*60*1000;mudou=true;
+p=prazo(i);
+}
+});
+if(mudou)salvar();
+}
 function mostrar(v){
 document.getElementById('view-loja').hidden=v!=='loja';
 document.getElementById('view-meus').hidden=v!=='meus';
@@ -85,40 +131,46 @@ function render(){
 saldo.textContent=f(saldoKM)+' KM';rodado.textContent=f(kmRodados)+' km';
 grid.innerHTML=L.map((l,i)=>{
 let falta=l.km-kmRodados,btn;
-if(minhas.includes(i))btn='<button class="btn ativa-btn">✅ Licença ativa</button>';
+if(minhas.includes(i))btn='<button class="btn ativa-btn">✅ Sua pra sempre</button>';
 else if(falta>0)btn=`<button class="btn lock">🔒 Faltam ${f(falta)} km</button>`;
 else if(saldoKM<l.preco)btn=`<button class="btn lock">🔒 Faltam ${f(l.preco-saldoKM)} KM de saldo</button>`;
 else btn=`<button class="btn ok" onclick="comprar(${i})">Comprar licença</button>`;
 return `<div class="card ${l.c}">${l.selo?`<div class="selo">${l.selo}</div>`:''}
-<h3>${l.nome}</h3><img src="${l.img}"><p>${l.lib}</p>
+<h3>${l.nome}</h3><img src="${img(i)}"><p>${l.lib}</p>
 <div class="preco">🪙 ${f(l.preco)} KM</div>
 <small>${f(Math.min(kmRodados,l.km))} / ${f(l.km)} km rodados</small>
 <div class="barra"><div style="width:${Math.min(100,kmRodados/l.km*100)}%"></div></div>${btn}</div>`}).join('');
-if(!minhas.length){meus.innerHTML='<div class="vazio">Você ainda não tem licença. Compre uma na Loja de Licenças 👆</div>';return;}
-meus.innerHTML=minhas.map(i=>{let l=L[i],qtd=feitas[i]||0;
-let total=ROTAS.slice(0,l.viagens).reduce((s,r)=>s+r[2]*3,0);
-let banner=`<div class="banner ${l.c}"><h2>${l.nome} <span style="color:#4ade80">✅ ativa</span></h2>
+if(!minhas.length){meus.innerHTML='<div class="vazio">Você ainda não tem divisão. Compre uma na Loja de Licenças 👆</div>';return;}
+meus.innerHTML=minhas.map(i=>{let l=L[i],qtd=feitas[i]||0,p=prazo(i),lista=viagensDe(i);
+let dataFim=p.fim.toLocaleDateString('pt-BR');
+let textoPrazo=qtd>=l.viagens?'🏆 Tudo concluído! Contratos novos em '+p.dias+(p.dias===1?' dia':' dias')+' ('+dataFim+')'
+:(p.dias===0?'⚠️ Termina HOJE ('+dataFim+')':'⏳ Faltam '+p.dias+(p.dias===1?' dia':' dias')+' (termina '+dataFim+')');
+let total=lista.reduce((s,r)=>s+r.km*3,0);
+let banner=`<div class="banner ${l.c}"><h2>${l.nome} <span style="color:#4ade80">✅ sua pra sempre</span></h2>
 <div class="info"><span>🚛 <b>${qtd} de ${l.viagens}</b> viagens concluídas</span>
-<span>🪙 Recompensa total: <b>${f(total)} KM</b></span>
-<span>📅 Prazo: <b>até domingo</b></span></div>
+<span>🪙 Recompensa do ciclo: <b>${f(total)} KM</b></span>
+<span class="${p.dias<=2&&qtd<l.viagens?'urgente':''}"><b>${textoPrazo}</b></span></div>
 <div class="barra" style="margin-top:18px"><div style="width:${qtd/l.viagens*100}%"></div></div></div>`;
-let viagens=ROTAS.slice(0,l.viagens).map((r,j)=>{
-let lado;
+let viagens=lista.map((r,j)=>{
+let premio=r.km*3,multa=Math.floor(premio/2),lado;
 if(j<qtd)lado='<div class="status st-ok">✅ Concluída</div>';
-else if(j===qtd)lado=`<button class="btn-iniciar" onclick="concluir(${i},${r[2]*3})">▶ Iniciar viagem</button>`;
+else if(j===qtd)lado=`<button class="btn-iniciar" onclick="concluir(${i},${premio})">▶ Iniciar viagem</button>`;
 else lado='<div class="status st-espera">🔒 Aguardando</div>';
-return `<div class="viagem-card"><img src="${r[4]}">
-<div><div class="rota">🚛 ${r[0]} → ${r[1]}</div>
-<div class="detalhes">📦 Carga: ${r[3]}<br>🛣️ ${r[2]} km &nbsp;•&nbsp; 📅 Prazo: até domingo<br>
-<span class="recompensa">🪙 ${f(r[2]*3)} KM</span></div></div>
+return `<div class="viagem-card"><img src="${r.img}">
+<div><div class="rota">🚛 ${r.de} → ${r.para}</div>
+<div class="detalhes">📦 Carga: ${r.carga}<br>🛣️ ${r.km} km &nbsp;•&nbsp; 📅 Termina ${dataFim}<br>
+<span class="recompensa">🪙 ${f(premio)} KM</span> &nbsp; <span class="multa">⚠️ Multa se não fizer: ${f(multa)} KM</span></div></div>
 <div class="lado">${lado}</div></div>`}).join('');
 return banner+viagens}).join('');
 }
-function comprar(i){let l=L[i];if(!confirm('Comprar '+l.nome+' por '+f(l.preco)+' KM?'))return;
-saldoKM-=l.preco;minhas.push(i);salvar();alert('🎉 '+l.nome+' ativa! Veja em Meus Contratos.');mostrar('meus');}
+function comprar(i){let l=L[i];
+if(!confirm('Comprar '+l.nome+' por '+f(l.preco)+' KM?\nÉ compra única, sua pra sempre! Contratos novos a cada '+PRAZO_DIAS+' dias.'))return;
+saldoKM-=l.preco;minhas.push(i);inicio[i]=Date.now();feitas[i]=0;ciclo[i]=0;salvar();
+alert('🎉 '+l.nome+' é sua pra sempre! Veja em Meus Contratos.');mostrar('meus');}
 function concluir(i,premio){
 if(!confirm('Concluir essa viagem e receber '+f(premio)+' KM?'))return;
 feitas[i]=(feitas[i]||0)+1;saldoKM+=premio;salvar();
 alert('🏁 Viagem concluída! +'+f(premio)+' KM no saldo.');render();}
+verificarCiclos();
 render();
 </script></body></html>
