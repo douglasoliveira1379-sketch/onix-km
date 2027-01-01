@@ -65,10 +65,11 @@ h1{font-size:34px;margin-bottom:6px}
 <body>
 <main>
 <h1>📋 Contratos</h1>
-<p class="sub">Compre sua divisão com suas moedas e desbloqueie contratos melhores. Na ⚙️ de cada divisão você liga o canal do Discord dela.</p>
+<p class="sub">Compre sua divisão com suas moedas e desbloqueie contratos melhores. Na ⚙️ de cada divisão você liga o canal do Discord dela pra todos os motoristas.</p>
 <div class="saldo">
-<div><small>💰 Seu saldo</small><b id="saldo"></b></div>
-<div><small>🛣️ Km rodados</small><b id="km"></b></div>
+<div><small>💰 Seu saldo</small><b id="saldo">Carregando...</b></div>
+<div><small>🛣️ Km rodados</small><b id="km">...</b></div>
+<div><small>👤 Motorista</small><b id="nome">...</b></div>
 </div>
 <div class="abas">
 <button id="abaLoja" class="ativa" onclick="mostrar('loja')">🏪 Loja de Divisões</button>
@@ -82,7 +83,9 @@ h1{font-size:34px;margin-bottom:6px}
 </section>
 </main>
 <div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const sb=supabase.createClient('https://pejpszvytdngytammsxj.supabase.co','sb_publishable_rcx13oaijoSEAuWKrnJrXg_mRia_gHQ');
 const DIVISOES=[
 {id:'bronze',nome:'🥉 Bronze',preco:5000,km:10000,img:'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80',desc:'Contratos regionais de carga seca. Ideal pra começar na empresa.'},
 {id:'prata',nome:'🥈 Prata',preco:15000,km:50000,img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80',desc:'Rotas internacionais e cargas refrigeradas.'},
@@ -98,29 +101,13 @@ const CONTRATOS=[
 {id:3,div:'prata',titulo:'Refrigerado Internacional',de:'Paris',para:'Bruxelles',dist:320,pag:2400,multa:480,prazo:'3 dias',img:DIVISOES[1].img},
 {id:4,div:'ouro',titulo:'Eletrônicos Alto Valor',de:'Madrid',para:'Roma',dist:1950,pag:8500,multa:1700,prazo:'7 dias',img:DIVISOES[2].img}
 ];
-let saldo=+localStorage.getItem('vtc_saldo')||11619;
-let kmRodados=+localStorage.getItem('vtc_km')||23234;
-let minhas=JSON.parse(localStorage.getItem('vtc_licencas')||'[]');
-let andamento=+localStorage.getItem('vtc_andamento')||0;
-let extrato=JSON.parse(localStorage.getItem('vtc_extrato')||'[]');
-let webhooks=JSON.parse(localStorage.getItem('vtc_webhooks')||'{}');
-const fmt=n=>n.toLocaleString('pt-BR');
-function salvar(){
-localStorage.setItem('vtc_saldo',saldo);
-localStorage.setItem('vtc_km',kmRodados);
-localStorage.setItem('vtc_licencas',JSON.stringify(minhas));
-localStorage.setItem('vtc_andamento',andamento);
-localStorage.setItem('vtc_extrato',JSON.stringify(extrato));
-localStorage.setItem('vtc_webhooks',JSON.stringify(webhooks));
-}
-function registrar(desc,valor,antes){
-extrato.unshift({desc:desc,valor:valor,antes:antes,depois:antes+valor,data:new Date().toLocaleString('pt-BR')});
-extrato=extrato.slice(0,100);
-}
+let usuario=null,nomeMotorista='Motorista';
+let saldo=0,kmRodados=0,minhas=[],andamento=0,extrato=[],webhooks={};
+const fmt=n=>Number(n||0).toLocaleString('pt-BR');
 function toast(msg){
 const t=document.getElementById('toast');
 t.textContent=msg;t.classList.add('mostra');
-setTimeout(()=>t.classList.remove('mostra'),3200);
+setTimeout(()=>t.classList.remove('mostra'),3400);
 }
 function mostrar(qual){
 document.getElementById('loja').style.display=qual==='loja'?'block':'none';
@@ -128,21 +115,74 @@ document.getElementById('meus').style.display=qual==='meus'?'block':'none';
 document.getElementById('abaLoja').classList.toggle('ativa',qual==='loja');
 document.getElementById('abaMeus').classList.toggle('ativa',qual==='meus');
 }
-function configurarDiscord(id){
+async function registrar(desc,valor,antes){
+const item={user_id:usuario.id,descricao:desc,valor:valor,antes:antes,depois:antes+valor};
+const {data,error}=await sb.from('motorista_extrato').insert(item).select().single();
+if(error){toast('⚠️ Erro ao salvar no extrato: '+error.message);return}
+extrato.unshift(data);
+}
+async function carregar(){
+const {data:{session}}=await sb.auth.getSession();
+if(!session){
+document.getElementById('saldo').textContent='Faça login';
+toast('⚠️ Você precisa estar logado pra ver os contratos.');
+return;
+}
+usuario=session.user;
+const perfil=await sb.from('perfis').select('nome').eq('id',usuario.id).maybeSingle();
+if(perfil.data&&perfil.data.nome)nomeMotorista=perfil.data.nome;
+const viagens=await sb.from('viagens').select('km_rodado,dano').eq('user_id',usuario.id);
+const listaViagens=viagens.data||[];
+kmRodados=listaViagens.reduce((s,t)=>s+(Number(t.km_rodado)||0),0);
+const ganhos=listaViagens.reduce((s,t)=>s+Math.round((Number(t.km_rodado)||0)*0.4+25+(Number(t.dano||0)===0?25:0)),0);
+let divs=await sb.from('motorista_divisoes').select('divisao').eq('user_id',usuario.id);
+minhas=(divs.data||[]).map(x=>x.divisao);
+let ext=await sb.from('motorista_extrato').select('*').eq('user_id',usuario.id).order('criado_em',{ascending:false}).limit(100);
+extrato=ext.data||[];
+const hooks=await sb.from('divisoes_discord').select('*');
+webhooks={};
+(hooks.data||[]).forEach(h=>{if(h.webhook)webhooks[h.divisao]=h.webhook});
+const contrato=await sb.from('motorista_contrato').select('contrato_id').eq('user_id',usuario.id).maybeSingle();
+andamento=contrato.data?Number(contrato.data.contrato_id)||0:0;
+if(!minhas.length&&!extrato.length){
+const locais=JSON.parse(localStorage.getItem('vtc_licencas')||'[]');
+const extLocal=JSON.parse(localStorage.getItem('vtc_extrato')||'[]');
+const hooksLocais=JSON.parse(localStorage.getItem('vtc_webhooks')||'{}');
+for(const id of locais){
+await sb.from('motorista_divisoes').insert({user_id:usuario.id,divisao:id});
+minhas.push(id);
+}
+for(const e of extLocal.slice().reverse()){
+const {data}=await sb.from('motorista_extrato').insert({user_id:usuario.id,descricao:e.desc,valor:e.valor,antes:e.antes,depois:e.depois}).select().single();
+if(data)extrato.unshift(data);
+}
+for(const id in hooksLocais){
+if(!webhooks[id]){
+await sb.from('divisoes_discord').upsert({divisao:id,webhook:hooksLocais[id]});
+webhooks[id]=hooksLocais[id];
+}
+}
+if(locais.length)toast('☁️ Suas divisões foram salvas na sua conta!');
+}
+saldo=ganhos+extrato.reduce((s,e)=>s+Number(e.valor||0),0);
+render();
+}
+async function configurarDiscord(id){
 const d=DIVISOES.find(x=>x.id===id);
-const atual=webhooks[id]||'';
-const url=prompt('Cole a URL do webhook do canal do Discord da divisão '+d.nome+':\n(No Discord: canal → engrenagem → Integrações → Webhooks → Novo webhook → Copiar URL)\nDeixe vazio e confirme pra desligar.',atual);
+const url=prompt('Cole a URL do webhook do canal do Discord da divisão '+d.nome+':\nVale pra todos os motoristas.\nDeixe vazio e confirme pra desligar.',webhooks[id]||'');
 if(url===null)return;
 if(!url.trim()){
-delete webhooks[id];
-salvar();render();
-return toast('🔌 Discord da '+d.nome+' desligado.');
+const {error}=await sb.from('divisoes_discord').delete().eq('divisao',id);
+if(error)return toast('⚠️ Erro: '+error.message);
+delete webhooks[id];render();
+return toast('🔌 Discord da '+d.nome+' desligado pra todos.');
 }
 if(!url.trim().startsWith('https://discord.com/api/webhooks/'))return toast('⚠️ Essa URL não parece um webhook do Discord.');
-webhooks[id]=url.trim();
-salvar();render();
-enviarDiscord(id,'✅ Canal ligado! As viagens da divisão **'+d.nome+'** vão aparecer aqui. 🚚');
-toast('✅ Discord da '+d.nome+' ligado! Mandei uma mensagem de teste no canal.');
+const {error}=await sb.from('divisoes_discord').upsert({divisao:id,webhook:url.trim(),atualizado_em:new Date().toISOString()});
+if(error)return toast('⚠️ Erro ao salvar: '+error.message);
+webhooks[id]=url.trim();render();
+enviarDiscord(id,'✅ Canal ligado! As viagens da divisão **'+d.nome+'** vão aparecer aqui pra todos os motoristas. 🚚');
+toast('✅ Discord da '+d.nome+' salvo pra todos os motoristas!');
 }
 function enviarDiscord(divId,texto){
 const url=webhooks[divId];
@@ -151,50 +191,58 @@ fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.s
 }
 function msgContrato(c,extra){
 const d=DIVISOES.find(x=>x.id===c.div);
-return extra+'\n**'+c.titulo+'** ('+d.nome+')\n🗺️ '+c.de+' → '+c.para+'\n📏 '+fmt(c.dist)+' km • ⏰ Prazo: '+c.prazo+'\n💰 Pagamento: '+fmt(c.pag)+' moedas • ⚠️ Multa: '+fmt(c.multa)+' moedas';
+return extra+'\n👤 Motorista: **'+nomeMotorista+'**\n**'+c.titulo+'** ('+d.nome+')\n🗺️ '+c.de+' → '+c.para+'\n📏 '+fmt(c.dist)+' km • ⏰ Prazo: '+c.prazo+'\n💰 Pagamento: '+fmt(c.pag)+' moedas • ⚠️ Multa: '+fmt(c.multa)+' moedas';
 }
-function comprar(id){
+async function comprar(id){
 const d=DIVISOES.find(x=>x.id===id);
 if(minhas.includes(id))return;
 if(kmRodados<d.km)return toast('🔒 Faltam '+fmt(d.km-kmRodados)+' km rodados pra desbloquear a '+d.nome);
 if(saldo<d.preco)return toast('💰 Faltam '+fmt(d.preco-saldo)+' moedas pra comprar a '+d.nome);
+const antes=saldo;
+const {error}=await sb.from('motorista_divisoes').insert({user_id:usuario.id,divisao:id});
+if(error)return toast('⚠️ Erro ao comprar: '+error.message);
 saldo-=d.preco;
 minhas.push(id);
-registrar('🏪 Compra da divisão '+d.nome,-d.preco,saldo+d.preco);
-salvar();render();
-enviarDiscord(id,'🏪 Um motorista comprou a divisão **'+d.nome+'** por '+fmt(d.preco)+' moedas!');
-toast('🎉 Divisão '+d.nome+' comprada! Ela é sua pra sempre.');
+await registrar('🏪 Compra da divisão '+d.nome,-d.preco,antes);
+render();
+enviarDiscord(id,'🏪 **'+nomeMotorista+'** comprou a divisão **'+d.nome+'** por '+fmt(d.preco)+' moedas!');
+toast('🎉 Divisão '+d.nome+' comprada e salva na sua conta!');
 }
-function iniciar(id){
+async function salvarAndamento(){
+await sb.from('motorista_contrato').upsert({user_id:usuario.id,contrato_id:andamento});
+}
+async function iniciar(id){
 if(andamento)return toast('⚠️ Você já tem um contrato em andamento. Conclua ou cancele ele primeiro.');
 const c=CONTRATOS.find(x=>x.id===id);
-andamento=id;salvar();render();
+andamento=id;await salvarAndamento();render();
 enviarDiscord(c.div,msgContrato(c,'🚚 **Viagem iniciada!**'));
 toast('🚚 Contrato iniciado! Boa viagem!');
 }
-function concluir(id){
+async function concluir(id){
 const c=CONTRATOS.find(x=>x.id===id);
+const antes=saldo;
 saldo+=c.pag;
-kmRodados+=c.dist;
-andamento=0;
-registrar('✅ Contrato concluído: '+c.titulo+' ('+c.de+' → '+c.para+')',c.pag,saldo-c.pag);
-salvar();render();
+andamento=0;await salvarAndamento();
+await registrar('✅ Contrato concluído: '+c.titulo+' ('+c.de+' → '+c.para+')',c.pag,antes);
+render();
 enviarDiscord(c.div,msgContrato(c,'✅ **Viagem concluída!** +'+fmt(c.pag)+' moedas'));
-toast('✅ Contrato concluído! +'+fmt(c.pag)+' moedas e +'+fmt(c.dist)+' km rodados.');
+toast('✅ Contrato concluído! +'+fmt(c.pag)+' moedas.');
 }
-function cancelar(id){
+async function cancelar(id){
 const c=CONTRATOS.find(x=>x.id===id);
 if(!confirm('Cancelar esse contrato gera multa de '+fmt(c.multa)+' moedas. Tem certeza?'))return;
+const antes=saldo;
 saldo-=c.multa;
-andamento=0;
-registrar('⚠️ Multa por cancelar: '+c.titulo+' ('+c.de+' → '+c.para+')',-c.multa,saldo+c.multa);
-salvar();render();
+andamento=0;await salvarAndamento();
+await registrar('⚠️ Multa por cancelar: '+c.titulo+' ('+c.de+' → '+c.para+')',-c.multa,antes);
+render();
 enviarDiscord(c.div,msgContrato(c,'❌ **Viagem cancelada!** Multa de '+fmt(c.multa)+' moedas'));
 toast('⚠️ Contrato cancelado. Multa de '+fmt(c.multa)+' moedas.');
 }
 function render(){
 document.getElementById('saldo').textContent=fmt(saldo)+' moedas';
 document.getElementById('km').textContent=fmt(kmRodados)+' km';
+document.getElementById('nome').textContent=nomeMotorista;
 document.getElementById('grid').innerHTML=DIVISOES.map(d=>{
 const tem=minhas.includes(d.id);
 const desbloqueada=kmRodados>=d.km;
@@ -205,7 +253,7 @@ if(tem)botao='<button class="btn tem" disabled>✅ Sua pra sempre</button>';
 else if(!desbloqueada)botao='<button class="btn" disabled>🔒 Faltam '+fmt(d.km-kmRodados)+' km</button>';
 else if(saldo<d.preco)botao='<button class="btn" disabled>💰 Faltam '+fmt(d.preco-saldo)+' moedas</button>';
 else botao='<button class="btn" onclick="comprar(\''+d.id+'\')">Comprar por '+fmt(d.preco)+' moedas</button>';
-return '<article class="card"><img src="'+d.img+'" alt=""><button class="engrenagem'+(ligado?' ligada':'')+'" title="Configurar Discord da divisão" onclick="configurarDiscord(\''+d.id+'\')">⚙️</button><div class="corpo"><h3>'+d.nome+'</h3><p>'+d.desc+'</p><div class="preco">'+fmt(d.preco)+' moedas</div><div class="req">Desbloqueia com '+fmt(d.km)+' km rodados ('+fmt(kmRodados)+' / '+fmt(d.km)+')</div><div class="barra"><i style="width:'+pct+'%"></i></div><div class="discord'+(ligado?' on':'')+'">'+(ligado?'🟢 Discord ligado':'⚪ Discord não ligado (clique na ⚙️)')+'</div>'+botao+'</div></article>';
+return '<article class="card"><img src="'+d.img+'" alt=""><button class="engrenagem'+(ligado?' ligada':'')+'" title="Configurar Discord da divisão" onclick="configurarDiscord(\''+d.id+'\')">⚙️</button><div class="corpo"><h3>'+d.nome+'</h3><p>'+d.desc+'</p><div class="preco">'+fmt(d.preco)+' moedas</div><div class="req">Desbloqueia com '+fmt(d.km)+' km rodados ('+fmt(kmRodados)+' / '+fmt(d.km)+')</div><div class="barra"><i style="width:'+pct+'%"></i></div><div class="discord'+(ligado?' on':'')+'">'+(ligado?'🟢 Discord ligado pra todos':'⚪ Discord não ligado (clique na ⚙️)')+'</div>'+botao+'</div></article>';
 }).join('');
 const meus=document.getElementById('meus');
 if(!minhas.length){
@@ -221,9 +269,12 @@ else botoes='<button class="btn" onclick="iniciar('+c.id+')">▶️ Iniciar viag
 return '<article class="viagem"><img src="'+c.img+'" alt=""><div><h3>'+c.titulo+'</h3><div class="rota">'+c.de+' → '+c.para+'</div><div class="detalhes">📏 '+fmt(c.dist)+' km &nbsp; ⏰ Prazo: '+c.prazo+'<br>⚠️ Multa por cancelar: '+fmt(c.multa)+' moedas</div></div><div class="lado"><div class="pag">+'+fmt(c.pag)+' moedas</div>'+botoes+'</div></article>';
 }).join('');
 }
-document.getElementById('extrato').innerHTML=extrato.length?extrato.map(e=>'<div class="linha"><div>'+e.desc+'<small>'+e.data+(e.antes!=null?' • Antes: '+fmt(e.antes)+' moedas → Restou: '+fmt(e.depois)+' moedas':'')+'</small></div><div class="'+(e.valor>=0?'pos':'neg')+'">'+(e.valor>=0?'+':'')+fmt(e.valor)+' moedas</div></div>').join(''):'<p class="vazio">Nenhuma movimentação ainda. Compre uma divisão ou conclua um contrato.</p>';
+document.getElementById('extrato').innerHTML=extrato.length?extrato.map(e=>{
+const data=e.criado_em?new Date(e.criado_em).toLocaleString('pt-BR'):'';
+return '<div class="linha"><div>'+e.descricao+'<small>'+data+(e.antes!=null?' • Antes: '+fmt(e.antes)+' moedas → Restou: '+fmt(e.depois)+' moedas':'')+'</small></div><div class="'+(e.valor>=0?'pos':'neg')+'">'+(e.valor>=0?'+':'')+fmt(e.valor)+' moedas</div></div>';
+}).join(''):'<p class="vazio">Nenhuma movimentação ainda. Compre uma divisão ou conclua um contrato.</p>';
 }
-render();
+carregar();
 </script>
 </body>
 </html>
