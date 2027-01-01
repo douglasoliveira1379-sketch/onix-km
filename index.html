@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10151d">
-<title>OnixKM â€” Painel do motorista</title>
+<title>OnixKM - Painel do motorista</title>
 <link rel="stylesheet" href="css/style.css?v=99">
 <style>
 .cartoes article{position:relative;overflow:hidden;background-size:cover;background-position:center}
@@ -48,12 +48,12 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
     </div>
   </div>
   <div class="topo-direita">
-    <span class="pilula"><span class="ponto"></span><span id="email-motorista">â€”</span></span>
+    <span class="pilula"><span class="ponto"></span><span id="email-motorista">-</span></span>
     
   </div>
 </header>
 
-<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">MissÃµes</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><button class="aba" data-aba="contratos">📄 Contratos</button><div class="grupo-aba">CLASSIFICAÃ‡ÃƒO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">ConfiguraÃ§Ãµes</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
+<nav class="abas" style="background:#0b1029 !important" role="tablist"><div class="grupo-aba">MOTORISTA</div><button class="aba ativa" data-aba="painel" type="button">Painel</button><button class="aba" data-aba="viagens" type="button">Viagens</button><button class="aba" data-aba="missoes" type="button">Missões</button><button class="aba" data-aba="perfil" type="button">Perfil</button><div class="grupo-aba">EMPRESA</div><button class="aba" data-aba="frota" type="button">Frota</button><button class="aba so-admin" data-aba="empresa" type="button">Criar empresa</button><button class="aba" data-aba="loja" type="button">Loja Onix</button><button class="aba" data-aba="contratos">📄 Contratos</button><div class="grupo-aba">CLASSIFICAÇÃO</div><button class="aba" data-aba="ranking" type="button">Ranking</button><button class="aba" data-aba="telemetria" type="button">Telemetria</button><div class="grupo-aba">OUTRO</div><button class="aba aba-economia" data-aba="economia">Economia<span class="selo-novo">NOVO</span></button><button class="aba" data-aba="download" type="button">Download</button><button class="aba" data-aba="config" type="button">Configurações</button><button class="aba" data-aba="suporte" type="button">Suporte</button><button class="aba so-admin" data-aba="admin" type="button">Admin</button><button id="btn-sair" class="aba" style="margin-top:auto">&#128682; Sair</button></nav>
 
 <main class="conteudo">
 
@@ -86,8 +86,8 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
       <div id="grafico-meses" class="grafico"></div>
       <div class="mini-kpis">
         <span>Distância: <b id="gr-km">0 km</b></span>
-        <span>â€¢ Entregas: <b id="gr-entregas">0</b></span>
-        <span>â€¢ ðŸ’° Moedas: <b id="gr-ganhos">0,00</b></span>
+        <span>• Entregas: <b id="gr-entregas">0</b></span>
+        <span>• 💰 Moedas: <b id="gr-ganhos">0,00</b></span>
       </div>
     </article>
 
@@ -95,7 +95,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
   <!-- ================= VIAGENS ================= -->
   <section data-painel="viagens" hidden>
-    <div class="cabecalho"><h1>HistÃ³rico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">ðŸ’°</span><span class="cv-titulo">Moedas no mÃªs</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">ðŸ“Š</span><span class="cv-titulo">MÃ©dia por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo">ðŸ›£ï¸</span><span class="cv-titulo">Viagens no mÃªs</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
+    <div class="cabecalho"><h1>Histórico de viagens</h1></div><div class="cards-viagens"><div class="card-v"><div class="cv-topo"><span class="cv-icone verde">💰</span><span class="cv-titulo">Moedas no mês</span></div><div class="cv-valor" id="cv-moedas">0</div><div class="cv-sub" id="cv-moedas-sub">-</div><div class="cv-barra"><div id="cv-moedas-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone azul">📊</span><span class="cv-titulo">Média por viagem</span></div><div class="cv-valor" id="cv-media">0</div><div class="cv-sub" id="cv-media-sub">-</div><div class="cv-barra azul"><div id="cv-media-barra"></div></div></div><div class="card-v"><div class="cv-topo"><span class="cv-icone roxo">ðŸ›£ï¸</span><span class="cv-titulo">Viagens no mês</span></div><div class="cv-valor" id="cv-viagens">0</div><div class="cv-sub" id="cv-viagens-sub">-</div><div class="cv-barra roxo"><div id="cv-viagens-barra"></div></div></div></div>
     <article class="cartao">
       <div class="barra-titulo">
         <h2>Entregas registradas</h2>
@@ -119,7 +119,7 @@ body:not(.pagina-auth) .cartoes .cartao.kpi:nth-of-type(5) .rotulo::before{conte
 
   <!-- ================= FROTA ================= -->
   <section data-painel="frota" hidden>
-    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">â€”</p></div>
+    <div class="cabecalho"><h1>Frota</h1><p class="sub" id="frota-resumo">-</p></div>
 
     <article class="cartao">
       <div class="barra-titulo">

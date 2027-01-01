@@ -32,8 +32,8 @@ async function montar(){
   var regras='<div style="color:#ddd;line-height:2.2">🚛 <b>ETS2</b> <span style="background:#14532d;color:#4ade80;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700">Modo caminhão</span><br>🚚 <b>ATS</b> <span style="background:#14532d;color:#4ade80;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700">Modo caminhão</span><br><span style="color:#888">LIMITES:</span> Sem limite de velocidade</div>';
   function stat(id,rot,un){return '<div style="background:#1c1c1c;border-radius:12px;padding:14px"><div style="color:#888;font-size:12px">'+rot+'</div><div style="color:#fff;font-size:22px;font-weight:800" id="'+id+'">...</div><div style="color:#888;font-size:12px">'+un+'</div></div>'}
   var stats='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center">'
-    +stat("ep-ets-km","ETS2 DISTÂNCIA","km")+stat("ep-ets-n","ETS2 ENTREGAS","viagens")
-    +stat("ep-ats-km","ATS DISTÂNCIA","km")+stat("ep-ats-n","ATS ENTREGAS","viagens")+'</div>';
+    +stat("ep-ets-km","ETS2 DISTNCIA","km")+stat("ep-ets-n","ETS2 ENTREGAS","viagens")
+    +stat("ep-ats-km","ATS DISTNCIA","km")+stat("ep-ats-n","ATS ENTREGAS","viagens")+'</div>';
   var visao='<div id="ep-painel-visao"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding:18px 22px 0">'
     +card("REGRAS DA EMPRESA",regras)+card("ESTATÍSTICAS",stats)+'</div>'
     +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding:14px 22px 0">'
