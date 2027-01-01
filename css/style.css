@@ -315,18 +315,18 @@ body:not(.pagina-auth)>header{background:linear-gradient(180deg,#141c44,#0d1330)
 body:not(.pagina-auth) .abas{background:transparent!important}
 body:not(.pagina-auth) .aba{color:#c3cdf2!important}
 body:not(.pagina-auth) .aba::before{margin-right:10px}
-body:not(.pagina-auth) .aba:nth-child(1)::before{content:"📊"}
+body:not(.pagina-auth) .aba:nth-child(1)::before{content:""}
 body:not(.pagina-auth) .aba:nth-child(2)::before{content:""}
-body:not(.pagina-auth) .aba:nth-child(3)::before{content:"🎯"}
-body:not(.pagina-auth) .aba:nth-child(4)::before{content:"🚚"}
+body:not(.pagina-auth) .aba:nth-child(3)::before{content:""}
+body:not(.pagina-auth) .aba:nth-child(4)::before{content:""}
 body:not(.pagina-auth) .aba:nth-child(5)::before{content:""}
-body:not(.pagina-auth) .aba:nth-child(6)::before{content:"📡"}
-body:not(.pagina-auth) .aba:nth-child(7)::before{content:"🛒"}
-body:not(.pagina-auth) .aba:nth-child(8)::before{content:"â¬‡ï¸"}
-body:not(.pagina-auth) .aba:nth-child(9)::before{content:"👤"}
-body:not(.pagina-auth) .aba:nth-child(10)::before{content:"âš™ï¸"}
+body:not(.pagina-auth) .aba:nth-child(6)::before{content:""}
+body:not(.pagina-auth) .aba:nth-child(7)::before{content:""}
+body:not(.pagina-auth) .aba:nth-child(8)::before{content:""}
+body:not(.pagina-auth) .aba:nth-child(9)::before{content:""}
+body:not(.pagina-auth) .aba:nth-child(10)::before{content:""}
 body:not(.pagina-auth) .aba:nth-child(11)::before{content:""}
-body:not(.pagina-auth) .aba:nth-child(12)::before{content:"🎧"}
+body:not(.pagina-auth) .aba:nth-child(12)::before{content:""}
 body:not(.pagina-auth) .aba:nth-child(13)::before{content:""}
 body:not(.pagina-auth) .aba.ativa{background:linear-gradient(135deg,#ff7a1a,#ff4d6d)!important;box-shadow:0 8px 22px rgba(255,90,40,.45)!important}
 body:not(.pagina-auth) .cartao{background:linear-gradient(160deg,rgba(38,52,110,.85),rgba(16,22,52,.92))!important;border:1px solid rgba(140,160,255,.22)!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
