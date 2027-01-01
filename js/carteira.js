@@ -41,6 +41,30 @@ async function carregarExtratoDB(){
  }catch(e){}
 }
 setInterval(carregarExtratoDB,5000);carregarExtratoDB();
+function moverLinguagens(){
+ var destino=null;
+ document.querySelectorAll('h1,h2,h3').forEach(function(e){
+  if(/Configura/i.test(e.textContent)&&e.offsetParent!==null)destino=e.parentNode;
+ });
+ if(!destino||document.getElementById('ox-idioma'))return;
+ var alvo=null;
+ document.querySelectorAll('select').forEach(function(s){
+  if(/Portugu|English|Espa/i.test(s.textContent))alvo=s;
+ });
+ if(!alvo){
+  document.querySelectorAll('div,span,button,nav').forEach(function(e){
+   if(e.children.length<=4&&/🇧🇷|🇺🇸|🇪🇸|🇬🇧/.test(e.textContent)&&e.offsetParent!==null&&e.getBoundingClientRect().top<140)alvo=e;
+  });
+ }
+ if(alvo){
+  var caixa=document.createElement('div');caixa.id='ox-idioma';
+  caixa.style.cssText='background:#0b1e3a;color:#fff;border:1px solid #2b6cb0;border-radius:16px;padding:16px;margin:12px 0;font-family:Arial';
+  caixa.innerHTML='<b>🌐 Idioma / Language</b><br><br>';
+  alvo.style.position='static';
+  caixa.appendChild(alvo);
+  destino.appendChild(caixa);
+ }
+}
 function instalar(){if(window.__oxWrap||!window.ox4Novo||!window.ox4Aceitar)return;window.__oxWrap=true;
 var comprarOriginal=window.ox4Novo;
 if(comprarOriginal)window.ox4Novo=function(i){
@@ -101,10 +125,25 @@ function atualizarTarefas(d){
  return d;
 }
 function desenhar(){
+ moverLinguagens();
  if(!document.getElementById('ox-estilo')){
   var st=document.createElement('style');st.id='ox-estilo';
   st.textContent='.ox-minhas,.ox-minhas tbody{display:block!important;width:100%!important}.ox-minhas thead{display:none!important}.ox-minhas tr{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(10,25,60,.85);border:1px solid #2b6cb0;border-radius:12px;padding:12px;margin-bottom:10px}.ox-minhas td{display:block!important;border:none!important;white-space:normal!important}.ox-minhas td button{margin:2px!important}';
   document.head.appendChild(st);
+ }
+ var topo=document.getElementById('ox-moedas-topo');
+ if(!topo){
+  topo=document.createElement('div');topo.id='ox-moedas-topo';
+  topo.style.cssText='position:fixed;top:14px;right:20px;z-index:9999;background:linear-gradient(135deg,#13294f,#0e1e3d);border:1px solid #f5b301;color:#f5b301;font-family:Arial;font-weight:bold;font-size:16px;padding:9px 18px;border-radius:99px;box-shadow:0 4px 18px rgba(0,0,0,.45);white-space:nowrap';
+  document.body.appendChild(topo);
+ }
+ topo.textContent='💰 '+saldo().toLocaleString('pt-BR')+' moedas';
+ var textoGanhos=ganhos().toLocaleString('pt-BR');
+ var textoSaldo=saldo().toLocaleString('pt-BR');
+ if(textoGanhos!==textoSaldo){
+  document.querySelectorAll('b,strong,span,div,h2,h3').forEach(function(e){
+   if(e.children.length===0&&e.id!=='ox-moedas-topo'&&e.textContent.trim()===textoGanhos)e.textContent=textoSaldo;
+  });
  }
  document.querySelectorAll('table').forEach(function(t){if(t.textContent.indexOf('Contratos')>-1&&t.textContent.indexOf('Agricultura')>-1)t.classList.add('ox-minhas')});
  var resetTs=Number(localStorage.getItem('oxResetTs')||0);
@@ -139,9 +178,9 @@ function desenhar(){
   el.parentNode.parentNode.appendChild(box);
  }
  if(box){
-  var itens=viagens().map(function(t){return{nome:'Viagem '+(t.origem||'')+' → '+(t.destino||'')+' ('+(t.carga||'')+')',valor:moedas(t),data:(t.data_entrega||'').slice(0,10)}})
+  var itens=viagens().map(function(t){return{nome:'Viagem '+(t.origem||'')+' → '+(t.destino||'')+' ('+(t.carga||'')+')',valor:moedas(t),data:(t.data_entrega||'').slice(0,[STRIPPED]
    .concat(hist().map(function(h){return{nome:h.nome,valor:-h.valor,data:h.data}}))
-   .concat((window.__oxExtratoItens||[]).map(function(e){return{nome:e.descricao+(e.antes!=null?' (antes '+Number(e.antes).toLocaleString('pt-BR')+' → restou '+Number(e.depois).toLocaleString('pt-BR')+')':''),valor:e.valor,data:(e.criado_em||'').slice(0,10)}}))
+   .concat((window.__oxExtratoItens||[]).map(function(e){return{nome:e.descricao+(e.antes!=null?' (antes '+Number(e.antes).toLocaleString('pt-BR')+' → restou '+Number(e.depois).toLocaleString('pt-BR')+')':''),valor:e.valor,data:(e.criado_em||'').slice(0,[STRIPPED]
    .sort(function(a,b){return String(b.data).localeCompare(String(a.data))});
   box.innerHTML='<b>Histórico</b>'+(itens.length?itens.map(function(i){
    return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #333"><span>'+i.nome+'<br><small>'+i.data+'</small></span><b style="color:'+(i.valor>=0?'#4ade80':'#f87171')+'">'+(i.valor>=0?'+':'')+i.valor.toLocaleString('pt-BR')+'</b></div>';
